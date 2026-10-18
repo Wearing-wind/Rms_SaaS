@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="100%" height="100%">
+  <defs>
+    <radialGradient id="bgM" cx="50%" cy="50%" r="75%">
+      <stop offset="0%" stop-color="#161b17"/>
+      <stop offset="100%" stop-color="#0a0c0a"/>
+    </radialGradient>
+    <linearGradient id="steamerG" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#d6a86c"/>
+      <stop offset="50%" stop-color="#b08248"/>
+      <stop offset="100%" stop-color="#735227"/>
+    </linearGradient>
+    <linearGradient id="momoG" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="60%" stop-color="#f5ede0"/>
+      <stop offset="100%" stop-color="#ded0be"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bgM)"/>
+  <!-- Steamer Basket Base -->
+  <ellipse cx="400" cy="450" rx="270" ry="40" fill="#000" opacity="0.6"/>
+  <path d="M 170 330 C 170 450 630 450 630 330 Z" fill="url(#steamerG)"/>
+  <ellipse cx="400" cy="330" rx="230" ry="50" fill="#8f6330"/>
+  <ellipse cx="400" cy="330" rx="215" ry="45" fill="#4d3519"/>
+  <!-- Central Chutney Bowl -->
+  <circle cx="400" cy="330" r="42" fill="#d63031"/>
+  <ellipse cx="400" cy="330" rx="38" ry="25" fill="#e17055"/>
+  <circle cx="400" cy="328" r="8" fill="#ffeaa7" opacity="0.6"/>
+  <!-- Momo 1 (Top Left) -->
+  <g transform="translate(260, 270)">
+    <ellipse cx="40" cy="35" rx="36" ry="28" fill="url(#momoG)"/>
+    <path d="M 20 28 Q 40 10 60 28" fill="none" stroke="#b89d7b" stroke-width="2.5"/>
+    <circle cx="40" cy="18" r="4" fill="#a08564"/>
+  </g>
+  <!-- Momo 2 (Top Right) -->
+  <g transform="translate(460, 270)">
+    <ellipse cx="40" cy="35" rx="36" ry="28" fill="url(#momoG)"/>
+    <path d="M 20 28 Q 40 10 60 28" fill="none" stroke="#b89d7b" stroke-width="2.5"/>
+    <circle cx="40" cy="18" r="4" fill="#a08564"/>
+  </g>
+  <!-- Momo 3 (Bottom Left) -->
+  <g transform="translate(270, 340)">
+    <ellipse cx="40" cy="35" rx="36" ry="28" fill="url(#momoG)"/>
+    <path d="M 20 28 Q 40 10 60 28" fill="none" stroke="#b89d7b" stroke-width="2.5"/>
+    <circle cx="40" cy="18" r="4" fill="#a08564"/>
+  </g>
+  <!-- Momo 4 (Bottom Right) -->
+  <g transform="translate(450, 340)">
+    <ellipse cx="40" cy="35" rx="36" ry="28" fill="url(#momoG)"/>
+    <path d="M 20 28 Q 40 10 60 28" fill="none" stroke="#b89d7b" stroke-width="2.5"/>
+    <circle cx="40" cy="18" r="4" fill="#a08564"/>
+  </g>
+  <!-- Momo 5 (Front Center) -->
+  <g transform="translate(360, 380)">
+    <ellipse cx="40" cy="35" rx="38" ry="30" fill="url(#momoG)"/>
+    <path d="M 18 28 Q 40 8 62 28" fill="none" stroke="#b89d7b" stroke-width="2.5"/>
+    <circle cx="40" cy="16" r="4" fill="#a08564"/>
+  </g>
+  <text x="400" y="550" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-weight="900" font-size="28" fill="#eccc68" letter-spacing="3">HIMALAYAN STEAMED MOMO</text>
+</svg>

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="100%" height="100%">
+  <defs>
+    <radialGradient id="bgBC" cx="50%" cy="50%" r="75%">
+      <stop offset="0%" stop-color="#1f1511"/>
+      <stop offset="100%" stop-color="#0a0705"/>
+    </radialGradient>
+    <linearGradient id="handiG" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#c96d39"/>
+      <stop offset="50%" stop-color="#93491f"/>
+      <stop offset="100%" stop-color="#55240a"/>
+    </linearGradient>
+    <radialGradient id="gravyG" cx="45%" cy="45%" r="60%">
+      <stop offset="0%" stop-color="#e65100"/>
+      <stop offset="60%" stop-color="#d84315"/>
+      <stop offset="100%" stop-color="#bf360c"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bgBC)"/>
+  <ellipse cx="400" cy="460" rx="260" ry="35" fill="#000" opacity="0.6"/>
+  <!-- Copper Handi Bowl -->
+  <path d="M 210 320 C 210 460 590 460 590 320 Z" fill="url(#handiG)"/>
+  <ellipse cx="400" cy="320" rx="190" ry="46" fill="#6a3112"/>
+  <ellipse cx="400" cy="320" rx="178" ry="40" fill="url(#gravyG)"/>
+  <!-- Chicken Chunks in Gravy -->
+  <ellipse cx="340" cy="320" rx="26" ry="16" fill="#a73a11"/>
+  <ellipse cx="450" cy="325" rx="30" ry="18" fill="#a73a11"/>
+  <ellipse cx="400" cy="340" rx="34" ry="18" fill="#a73a11"/>
+  <!-- Cream Swirl -->
+  <path d="M 330 310 C 370 290 450 300 460 330 C 470 355 410 360 370 340" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity="0.9"/>
+  <!-- Coriander Sprigs -->
+  <g fill="#27ae60">
+    <circle cx="395" cy="315" r="6"/>
+    <circle cx="410" cy="312" r="5"/>
+    <circle cx="405" cy="325" r="5"/>
+  </g>
+  <text x="400" y="550" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-weight="900" font-size="28" fill="#ff7043" letter-spacing="3">CLASSIC BUTTER CHICKEN</text>
+</svg>

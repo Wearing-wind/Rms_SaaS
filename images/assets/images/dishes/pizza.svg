@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="100%" height="100%">
+  <defs>
+    <radialGradient id="bgP" cx="50%" cy="50%" r="75%">
+      <stop offset="0%" stop-color="#1c1613"/>
+      <stop offset="100%" stop-color="#0a0807"/>
+    </radialGradient>
+    <radialGradient id="crustG" cx="50%" cy="50%" r="50%">
+      <stop offset="78%" stop-color="#d9822b"/>
+      <stop offset="92%" stop-color="#aa5b16"/>
+      <stop offset="100%" stop-color="#733908"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bgP)"/>
+  <ellipse cx="400" cy="460" rx="260" ry="35" fill="#000" opacity="0.6"/>
+  <!-- Pizza Board -->
+  <circle cx="400" cy="310" r="215" fill="#3a2e26" stroke="#4f3f35" stroke-width="6"/>
+  <!-- Pizza Crust -->
+  <circle cx="400" cy="310" r="195" fill="url(#crustG)"/>
+  <!-- Tomato Sauce -->
+  <circle cx="400" cy="310" r="172" fill="#c0392b"/>
+  <!-- Melted Mozzarella Swirls -->
+  <circle cx="400" cy="310" r="162" fill="#f8c291" opacity="0.85"/>
+  <circle cx="360" cy="270" r="28" fill="#fff" opacity="0.9"/>
+  <circle cx="440" cy="280" r="32" fill="#fff" opacity="0.9"/>
+  <circle cx="370" cy="350" r="30" fill="#fff" opacity="0.9"/>
+  <circle cx="435" cy="345" r="26" fill="#fff" opacity="0.9"/>
+  <circle cx="400" cy="310" r="22" fill="#fff" opacity="0.9"/>
+  <!-- Basil Leaves -->
+  <g fill="#27ae60">
+    <path d="M 390 250 C 370 230 390 215 410 230 C 420 245 405 260 390 250 Z"/>
+    <path d="M 440 310 C 465 295 480 315 465 330 C 445 335 435 320 440 310 Z"/>
+    <path d="M 350 315 C 330 300 320 320 335 335 C 350 345 360 325 350 315 Z"/>
+    <path d="M 390 370 C 410 390 425 375 415 360 C 400 350 385 360 390 370 Z"/>
+  </g>
+  <!-- Cherry Tomato Slices -->
+  <g fill="#e74c3c" stroke="#c0392b" stroke-width="2">
+    <circle cx="330" cy="280" r="14"/>
+    <circle cx="465" cy="265" r="14"/>
+    <circle cx="440" cy="380" r="14"/>
+    <circle cx="340" cy="365" r="14"/>
+  </g>
+  <text x="400" y="560" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-weight="900" font-size="28" fill="#f39c12" letter-spacing="3">WOODFIRED MARGHERITA</text>
+</svg>

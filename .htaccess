@@ -1,0 +1,128 @@
+# RMS SaaS - .htaccess for cPanel / XAMPP Hosting
+
+# ─────────────────────────────────────────────
+# Rewrite Engine
+# ─────────────────────────────────────────────
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /
+</IfModule>
+
+# ─────────────────────────────────────────────
+# Security Headers
+# ─────────────────────────────────────────────
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set X-XSS-Protection "1; mode=block"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    # Remove PHP version fingerprint
+    Header unset X-Powered-By
+</IfModule>
+
+# ─────────────────────────────────────────────
+# Directory Listing
+# ─────────────────────────────────────────────
+Options -Indexes
+
+# ─────────────────────────────────────────────
+# Protect Sensitive Files
+# ─────────────────────────────────────────────
+<FilesMatch "(^\.env|\.app_secret|\.log$|\.sql$|\.superadmin-credentials\.txt$)">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+<Files "config.php">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</Files>
+
+<Files "database.sql">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</Files>
+
+# ─────────────────────────────────────────────
+# PHP Settings for Production
+# Covers both PHP 7.x (legacy) and PHP 8.x (XAMPP / modern hosts)
+# ─────────────────────────────────────────────
+<IfModule mod_php7.c>
+    php_flag display_errors Off
+    php_flag log_errors On
+    php_value error_log logs/php_errors.log
+</IfModule>
+
+<IfModule mod_php8.c>
+    php_flag display_errors Off
+    php_flag log_errors On
+    php_value error_log logs/php_errors.log
+</IfModule>
+
+# ─────────────────────────────────────────────
+# Enable Compression (gzip)
+# ─────────────────────────────────────────────
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/javascript application/javascript application/json image/svg+xml
+</IfModule>
+
+# ─────────────────────────────────────────────
+# Browser Caching & Expirations
+# ─────────────────────────────────────────────
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType image/jpg         "access plus 1 year"
+    ExpiresByType image/jpeg        "access plus 1 year"
+    ExpiresByType image/gif         "access plus 1 year"
+    ExpiresByType image/png         "access plus 1 year"
+    ExpiresByType image/webp        "access plus 1 year"
+    ExpiresByType image/svg+xml     "access plus 1 month"
+    ExpiresByType text/css          "access plus 1 month"
+    ExpiresByType application/javascript "access plus 1 month"
+</IfModule>
+
+# ─────────────────────────────────────────────
+# MIME Types & PWA Headers
+# ─────────────────────────────────────────────
+<IfModule mod_mime.c>
+    AddType image/webp              .webp
+    AddType image/svg+xml           .svg .svgz
+    AddType application/javascript  .js
+    AddType text/css                .css
+    AddType application/manifest+json .webmanifest .json
+</IfModule>
+
+# Ensure Service Worker is never aggressively cached by browser HTTP cache
+<Files "service-worker.js">
+    <IfModule mod_headers.c>
+        Header set Cache-Control "no-cache, no-store, must-revalidate"
+        Header set Pragma "no-cache"
+        Header set Expires 0
+    </IfModule>
+</Files>
+
+<Files "manifest.json">
+    <IfModule mod_headers.c>
+        Header set Cache-Control "max-age=86400, public"
+    </IfModule>
+</Files>
+
+# ─────────────────────────────────────────────
+# Default Page
+# ─────────────────────────────────────────────
+DirectoryIndex index.php

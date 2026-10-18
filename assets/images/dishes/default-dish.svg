@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="100%" height="100%">
+  <defs>
+    <radialGradient id="bgDD" cx="50%" cy="50%" r="75%">
+      <stop offset="0%" stop-color="#1e1e24"/>
+      <stop offset="100%" stop-color="#0c0d10"/>
+    </radialGradient>
+    <linearGradient id="goldPlate" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#d4af37"/>
+      <stop offset="50%" stop-color="#aa7c11"/>
+      <stop offset="100%" stop-color="#694d07"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bgDD)"/>
+  <circle cx="400" cy="300" r="180" fill="#18191f" stroke="url(#goldPlate)" stroke-width="4"/>
+  <circle cx="400" cy="300" r="140" fill="#121318"/>
+  <!-- Cloche Cover / Gourmet Serving Motif -->
+  <path d="M 290 320 C 290 220 510 220 510 320 Z" fill="none" stroke="url(#goldPlate)" stroke-width="8"/>
+  <line x1="270" y1="330" x2="530" y2="330" stroke="url(#goldPlate)" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="400" cy="205" r="14" fill="#d4af37"/>
+  <!-- Elegant Sparkles -->
+  <polygon points="400,140 405,155 420,160 405,165 400,180 395,165 380,160 395,155" fill="#f5cd79"/>
+  <text x="400" y="440" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-weight="900" font-size="24" fill="#d4af37" letter-spacing="4">CHEF'S SIGNATURE CREATION</text>
+</svg>
