@@ -221,7 +221,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                     $stmtSub->close();
 
                                     // Provision Default Tables (T-1 to T-N)
-                                    $stmtTable = $conn->prepare("INSERT INTO tables (restaurant_id, table_number, qr_code, status, capacity) VALUES (?, ?, ?, 'AVAILABLE', 4)");
+                                    $stmtTable = $conn->prepare("INSERT INTO tables (restaurant_id, table_number, qr_code, status, capacity) VALUES (?, ?, ?, 'vacant', 4)");
                                     for ($i = 1; $i <= $tableCount; $i++) {
                                         $tNum = "T-" . $i;
                                         $qrCode = "QR-" . $restCode . "-" . $i;
@@ -338,25 +338,26 @@ $csrfField = CSRF::getField();
             </div>
 
             <div class="p-4 rounded-xl bg-amber-500/10 border border-amber-500/20 text-xs text-amber-300 font-medium space-y-1">
-                <div class="font-bold">⚠️ Save these credentials securely now.</div>
+                <div class="font-bold inline-flex items-center gap-1.5"><?= Icon::svg('alert-triangle', 'w-4 h-4 shrink-0') ?> Save these credentials securely now.</div>
                 <div>The password is not stored in plaintext anywhere in database records or audit logs and will not be displayed again.</div>
             </div>
 
             <div class="flex flex-wrap items-center gap-3">
-                <button type="button" onclick="copyField('created-login', 'Copy Login Email')" id="btn-copy-user" class="px-5 py-2.5 rounded-2xl bg-amber-500 text-zinc-950 font-black text-xs hover:bg-amber-400 transition-all flex items-center space-x-1.5 shadow-lg shadow-amber-500/20">
-                    <span>📋</span>
+                <button type="button" onclick="copyField('created-login', 'Copy Login Email')" id="btn-copy-user" class="px-5 py-2.5 rounded-2xl bg-amber-500 text-zinc-950 font-bold text-xs hover:bg-amber-400 transition-colors flex items-center space-x-1.5 shadow-lg shadow-amber-500/20">
+                    <?= Icon::svg('copy', 'w-3.5 h-3.5') ?>
                     <span>Copy Login Email</span>
                 </button>
-                <button type="button" onclick="copyField('created-password', 'Copy Password')" id="btn-copy-pass" class="px-5 py-2.5 rounded-2xl bg-amber-500 text-zinc-950 font-black text-xs hover:bg-amber-400 transition-all flex items-center space-x-1.5 shadow-lg shadow-amber-500/20">
-                    <span>🔑</span>
+                <button type="button" onclick="copyField('created-password', 'Copy Password')" id="btn-copy-pass" class="px-5 py-2.5 rounded-2xl bg-amber-500 text-zinc-950 font-bold text-xs hover:bg-amber-400 transition-colors flex items-center space-x-1.5 shadow-lg shadow-amber-500/20">
+                    <?= Icon::svg('key', 'w-3.5 h-3.5') ?>
                     <span>Copy Password</span>
                 </button>
-                <button type="button" onclick="copyAllDetails()" id="btn-copy-all" class="px-5 py-2.5 rounded-2xl bg-zinc-800 text-white font-bold text-xs hover:bg-zinc-700 transition-all flex items-center space-x-1.5">
-                    <span>📦</span>
+                <button type="button" onclick="copyAllDetails()" id="btn-copy-all" class="px-5 py-2.5 rounded-2xl bg-zinc-800 text-white font-semibold text-xs hover:bg-zinc-700 transition-colors flex items-center space-x-1.5">
+                    <?= Icon::svg('box', 'w-3.5 h-3.5') ?>
                     <span>Copy All Details</span>
                 </button>
-                <a href="restaurants.php" class="px-6 py-2.5 rounded-2xl bg-emerald-500 text-zinc-950 font-black text-xs hover:bg-emerald-400 transition-all">
-                    Done →
+                <a href="restaurants.php" class="px-6 py-2.5 rounded-2xl bg-emerald-500 text-zinc-950 font-bold text-xs hover:bg-emerald-400 transition-colors inline-flex items-center gap-1.5">
+                    <span>Done</span>
+                    <?= Icon::svg('arrow-right', 'w-3.5 h-3.5') ?>
                 </a>
             </div>
         </div>
@@ -386,8 +387,8 @@ $csrfField = CSRF::getField();
     <?php else: ?>
 
         <?php if ($error): ?>
-            <div class="p-4 rounded-2xl bg-rose-500/10 border border-rose-500/30 text-rose-400 text-xs font-bold flex items-center space-x-2">
-                <span>⚠️</span>
+            <div class="p-4 rounded-2xl bg-rose-500/10 border border-rose-500/30 text-rose-400 text-xs font-semibold flex items-center space-x-2">
+                <?= Icon::svg('alert-triangle', 'w-4 h-4 shrink-0') ?>
                 <span><?= htmlspecialchars($error) ?></span>
             </div>
         <?php endif; ?>
@@ -492,7 +493,7 @@ $csrfField = CSRF::getField();
                         <label class="block text-xs font-bold text-zinc-400 mb-1.5">Admin Password *</label>
                         <div class="relative">
                             <input type="password" name="password" id="pass-field" required placeholder="••••••••••••" onkeyup="updatePassMeter(this.value);" class="w-full h-11 bg-zinc-950 border border-zinc-800 rounded-xl pl-3.5 pr-10 text-xs text-white placeholder-zinc-600 outline-none focus:border-amber-500">
-                            <button type="button" onclick="togglePassVisibility('pass-field');" class="absolute right-3 top-3 text-zinc-500 hover:text-white text-xs">👁️</button>
+                            <button type="button" onclick="togglePassVisibility('pass-field', this);" class="absolute right-3 top-3 text-zinc-400 hover:text-white transition-colors" aria-label="Toggle password"><?= Icon::svg('eye', 'w-4 h-4') ?></button>
                         </div>
                         <!-- Password Strength Indicator -->
                         <div class="mt-1.5 flex items-center space-x-2">
@@ -507,7 +508,7 @@ $csrfField = CSRF::getField();
                         <label class="block text-xs font-bold text-zinc-400 mb-1.5">Confirm Password *</label>
                         <div class="relative">
                             <input type="password" name="confirm_password" id="confirm-pass-field" required placeholder="••••••••••••" onkeyup="checkPassMatch();" class="w-full h-11 bg-zinc-950 border border-zinc-800 rounded-xl pl-3.5 pr-10 text-xs text-white placeholder-zinc-600 outline-none focus:border-amber-500">
-                            <button type="button" onclick="togglePassVisibility('confirm-pass-field');" class="absolute right-3 top-3 text-zinc-500 hover:text-white text-xs">👁️</button>
+                            <button type="button" onclick="togglePassVisibility('confirm-pass-field', this);" class="absolute right-3 top-3 text-zinc-400 hover:text-white transition-colors" aria-label="Toggle password"><?= Icon::svg('eye', 'w-4 h-4') ?></button>
                         </div>
                         <div id="match-hint" class="text-[10px] text-zinc-500 mt-1">Must match Admin Password</div>
                     </div>
@@ -555,9 +556,11 @@ $csrfField = CSRF::getField();
                 }
             }
 
-            function togglePassVisibility(fieldId) {
+            function togglePassVisibility(fieldId, btn) {
                 const el = document.getElementById(fieldId);
-                el.type = (el.type === 'password') ? 'text' : 'password';
+                const isPwd = el.type === 'password';
+                el.type = isPwd ? 'text' : 'password';
+                if (btn) btn.innerHTML = RMSIcon.svg(isPwd ? 'eye-off' : 'eye', 'w-4 h-4');
             }
 
             function updatePassMeter(val) {

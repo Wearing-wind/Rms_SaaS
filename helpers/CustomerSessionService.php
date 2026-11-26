@@ -30,7 +30,7 @@ class CustomerSessionService {
             return [
                 'valid' => false,
                 'code' => 403,
-                'title' => '🔒 Session Expired',
+                'title' => 'Session Expired',
                 'message' => 'Please scan the table QR code again to access checkout.'
             ];
         }
@@ -43,7 +43,7 @@ class CustomerSessionService {
             return [
                 'valid' => false,
                 'code' => 403,
-                'title' => '🔒 Session Expired',
+                'title' => 'Session Expired',
                 'message' => 'Your ordering session has expired. Please scan the table QR code again.'
             ];
         }
@@ -56,7 +56,7 @@ class CustomerSessionService {
             return [
                 'valid' => false,
                 'code' => 500,
-                'title' => '⚠️ Service Error',
+                'title' => 'Service Error',
                 'message' => 'Database connection unavailable.'
             ];
         }
@@ -78,7 +78,7 @@ class CustomerSessionService {
             return [
                 'valid' => false,
                 'code' => 500,
-                'title' => '⚠️ System Error',
+                'title' => 'System Error',
                 'message' => 'Unable to verify table session.'
             ];
         }
@@ -94,7 +94,7 @@ class CustomerSessionService {
             return [
                 'valid' => false,
                 'code' => 403,
-                'title' => '❌ Invalid Table Session',
+                'title' => 'Invalid Table Session',
                 'message' => 'The table QR token could not be verified. Please scan the official table QR code again.'
             ];
         }
@@ -103,7 +103,7 @@ class CustomerSessionService {
             return [
                 'valid' => false,
                 'code' => 403,
-                'title' => '🏢 Restaurant Unavailable',
+                'title' => 'Restaurant Unavailable',
                 'message' => 'This restaurant is currently unavailable.'
             ];
         }
@@ -112,7 +112,7 @@ class CustomerSessionService {
             return [
                 'valid' => false,
                 'code' => 403,
-                'title' => '❌ Table Currently Unavailable',
+                'title' => 'Table Currently Unavailable',
                 'message' => 'This table is no longer available.'
             ];
         }

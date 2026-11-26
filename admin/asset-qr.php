@@ -13,11 +13,11 @@ include 'includes/sidebar.php';
         <header class="sticky top-0 z-40 bg-zinc-950/90 backdrop-blur-xl border-b border-zinc-800/80 px-4 md:px-8 py-3.5">
             <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
                 <div>
-                    <h1 class="text-lg font-black text-white">📱 Asset QR Tracking & Label Printing</h1>
+                    <h1 class="text-lg font-black text-white flex items-center gap-2"><?= Icon::svg('qr-code', 'w-5 h-5 text-amber-400') ?> Asset QR Tracking & Label Printing</h1>
                     <p class="text-xs text-zinc-400">Generate QR code tags for physical asset inspection & instant details lookup</p>
                 </div>
-                <button onclick="window.print()" class="h-10 px-4 rounded-2xl bg-zinc-900 border border-zinc-800 text-zinc-300 font-bold text-xs hover:border-amber-500/40">
-                    🖨️ Print Selected QR Labels
+                <button onclick="window.print()" class="h-10 px-4 rounded-2xl bg-zinc-900 border border-zinc-800 text-zinc-300 font-bold text-xs hover:border-amber-500/40 inline-flex items-center gap-1.5">
+                    <?= Icon::svg('printer', 'w-3.5 h-3.5') ?> Print Selected QR Labels
                 </button>
             </div>
         </header>
@@ -27,7 +27,10 @@ include 'includes/sidebar.php';
             <!-- SEARCH & QUICK LOOKUP INPUT -->
             <div class="bg-zinc-900/90 border border-zinc-800 rounded-3xl p-5 shadow-xl space-y-3">
                 <div class="flex items-center gap-3">
-                    <input type="text" id="qrSearchInput" placeholder="🔍 Scan or type QR token / Asset Code / Serial Number..." class="flex-1 h-11 px-4 rounded-2xl bg-zinc-950 border border-zinc-800 text-sm text-white placeholder:text-zinc-500 outline-none focus:border-amber-500/50">
+                    <div class="relative flex-1">
+                        <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-500 pointer-events-none"><?= Icon::svg('search', 'w-4 h-4') ?></span>
+                        <input type="text" id="qrSearchInput" placeholder="Scan or type QR token / Asset Code / Serial Number..." class="w-full h-11 pl-10 pr-4 rounded-2xl bg-zinc-950 border border-zinc-800 text-sm text-white placeholder:text-zinc-500 outline-none focus:border-amber-500/50">
+                    </div>
                     <button onclick="lookupAssetByInput()" class="h-11 px-5 rounded-2xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-black text-xs shadow-lg shadow-amber-500/20">
                         Search Asset
                     </button>
@@ -50,7 +53,7 @@ include 'includes/sidebar.php';
                     <h3 id="detName" class="text-base font-black text-white">Asset Details</h3>
                     <span id="detCode" class="text-xs text-amber-400 font-mono font-bold"></span>
                 </div>
-                <button onclick="closeDetailModal()" class="text-zinc-400 hover:text-white text-lg">✕</button>
+                <button onclick="closeDetailModal()" aria-label="Close" class="text-zinc-400 hover:text-white p-1"><?= Icon::svg('x', 'w-4 h-4') ?></button>
             </div>
 
             <div class="grid grid-cols-2 gap-3 text-xs bg-zinc-950 p-3.5 rounded-2xl border border-zinc-800/80">
@@ -66,7 +69,7 @@ include 'includes/sidebar.php';
 
             <!-- MAINTENANCE HISTORY -->
             <div>
-                <h4 class="text-xs font-black text-white mb-2">🔧 Service & Maintenance History</h4>
+                <h4 class="text-xs font-black text-white mb-2 flex items-center gap-1.5"><?= Icon::svg('wrench', 'w-3.5 h-3.5 text-amber-400') ?> Service & Maintenance History</h4>
                 <div id="detMaint" class="space-y-2 max-h-40 overflow-y-auto no-scrollbar text-xs">
                     <div class="text-zinc-500">No maintenance logged</div>
                 </div>
@@ -74,7 +77,7 @@ include 'includes/sidebar.php';
 
             <!-- WARRANTY INFO -->
             <div>
-                <h4 class="text-xs font-black text-white mb-2">🛡️ Warranty Status</h4>
+                <h4 class="text-xs font-black text-white mb-2 flex items-center gap-1.5"><?= Icon::svg('shield', 'w-3.5 h-3.5 text-amber-400') ?> Warranty Status</h4>
                 <div id="detWarr" class="text-xs text-zinc-400 bg-zinc-950 p-3 rounded-2xl border border-zinc-800">
                     No active warranty policy found
                 </div>
@@ -121,7 +124,7 @@ include 'includes/sidebar.php';
                         <div>
                             <div class="text-xs font-black text-white truncate">${a.name}</div>
                             <div class="text-[10px] text-amber-400 font-mono font-bold mt-0.5">${a.asset_code}</div>
-                            <div class="text-[10px] text-zinc-500 mt-0.5">📍 ${a.assigned_location||'Store'}</div>
+                            <div class="text-[10px] text-zinc-500 mt-0.5 inline-flex items-center justify-center gap-1">${RMSIcon.svg('map-pin', 'w-3 h-3')} ${a.assigned_location||'Store'}</div>
                         </div>
                     </div>
                 `;

@@ -8,23 +8,25 @@ class Auth {
      */
     public static function startSession() {
         if (session_status() === PHP_SESSION_NONE) {
-            $isHttps = !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off';
+            if (!headers_sent()) {
+                $isHttps = !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off';
 
-            // Session fixation hardening: PHP must reject externally-supplied session IDs.
-            @ini_set('session.use_strict_mode', '1');
-            @ini_set('session.use_only_cookies', '1');
-            @ini_set('session.cookie_samesite', 'Lax');
+                // Session fixation hardening: PHP must reject externally-supplied session IDs.
+                @ini_set('session.use_strict_mode', '1');
+                @ini_set('session.use_only_cookies', '1');
+                @ini_set('session.cookie_samesite', 'Lax');
 
-            session_set_cookie_params([
-                'lifetime' => 0,
-                'path' => '/',
-                'domain' => '',
-                'secure' => $isHttps,
-                'httponly' => true,
-                'samesite' => 'Lax'
-            ]);
+                session_set_cookie_params([
+                    'lifetime' => 0,
+                    'path' => '/',
+                    'domain' => '',
+                    'secure' => $isHttps,
+                    'httponly' => true,
+                    'samesite' => 'Lax'
+                ]);
 
-            session_start();
+                session_start();
+            }
         }
 
         // Automatic session timeout (default 2 hours for idle session)
@@ -32,7 +34,7 @@ class Auth {
         if (isset($_SESSION['last_activity']) && (time() - $_SESSION['last_activity'] > $maxIdleTime)) {
             self::logout();
             // The session was destroyed; start a fresh one for this request only.
-            if (session_status() === PHP_SESSION_NONE) {
+            if (session_status() === PHP_SESSION_NONE && !headers_sent()) {
                 session_start();
             }
         }
@@ -80,7 +82,8 @@ class Auth {
                 exit;
             }
             http_response_code(404);
-            die('<!DOCTYPE html><html lang="en" class="h-full bg-zinc-950 text-white"><head><meta charset="UTF-8"><title>404 Page Not Found</title><script src="https://cdn.tailwindcss.com"></script></head><body class="h-full flex items-center justify-center p-4 text-center"><div class="max-w-md bg-zinc-900 border border-zinc-800 p-8 rounded-3xl space-y-4"><div class="text-6xl">⚠️</div><h1 class="text-2xl font-black text-white">404 - Page Not Found</h1><p class="text-xs text-zinc-400">The requested URL was not found on this server.</p><div class="pt-2"><a href="../index.php" class="inline-block px-5 py-2.5 rounded-2xl bg-amber-500 text-zinc-950 font-black text-xs">Go to Home Portal</a></div></div></body></html>');
+            $warnIcon = class_exists('Icon') ? Icon::svg('alert-triangle', 'w-7 h-7 text-amber-400') : '';
+            die('<!DOCTYPE html><html lang="en" class="h-full bg-zinc-950 text-white"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>404 Page Not Found</title><script src="https://cdn.tailwindcss.com"></script></head><body class="h-full flex items-center justify-center p-4 text-center font-sans antialiased"><div class="max-w-md w-full bg-zinc-900 border border-zinc-800 p-8 rounded-2xl space-y-4"><div class="w-14 h-14 rounded-2xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center mx-auto">' . $warnIcon . '</div><h1 class="text-2xl font-bold tracking-tight text-white">404 - Page Not Found</h1><p class="text-xs text-zinc-400 leading-relaxed">The requested URL was not found on this server.</p><div class="pt-2"><a href="../index.php" class="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-amber-500 text-zinc-950 font-bold text-xs active:scale-[0.97] transition-transform">Go to Home Portal</a></div></div></body></html>');
         }
     }
 
@@ -108,6 +111,22 @@ class Auth {
             }
 
             $pass = trim($_POST['kds_password'] ?? '');
+            $restCode = strtoupper(trim($_POST['restaurant_code'] ?? ''));
+
+            if ($tenantId <= 0 && $restCode !== '') {
+                $conn = getDBConnection();
+                if ($conn) {
+                    $rStmt = $conn->prepare("SELECT id FROM restaurants WHERE UPPER(restaurant_code) = ? AND status = 'ACTIVE' LIMIT 1");
+                    if ($rStmt) {
+                        $rStmt->bind_param("s", $restCode);
+                        $rStmt->execute();
+                        if ($rRow = $rStmt->get_result()->fetch_assoc()) {
+                            $tenantId = (int)$rRow['id'];
+                        }
+                        $rStmt->close();
+                    }
+                }
+            }
 
             if (class_exists('RateLimiter')) {
                 $rlKey = 'kds_login_' . $tenantId . '_' . ($_SERVER['REMOTE_ADDR'] ?? 'unknown');
@@ -159,7 +178,9 @@ class Auth {
                 if (class_exists('RateLimiter')) {
                     RateLimiter::hit($rlKey, 300);
                 }
-                $_SESSION['kds_error'] = 'Invalid Kitchen Password!';
+                $_SESSION['kds_error'] = ($tenantId <= 0)
+                    ? 'Enter a valid active Restaurant Code (e.g. RMS-0001) and Kitchen Password.'
+                    : 'Invalid Kitchen Password!';
             }
         }
 
@@ -168,33 +189,44 @@ class Auth {
             $error = $_SESSION['kds_error'] ?? null;
             unset($_SESSION['kds_error']);
             $csrfField = CSRF::getField();
+            $chefIcon = class_exists('Icon') ? Icon::svg('chef', 'w-7 h-7 text-amber-400') : '';
+            $warnIcon = class_exists('Icon') ? Icon::svg('alert-triangle', 'w-4 h-4 text-rose-400 shrink-0') : '';
+            $unlockIcon = class_exists('Icon') ? Icon::svg('unlock', 'w-4 h-4') : '';
+            $arrowLeftIcon = class_exists('Icon') ? Icon::svg('arrow-left', 'w-3.5 h-3.5') : '';
+            $codeField = ($tenantId <= 0)
+                ? '<div><label class="block text-[11px] font-semibold uppercase tracking-wider text-zinc-400 text-left mb-1.5">Restaurant Code</label><input type="text" name="restaurant_code" required placeholder="RMS-0001" autocomplete="off" class="w-full h-11 bg-zinc-950 border border-zinc-800 rounded-xl px-4 text-sm text-white placeholder-zinc-500 outline-none focus:border-amber-500 text-center font-mono font-semibold uppercase"></div>'
+                : '';
             echo '<!DOCTYPE html>
-<html lang="en" class="h-full bg-zinc-950 text-zinc-100">
+<html lang="en" class="h-full bg-[#090A0F] text-zinc-100">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kitchen Access Lock - QR Cafe</title>
+    <title>Kitchen Access Lock - RMS SaaS</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui, sans-serif; }
+    </style>
 </head>
-<body class="h-full flex items-center justify-center p-4 font-sans antialiased">
-    <div class="max-w-md w-full bg-zinc-900 border border-zinc-800 rounded-3xl p-8 shadow-2xl space-y-6 text-center">
-        <div class="text-6xl">👨‍🍳</div>
+<body class="h-full flex items-center justify-center p-4 antialiased">
+    <div class="max-w-md w-full bg-[#11131A] border border-white/10 rounded-2xl p-8 shadow-2xl space-y-6 text-center">
+        <div class="w-14 h-14 rounded-2xl bg-amber-500/10 border border-amber-500/25 flex items-center justify-center mx-auto">' . $chefIcon . '</div>
         <div>
-            <h1 class="text-xl font-black text-white">Kitchen Display System (KDS)</h1>
-            <p class="text-xs text-zinc-400 mt-1">Protected Area — Enter Kitchen Password to Continue</p>
+            <h1 class="text-xl font-bold tracking-tight text-white">Kitchen Display System (KDS)</h1>
+            <p class="text-xs text-zinc-400 mt-1">Protected Terminal &mdash; Enter Kitchen Password to Continue</p>
         </div>' .
-        ($error ? '<div class="p-3 rounded-2xl bg-rose-500/10 border border-rose-500/30 text-rose-400 text-xs font-bold">⚠️ ' . htmlspecialchars($error) . '</div>' : '') .
+        ($error ? '<div class="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs font-semibold flex items-center justify-center gap-2">' . $warnIcon . '<span>' . htmlspecialchars($error) . '</span></div>' : '') .
         '<form method="POST" class="space-y-4">' . $csrfField . '
-            <input type="hidden" name="kds_action" value="kds_login">
+            <input type="hidden" name="kds_action" value="kds_login">' . $codeField . '
             <div>
-                <input type="password" name="kds_password" required placeholder="Enter Kitchen Password" class="w-full h-12 bg-zinc-950 border border-zinc-800 rounded-2xl px-4 text-sm text-white placeholder-zinc-500 outline-none focus:border-amber-500 text-center font-bold">
+                <label class="block text-[11px] font-semibold uppercase tracking-wider text-zinc-400 text-left mb-1.5">Kitchen PIN / Password</label>
+                <input type="password" name="kds_password" required placeholder="Enter Kitchen Password" class="w-full h-12 bg-zinc-950 border border-zinc-800 rounded-xl px-4 text-sm text-white placeholder-zinc-500 outline-none focus:border-amber-500 text-center font-semibold">
             </div>
-            <button type="submit" class="h-12 w-full rounded-2xl bg-amber-500 text-zinc-950 font-black text-sm active:scale-95 shadow-lg shadow-amber-500/20">
-                🔓 Unlock Kitchen Display
+            <button type="submit" class="h-12 w-full rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold text-sm active:scale-[0.97] transition-all flex items-center justify-center gap-2 shadow-lg shadow-amber-500/20">
+                ' . $unlockIcon . '<span>Unlock Kitchen Display</span>
             </button>
         </form>
-        <div class="pt-1">
-            <a href="admin/login.php" class="text-xs text-zinc-500 font-bold hover:text-amber-400 transition-colors">← Back to Staff & Manager Portal</a>
+        <div class="pt-1 flex justify-center">
+            <a href="admin/login.php" class="inline-flex items-center gap-1.5 text-xs text-zinc-400 font-semibold hover:text-amber-400 transition-colors">' . $arrowLeftIcon . '<span>Back to Staff &amp; Manager Portal</span></a>
         </div>
     </div>
 </body>

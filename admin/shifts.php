@@ -122,18 +122,18 @@ if (empty($availableRegisters)) {
             </div>
             <div class="flex items-center gap-2">
                 <?php if (!$activeShift): ?>
-                    <button onclick="document.getElementById('openShiftModal').classList.remove('hidden')" class="px-4 py-2 rounded-xl bg-amber-500 text-zinc-950 font-black text-xs active:scale-95 shadow-lg shadow-amber-500/20">
-                        🔑 Open Register Shift
+                    <button onclick="document.getElementById('openShiftModal').classList.remove('hidden')" class="px-4 py-2 rounded-xl bg-amber-500 text-zinc-950 font-black text-xs active:scale-95 shadow-lg shadow-amber-500/20 inline-flex items-center gap-1.5">
+                        <?= Icon::svg('lock', 'w-3.5 h-3.5') ?> Open Register Shift
                     </button>
                 <?php else: ?>
-                    <button onclick="document.getElementById('cashInModal').classList.remove('hidden')" class="px-3.5 py-2 rounded-xl bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 font-bold text-xs hover:bg-emerald-500/30">
-                        ➕ Cash In
+                    <button onclick="document.getElementById('cashInModal').classList.remove('hidden')" class="px-3.5 py-2 rounded-xl bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 font-bold text-xs hover:bg-emerald-500/30 inline-flex items-center gap-1.5">
+                        <?= Icon::svg('arrow-down-left', 'w-3.5 h-3.5') ?> Cash In
                     </button>
-                    <button onclick="document.getElementById('cashOutModal').classList.remove('hidden')" class="px-3.5 py-2 rounded-xl bg-rose-500/20 border border-rose-500/30 text-rose-400 font-bold text-xs hover:bg-rose-500/30">
-                        ➖ Cash Out
+                    <button onclick="document.getElementById('cashOutModal').classList.remove('hidden')" class="px-3.5 py-2 rounded-xl bg-rose-500/20 border border-rose-500/30 text-rose-400 font-bold text-xs hover:bg-rose-500/30 inline-flex items-center gap-1.5">
+                        <?= Icon::svg('arrow-up-right', 'w-3.5 h-3.5') ?> Cash Out
                     </button>
-                    <button onclick="document.getElementById('closeShiftModal').classList.remove('hidden')" class="px-4 py-2 rounded-xl bg-rose-500 text-white font-black text-xs active:scale-95 shadow-lg shadow-rose-500/20">
-                        🔒 Close Shift
+                    <button onclick="document.getElementById('closeShiftModal').classList.remove('hidden')" class="px-4 py-2 rounded-xl bg-rose-500 text-white font-black text-xs active:scale-95 shadow-lg shadow-rose-500/20 inline-flex items-center gap-1.5">
+                        <?= Icon::svg('lock', 'w-3.5 h-3.5') ?> Close Shift
                     </button>
                 <?php endif; ?>
             </div>
@@ -142,25 +142,25 @@ if (empty($availableRegisters)) {
         <main class="max-w-7xl mx-auto px-4 md:px-8 pt-6 space-y-6">
 
             <?php if ($message): ?>
-                <div class="p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-bold">✅ <?= htmlspecialchars($message) ?></div>
+                <div class="p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-bold flex items-center gap-2"><?= Icon::svg('check-circle', 'w-4 h-4 shrink-0') ?><span><?= htmlspecialchars($message) ?></span></div>
             <?php endif; ?>
             <?php if ($error): ?>
-                <div class="p-3.5 rounded-2xl bg-rose-500/10 border border-rose-500/30 text-rose-400 text-xs font-bold">⚠️ <?= htmlspecialchars($error) ?></div>
+                <div class="p-3.5 rounded-2xl bg-rose-500/10 border border-rose-500/30 text-rose-400 text-xs font-bold flex items-center gap-2"><?= Icon::svg('alert-circle', 'w-4 h-4 shrink-0') ?><span><?= htmlspecialchars($error) ?></span></div>
             <?php endif; ?>
 
             <!-- ACTIVE SHIFT DASHBOARD OR NO ACTIVE SHIFT BANNER -->
             <?php if (!$activeShift): ?>
                 <div class="bg-zinc-900 border border-zinc-800 rounded-3xl p-8 text-center space-y-4">
-                    <div class="w-16 h-16 rounded-3xl bg-zinc-800 text-zinc-500 flex items-center justify-center font-black text-3xl mx-auto">
-                        🔑
+                    <div class="w-16 h-16 rounded-3xl bg-zinc-800 text-amber-400 flex items-center justify-center mx-auto">
+                        <?= Icon::svg('lock', 'w-7 h-7') ?>
                     </div>
                     <div class="space-y-1 max-w-md mx-auto">
                         <h2 class="text-xl font-black text-white">No Active Register Shift Open</h2>
                         <p class="text-xs text-zinc-400">Open a cash register shift to set your opening float, accept table customer payments, and track cash movements.</p>
                     </div>
                     <div>
-                        <button onclick="document.getElementById('openShiftModal').classList.remove('hidden')" class="px-6 py-3 rounded-2xl bg-amber-500 text-zinc-950 font-black text-xs active:scale-95 shadow-lg shadow-amber-500/20">
-                            🔑 Open Register Shift Now
+                        <button onclick="document.getElementById('openShiftModal').classList.remove('hidden')" class="px-6 py-3 rounded-2xl bg-amber-500 text-zinc-950 font-black text-xs active:scale-95 shadow-lg shadow-amber-500/20 inline-flex items-center gap-2">
+                            <?= Icon::svg('lock', 'w-4 h-4') ?> Open Register Shift Now
                         </button>
                     </div>
                 </div>
@@ -169,8 +169,8 @@ if (empty($availableRegisters)) {
                 <div class="bg-zinc-900 border border-zinc-800 rounded-3xl p-6 space-y-6">
                     <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-zinc-800/80 pb-5">
                         <div class="flex items-center gap-3">
-                            <div class="w-12 h-12 rounded-2xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-black text-xl">
-                                🟢
+                            <div class="w-12 h-12 rounded-2xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center">
+                                <span class="w-3.5 h-3.5 rounded-full bg-emerald-400"></span>
                             </div>
                             <div>
                                 <div class="flex items-center gap-2">
@@ -224,7 +224,7 @@ if (empty($availableRegisters)) {
                         </div>
                         <div class="p-3.5 rounded-2xl bg-zinc-950 border border-zinc-800 space-y-0.5">
                             <span class="text-[10px] font-extrabold uppercase text-zinc-500">Digital QR</span>
-                            <div class="text-sm font-black text-purple-400 font-mono">Rs. <?= number_format($activeShift['digital_sales'], 2) ?></div>
+                            <div class="text-sm font-black text-amber-400 font-mono">Rs. <?= number_format($activeShift['digital_sales'], 2) ?></div>
                         </div>
                         <div class="p-3.5 rounded-2xl bg-zinc-950 border border-amber-500/30 space-y-0.5">
                             <span class="text-[10px] font-extrabold uppercase text-amber-400">Total Sales</span>
@@ -265,7 +265,7 @@ if (empty($availableRegisters)) {
                             <?php else: ?>
                                 <?php foreach ($shiftsHistory as $sh):
                                     $var = (float)($sh['variance'] ?? 0);
-                                    $varBadge = $var == 0 ? 'bg-emerald-500/20 text-emerald-400 border-emerald-500/30' : ($var > 0 ? 'bg-purple-500/20 text-purple-400 border-purple-500/30' : 'bg-rose-500/20 text-rose-400 border-rose-500/30');
+                                    $varBadge = $var == 0 ? 'bg-emerald-500/20 text-emerald-400 border-emerald-500/30' : ($var > 0 ? 'bg-amber-500/20 text-amber-400 border-amber-500/30' : 'bg-rose-500/20 text-rose-400 border-rose-500/30');
                                     $varLabel = $var == 0 ? 'BALANCED' : ($var > 0 ? '+Rs. ' . number_format($var, 2) . ' OVER' : '-Rs. ' . number_format(abs($var), 2) . ' SHORT');
                                 ?>
                                     <tr class="hover:bg-zinc-800/40">
@@ -289,7 +289,7 @@ if (empty($availableRegisters)) {
                                             </span>
                                         </td>
                                         <td class="py-3 px-3 text-right">
-                                            <a href="shifts.php?view_shift_id=<?= $sh['id'] ?>" class="px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-amber-400 font-bold text-[11px]">👁️ Details</a>
+                                            <a href="shifts.php?view_shift_id=<?= $sh['id'] ?>" class="px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-amber-400 font-bold text-[11px] inline-flex items-center gap-1"><?= Icon::svg('eye', 'w-3 h-3') ?> Details</a>
                                         </td>
                                     </tr>
                                 <?php endforeach; ?>
@@ -308,8 +308,8 @@ if (empty($availableRegisters)) {
             <?= CSRF::getField() ?>
             <input type="hidden" name="action" value="open_shift">
             <div class="flex justify-between items-center border-b border-zinc-800 pb-3">
-                <h3 class="font-black text-white text-base">🔑 Open Register Shift</h3>
-                <button type="button" onclick="document.getElementById('openShiftModal').classList.add('hidden')" class="text-zinc-400 hover:text-white">✕</button>
+                <h3 class="font-black text-white text-base flex items-center gap-2"><?= Icon::svg('lock', 'w-4 h-4 text-amber-400') ?> Open Register Shift</h3>
+                <button type="button" onclick="document.getElementById('openShiftModal').classList.add('hidden')" aria-label="Close" class="text-zinc-400 hover:text-white p-1"><?= Icon::svg('x', 'w-4 h-4') ?></button>
             </div>
             <div class="space-y-3 text-xs">
                 <div class="grid grid-cols-2 gap-2">
@@ -349,8 +349,8 @@ if (empty($availableRegisters)) {
                 <?= CSRF::getField() ?>
                 <input type="hidden" name="action" value="cash_in">
                 <div class="flex justify-between items-center border-b border-zinc-800 pb-3">
-                    <h3 class="font-black text-white text-base">➕ Record Cash In</h3>
-                    <button type="button" onclick="document.getElementById('cashInModal').classList.add('hidden')" class="text-zinc-400 hover:text-white">✕</button>
+                    <h3 class="font-black text-white text-base flex items-center gap-2"><?= Icon::svg('arrow-down-left', 'w-4 h-4 text-emerald-400') ?> Record Cash In</h3>
+                    <button type="button" onclick="document.getElementById('cashInModal').classList.add('hidden')" aria-label="Close" class="text-zinc-400 hover:text-white p-1"><?= Icon::svg('x', 'w-4 h-4') ?></button>
                 </div>
                 <div class="space-y-3 text-xs">
                     <div>
@@ -375,8 +375,8 @@ if (empty($availableRegisters)) {
                 <?= CSRF::getField() ?>
                 <input type="hidden" name="action" value="cash_out">
                 <div class="flex justify-between items-center border-b border-zinc-800 pb-3">
-                    <h3 class="font-black text-white text-base">➖ Record Cash Out</h3>
-                    <button type="button" onclick="document.getElementById('cashOutModal').classList.add('hidden')" class="text-zinc-400 hover:text-white">✕</button>
+                    <h3 class="font-black text-white text-base flex items-center gap-2"><?= Icon::svg('arrow-up-right', 'w-4 h-4 text-rose-400') ?> Record Cash Out</h3>
+                    <button type="button" onclick="document.getElementById('cashOutModal').classList.add('hidden')" aria-label="Close" class="text-zinc-400 hover:text-white p-1"><?= Icon::svg('x', 'w-4 h-4') ?></button>
                 </div>
                 <div class="space-y-3 text-xs">
                     <div>
@@ -416,8 +416,8 @@ if (empty($availableRegisters)) {
                 <?= CSRF::getField() ?>
                 <input type="hidden" name="action" value="close_shift">
                 <div class="flex justify-between items-center border-b border-zinc-800 pb-3">
-                    <h3 class="font-black text-white text-base">🔒 Close Register Shift #<?= $activeShift['id'] ?></h3>
-                    <button type="button" onclick="document.getElementById('closeShiftModal').classList.add('hidden')" class="text-zinc-400 hover:text-white">✕</button>
+                    <h3 class="font-black text-white text-base flex items-center gap-2"><?= Icon::svg('lock', 'w-4 h-4 text-rose-400') ?> Close Register Shift #<?= $activeShift['id'] ?></h3>
+                    <button type="button" onclick="document.getElementById('closeShiftModal').classList.add('hidden')" aria-label="Close" class="text-zinc-400 hover:text-white p-1"><?= Icon::svg('x', 'w-4 h-4') ?></button>
                 </div>
 
                 <!-- EXPECTED CASH BREAKDOWN SUMMARY -->
@@ -484,7 +484,7 @@ if (empty($availableRegisters)) {
                         </div>
                         <p class="text-xs text-zinc-400">Cashier: <?= htmlspecialchars($viewShiftDetail['staff_name']) ?> &middot; Register: <?= htmlspecialchars($viewShiftDetail['register_name']) ?></p>
                     </div>
-                    <a href="shifts.php" class="text-zinc-400 hover:text-white font-bold text-sm">✕ Close</a>
+                    <a href="shifts.php" class="text-zinc-400 hover:text-white font-bold text-sm inline-flex items-center gap-1"><?= Icon::svg('x', 'w-3.5 h-3.5') ?> Close</a>
                 </div>
 
                 <div class="grid grid-cols-2 md:grid-cols-3 gap-3 text-xs">
@@ -510,7 +510,7 @@ if (empty($availableRegisters)) {
                     </div>
                     <div class="p-3 rounded-2xl bg-zinc-950 space-y-0.5">
                         <span class="text-zinc-500 font-bold">Digital QR Sales</span>
-                        <div class="text-purple-400 font-mono font-bold">Rs. <?= number_format($viewShiftDetail['digital_sales'], 2) ?></div>
+                        <div class="text-amber-400 font-mono font-bold">Rs. <?= number_format($viewShiftDetail['digital_sales'], 2) ?></div>
                     </div>
                     <div class="p-3 rounded-2xl bg-zinc-950 space-y-0.5">
                         <span class="text-zinc-500 font-bold">Expected Cash</span>
@@ -522,7 +522,7 @@ if (empty($availableRegisters)) {
                     </div>
                     <div class="p-3 rounded-2xl bg-zinc-950 space-y-0.5">
                         <span class="text-zinc-500 font-bold">Variance</span>
-                        <div class="font-mono font-black <?= $viewShiftDetail['variance'] == 0 ? 'text-emerald-400' : ($viewShiftDetail['variance'] > 0 ? 'text-purple-400' : 'text-rose-400') ?>">
+                        <div class="font-mono font-black <?= $viewShiftDetail['variance'] == 0 ? 'text-emerald-400' : ($viewShiftDetail['variance'] > 0 ? 'text-amber-400' : 'text-rose-400') ?>">
                             Rs. <?= number_format($viewShiftDetail['variance'], 2) ?>
                         </div>
                     </div>
@@ -600,7 +600,7 @@ if (empty($availableRegisters)) {
             preview.className = 'font-black font-mono text-sm text-emerald-400';
             preview.innerText = 'Rs. 0.00 (BALANCED)';
         } else if (diff > 0) {
-            preview.className = 'font-black font-mono text-sm text-purple-400';
+            preview.className = 'font-black font-mono text-sm text-amber-400';
             preview.innerText = '+Rs. ' + diff.toFixed(2) + ' (OVER)';
         } else {
             preview.className = 'font-black font-mono text-sm text-rose-400';

@@ -38,6 +38,13 @@
   // -------------------------------------------------------------------
   let offlineBanner = null;
 
+  function svgIcon(name, cls) {
+    if (window.RMSIcon && typeof window.RMSIcon.svg === 'function') {
+      return window.RMSIcon.svg(name, cls || 'w-4 h-4');
+    }
+    return '';
+  }
+
   function createOfflineBanner() {
     if (offlineBanner) return offlineBanner;
 
@@ -47,7 +54,7 @@
     offlineBanner.setAttribute('role', 'alert');
     offlineBanner.innerHTML = `
       <div class="rms-toast-content">
-        <span class="rms-toast-icon">⚡</span>
+        <span class="rms-toast-icon">${svgIcon('bolt', 'w-4 h-4')}</span>
         <span class="rms-toast-text"><strong>Internet Connection Lost.</strong> RMS SaaS requires an active connection for real-time operations.</span>
       </div>
     `;
@@ -64,7 +71,7 @@
       if (!banner.classList.contains('hidden')) {
         banner.innerHTML = `
           <div class="rms-toast-content">
-            <span class="rms-toast-icon">✅</span>
+            <span class="rms-toast-icon">${svgIcon('check-circle', 'w-4 h-4 text-emerald-400')}</span>
             <span class="rms-toast-text"><strong>Internet Connection Restored.</strong> System reconnected.</span>
           </div>
         `;
@@ -77,7 +84,7 @@
           banner.classList.add('rms-toast-offline');
           banner.innerHTML = `
             <div class="rms-toast-content">
-              <span class="rms-toast-icon">⚡</span>
+              <span class="rms-toast-icon">${svgIcon('bolt', 'w-4 h-4')}</span>
               <span class="rms-toast-text"><strong>Internet Connection Lost.</strong> RMS SaaS requires an active connection for real-time operations.</span>
             </div>
           `;
@@ -137,7 +144,7 @@
     installBanner.className = 'rms-install-toast';
     installBanner.innerHTML = `
       <div class="rms-install-card">
-        <div class="rms-install-icon">⚡</div>
+        <div class="rms-install-icon">${svgIcon('bolt', 'w-5 h-5')}</div>
         <div class="rms-install-info">
           <div class="rms-install-title">Install RMS SaaS App</div>
           <div class="rms-install-desc">Add RMS to your home screen for quick access and an app-like experience.</div>

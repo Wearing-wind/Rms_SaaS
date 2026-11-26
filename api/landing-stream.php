@@ -28,14 +28,14 @@ $stmt->close();
 
 $defaults = [
     'brand_name' => 'QR Cafe & Dining',
-    'brand_logo' => '☕',
+    'brand_logo' => 'coffee',
     'brand_logo_image' => '',
-    'hero_badge' => '⭐ Gourmet Culinary Experience',
+    'hero_badge' => 'Gourmet Culinary Experience',
     'hero_title' => 'Artisanal Flavors & Modern Dining',
     'hero_subtitle' => 'Experience handcrafted gourmet meals, freshly brewed espresso, and seamless digital table ordering.',
     'hero_cta_primary' => 'Explore Full Menu',
     'hero_cta_secondary' => 'Order via QR',
-    'qr_notice_text' => '📱 Scan QR code on your dining table to order instantly',
+    'qr_notice_text' => 'Scan the QR code on your dining table to order instantly',
     'about_badge' => 'OUR HERITAGE & PASSION',
     'about_title' => 'Crafting Unforgettable Culinary Memories',
     'about_text' => 'Founded with a passion for exceptional taste, our kitchen combines locally sourced organic ingredients with master culinary craftsmanship.',

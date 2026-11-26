@@ -11,8 +11,8 @@ include 'includes/sidebar.php';
     <div class="md:pl-64 min-h-screen">
         <header class="sticky top-0 z-40 bg-zinc-950/90 backdrop-blur-xl border-b border-zinc-800/80 px-4 md:px-8 py-3.5">
             <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
-                <div><h1 class="text-lg font-black text-white">📥 Goods Receiving</h1><p class="text-xs text-zinc-400">Receive stock against purchase orders</p></div>
-                <a href="purchase-orders.php" class="h-10 px-4 rounded-2xl bg-zinc-900 border border-zinc-800 text-zinc-300 font-bold text-xs flex items-center gap-1.5 hover:border-amber-500/40">← Back to POs</a>
+                <div><h1 class="text-lg font-black text-white flex items-center gap-2"><?= Icon::svg('arrow-down-left', 'w-5 h-5 text-amber-400') ?> Goods Receiving</h1><p class="text-xs text-zinc-400">Receive stock against purchase orders</p></div>
+                <a href="purchase-orders.php" class="h-10 px-4 rounded-2xl bg-zinc-900 border border-zinc-800 text-zinc-300 font-bold text-xs flex items-center gap-1.5 hover:border-amber-500/40">&larr; Back to POs</a>
             </div>
         </header>
         <main class="max-w-7xl mx-auto px-4 md:px-8 pt-4 pb-8">
@@ -21,13 +21,13 @@ include 'includes/sidebar.php';
                     <div class="text-sm font-black text-amber-400 mb-2">Loading PO details...</div>
                 </div>
                 <div id="receiveForm" class="bg-zinc-900/90 border border-zinc-800 rounded-3xl p-5 shadow-xl space-y-4">
-                    <h2 class="text-sm font-black text-white">📦 Receive Items</h2>
+                    <h2 class="text-sm font-black text-white flex items-center gap-2"><?= Icon::svg('box', 'w-4 h-4 text-amber-400') ?> Receive Items</h2>
                     <div id="receiveLines" class="space-y-3"></div>
-                    <button onclick="submitReceive()" class="w-full h-11 rounded-2xl bg-emerald-500 text-zinc-950 font-black text-xs shadow-lg shadow-emerald-500/20">✅ Confirm Goods Receipt</button>
+                    <button onclick="submitReceive()" class="w-full h-11 rounded-2xl bg-emerald-500 text-zinc-950 font-black text-xs shadow-lg shadow-emerald-500/20 inline-flex items-center justify-center gap-2"><?= Icon::svg('check', 'w-4 h-4') ?> Confirm Goods Receipt</button>
                 </div>
             <?php else: ?>
                 <div class="text-center py-12">
-                    <div class="text-4xl mb-3">📥</div>
+                    <div class="w-14 h-14 mx-auto mb-3 rounded-2xl bg-zinc-900 border border-zinc-800 flex items-center justify-center text-zinc-400"><?= Icon::svg('arrow-down-left', 'w-7 h-7') ?></div>
                     <div class="text-zinc-500 text-sm mb-3">Select a Purchase Order to receive goods</div>
                     <a href="purchase-orders.php" class="px-4 py-2 rounded-xl bg-amber-500 text-zinc-950 font-bold text-xs">View Purchase Orders</a>
                 </div>
@@ -49,12 +49,12 @@ include 'includes/sidebar.php';
             document.getElementById('poDetails').innerHTML = `
                 <div class="flex items-center justify-between mb-3">
                     <div class="text-sm font-black text-amber-400">${o.po_number}</div>
-                    <span class="text-lg font-black text-white">Rs.${parseFloat(o.total_amount).toLocaleString()}</span>
+                    <span class="text-lg font-black text-white tabular-nums">Rs.${parseFloat(o.total_amount).toLocaleString()}</span>
                 </div>
-                <div class="grid grid-cols-3 gap-3 text-[10px] text-zinc-400">
-                    <div>🏭 ${o.supplier_name}</div>
-                    <div>📅 Ordered: ${o.order_date||'—'}</div>
-                    <div>⏰ Expected: ${o.expected_date||'—'}</div>
+                <div class="grid grid-cols-3 gap-3 text-[10px] text-zinc-400 tabular-nums">
+                    <div class="inline-flex items-center gap-1">${RMSIcon.svg('building', 'w-3 h-3 text-zinc-500')} ${o.supplier_name}</div>
+                    <div class="inline-flex items-center gap-1">${RMSIcon.svg('calendar', 'w-3 h-3 text-zinc-500')} Ordered: ${o.order_date||'—'}</div>
+                    <div class="inline-flex items-center gap-1">${RMSIcon.svg('clock', 'w-3 h-3 text-zinc-500')} Expected: ${o.expected_date||'—'}</div>
                 </div>`;
 
             const lines = document.getElementById('receiveLines');

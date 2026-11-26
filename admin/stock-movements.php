@@ -9,7 +9,7 @@ include 'includes/sidebar.php';
     <div class="md:pl-64 min-h-screen">
         <header class="sticky top-0 z-40 bg-zinc-950/90 backdrop-blur-xl border-b border-zinc-800/80 px-4 md:px-8 py-3.5">
             <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-                <div><h1 class="text-lg font-black text-white">🔄 Stock Movements</h1><p class="text-xs text-zinc-400">Immutable audit trail of all inventory transactions</p></div>
+                <div><h1 class="text-lg font-black text-white flex items-center gap-2"><?= Icon::svg('refresh-cw', 'w-5 h-5 text-amber-400') ?> Stock Movements</h1><p class="text-xs text-zinc-400">Immutable audit trail of all inventory transactions</p></div>
                 <div class="flex items-center gap-2 flex-wrap">
                     <select id="filterType" onchange="load()" class="h-9 px-3 rounded-xl bg-zinc-900 border border-zinc-800 text-[10px] text-white outline-none">
                         <option value="">All Movement Types</option>
@@ -45,14 +45,14 @@ include 'includes/sidebar.php';
             const el = document.getElementById('movementsList');
             if (items.length===0) { el.innerHTML='<div class="text-center py-12 text-zinc-500 text-sm">No movements found</div>'; return; }
             el.innerHTML = items.map(t => {
-                const icon = t.direction==='in' ? '📥' : '📤';
+                const icon = t.direction==='in' ? RMSIcon.svg('arrow-down-left', 'w-4 h-4 text-emerald-400') : RMSIcon.svg('arrow-up-right', 'w-4 h-4 text-rose-400');
                 const color = t.direction==='in' ? 'emerald' : 'rose';
                 const sign = t.direction==='in' ? '+' : '-';
-                const typeColors = {purchase:'blue',consumption:'purple',waste:'rose',adjustment:'amber',transfer:'cyan',return:'emerald',damage:'red',manual:'zinc'};
+                const typeColors = {purchase:'blue',consumption:'amber',waste:'rose',adjustment:'amber',transfer:'cyan',return:'emerald',damage:'red',manual:'zinc'};
                 const tc = typeColors[t.type]||'zinc';
-                return `<div class="bg-zinc-900/90 border border-zinc-800 rounded-2xl p-3 flex items-center justify-between hover:border-zinc-700 transition-all">
+                return `<div class="bg-zinc-900/90 border border-zinc-800 rounded-2xl p-3 flex items-center justify-between hover:border-zinc-700 transition-all tabular-nums">
                     <div class="flex items-center gap-3">
-                        <span class="text-xl">${icon}</span>
+                        <span class="w-9 h-9 rounded-xl bg-zinc-950 border border-zinc-800 flex items-center justify-center">${icon}</span>
                         <div>
                             <div class="text-xs font-bold text-white">${t.item_name}</div>
                             <div class="flex items-center gap-2 mt-0.5">

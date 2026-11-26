@@ -13,7 +13,7 @@ include 'includes/sidebar.php';
         <header class="sticky top-0 z-40 bg-zinc-950/90 backdrop-blur-xl border-b border-zinc-800/80 px-4 md:px-8 py-3.5">
             <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
                 <div>
-                    <h1 class="text-lg font-black text-white">⚖️ Physical Stock Audit</h1>
+                    <h1 class="text-lg font-black text-white flex items-center gap-2"><?= Icon::svg('scale', 'w-5 h-5 text-amber-400') ?> Physical Stock Audit</h1>
                     <p class="text-xs text-zinc-400">Reconcile physical inventory counts against system balances & approve variance adjustments</p>
                 </div>
                 <button onclick="openAuditModal()" class="h-10 px-4 rounded-2xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-black text-xs shadow-lg shadow-amber-500/20">
@@ -27,7 +27,7 @@ include 'includes/sidebar.php';
             <!-- AUDIT HISTORY TABLE -->
             <div class="bg-zinc-900/90 border border-zinc-800 rounded-3xl p-5 shadow-xl space-y-4">
                 <div class="flex items-center justify-between">
-                    <h2 class="text-sm font-black text-white">📋 Audit History & Variance Log</h2>
+                    <h2 class="text-sm font-black text-white flex items-center gap-2"><?= Icon::svg('clipboard', 'w-4 h-4 text-amber-400') ?> Audit History & Variance Log</h2>
                     <span class="text-xs text-zinc-500">Immutable Audit Trail</span>
                 </div>
                 <div id="auditLogList" class="space-y-2">
@@ -42,8 +42,8 @@ include 'includes/sidebar.php';
     <div id="auditModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
         <div class="bg-zinc-900 border border-zinc-800 rounded-3xl w-full max-w-md shadow-2xl">
             <div class="p-5 border-b border-zinc-800 flex items-center justify-between">
-                <h2 class="text-sm font-black text-white">⚖️ Record Stock Audit</h2>
-                <button onclick="closeAuditModal()" class="text-zinc-400 hover:text-white text-lg">✕</button>
+                <h2 class="text-sm font-black text-white flex items-center gap-2"><?= Icon::svg('scale', 'w-4 h-4 text-amber-400') ?> Record Stock Audit</h2>
+                <button onclick="closeAuditModal()" aria-label="Close" class="text-zinc-400 hover:text-white p-1"><?= Icon::svg('x', 'w-4 h-4') ?></button>
             </div>
             <form id="auditForm" class="p-5 space-y-4" onsubmit="submitAudit(event)">
                 <input type="hidden" name="csrf_token" value="<?php echo $csrfToken; ?>">
@@ -81,7 +81,7 @@ include 'includes/sidebar.php';
                     <textarea name="notes" placeholder="Reason for physical discrepancy (e.g. Month-end count verification)" rows="2" class="w-full px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white outline-none resize-none focus:border-amber-500/50"></textarea>
                 </div>
 
-                <button type="submit" class="w-full h-11 rounded-2xl bg-amber-500 text-zinc-950 font-black text-xs shadow-lg shadow-amber-500/20">💾 Post Physical Audit</button>
+                <button type="submit" class="w-full h-11 rounded-2xl bg-amber-500 text-zinc-950 font-black text-xs shadow-lg shadow-amber-500/20 inline-flex items-center justify-center gap-2"><?= Icon::svg('check', 'w-4 h-4') ?> Post Physical Audit</button>
             </form>
         </div>
     </div>
@@ -139,7 +139,7 @@ include 'includes/sidebar.php';
                 return `
                     <div class="bg-zinc-950 border border-zinc-800/80 rounded-2xl p-3 flex items-center justify-between hover:border-amber-500/30 transition-all">
                         <div class="flex items-center gap-3">
-                            <span class="text-xl">⚖️</span>
+                            <span class="w-9 h-9 rounded-xl bg-zinc-900 border border-zinc-800 flex items-center justify-center text-amber-400">${RMSIcon.svg('scale', 'w-4 h-4')}</span>
                             <div>
                                 <div class="text-xs font-bold text-white">${a.item_name}</div>
                                 <div class="text-[10px] text-zinc-500 mt-0.5">

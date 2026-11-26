@@ -14,7 +14,7 @@ include 'includes/sidebar.php';
         <header class="sticky top-0 z-40 bg-zinc-950/90 backdrop-blur-xl border-b border-zinc-800/80 px-4 md:px-8 py-3.5">
             <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
                 <div>
-                    <h1 class="text-lg font-black text-white">🛡️ Warranty Tracking & Claims</h1>
+                    <h1 class="text-lg font-black text-white flex items-center gap-2"><?= Icon::svg('shield', 'w-5 h-5 text-amber-400') ?> Warranty Tracking & Claims</h1>
                     <p class="text-xs text-zinc-400">Monitor manufacturer warranties, claim statuses, policies & expiry alerts</p>
                 </div>
                 <button onclick="openWarrantyModal()" class="h-10 px-4 rounded-2xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-black text-xs shadow-lg shadow-amber-500/20">
@@ -35,7 +35,7 @@ include 'includes/sidebar.php';
         <div class="bg-zinc-900 border border-zinc-800 rounded-3xl w-full max-w-md shadow-2xl">
             <div class="p-5 border-b border-zinc-800 flex items-center justify-between">
                 <h2 id="modalTitle" class="text-sm font-black text-white">Add Warranty Policy</h2>
-                <button onclick="closeWarrantyModal()" class="text-zinc-400 hover:text-white text-lg">✕</button>
+                <button onclick="closeWarrantyModal()" aria-label="Close" class="text-zinc-400 hover:text-white p-1"><?= Icon::svg('x', 'w-4 h-4') ?></button>
             </div>
             <form id="warrantyForm" class="p-5 space-y-4" onsubmit="saveWarranty(event)">
                 <input type="hidden" name="csrf_token" value="<?php echo $csrfToken; ?>">
@@ -85,7 +85,7 @@ include 'includes/sidebar.php';
                     <textarea name="coverage_details" id="fDetails" rows="2" placeholder="Parts covered, labor inclusions..." class="w-full px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white outline-none resize-none"></textarea>
                 </div>
 
-                <button type="submit" class="w-full h-11 rounded-2xl bg-amber-500 text-zinc-950 font-black text-xs shadow-lg shadow-amber-500/20">💾 Save Warranty Policy</button>
+                <button type="submit" class="w-full h-11 rounded-2xl bg-amber-500 text-zinc-950 font-black text-xs shadow-lg shadow-amber-500/20 inline-flex items-center justify-center gap-2"><?= Icon::svg('check', 'w-4 h-4') ?> Save Warranty Policy</button>
             </form>
         </div>
     </div>
@@ -150,7 +150,7 @@ include 'includes/sidebar.php';
 
                         ${w.coverage_details ? `<p class="text-xs text-zinc-400 bg-zinc-950/60 p-2.5 rounded-xl border border-zinc-800/60">${w.coverage_details}</p>` : ''}
 
-                        <button onclick="editWarranty(${w.id})" class="w-full h-8 rounded-xl bg-zinc-950 border border-zinc-800 text-xs font-bold text-zinc-300 hover:border-amber-500/40">✏️ Edit Policy</button>
+                        <button onclick="editWarranty(${w.id})" class="w-full h-8 rounded-xl bg-zinc-950 border border-zinc-800 text-xs font-bold text-zinc-300 hover:border-amber-500/40 inline-flex items-center justify-center gap-1.5">${RMSIcon.svg('edit', 'w-3.5 h-3.5 text-amber-400')} Edit Policy</button>
                     </div>
                 `;
             }).join('');

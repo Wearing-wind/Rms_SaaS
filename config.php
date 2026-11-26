@@ -61,6 +61,7 @@ date_default_timezone_set('Asia/Kathmandu');
 
 // Load Helper Classes
 require_once __DIR__ . '/helpers/Security.php';
+require_once __DIR__ . '/helpers/Icon.php';
 require_once __DIR__ . '/helpers/CSRF.php';
 require_once __DIR__ . '/helpers/Auth.php';
 require_once __DIR__ . '/helpers/CustomerSessionService.php';
@@ -203,9 +204,11 @@ function requireAdminLogin() {
     }
     // Force password change whenever temporary/default credentials are in use.
     if (!empty($_SESSION['force_password_change'])) {
-        $currentPage = basename($_SERVER['SCRIPT_NAME'] ?? '');
+        $scriptName = $_SERVER['SCRIPT_NAME'] ?? '';
+        $currentPage = basename($scriptName);
         if ($currentPage !== 'change-password.php') {
-            header('Location: change-password.php');
+            $target = (strpos($scriptName, '/admin/') !== false) ? 'change-password.php' : 'admin/change-password.php';
+            header('Location: ' . $target);
             exit;
         }
     }

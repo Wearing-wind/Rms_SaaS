@@ -638,18 +638,18 @@ h6 {
     margin-bottom: 25px;
     font-size: 3rem;
     color: white;
-    animation: bounce 0.6s ease;
+    animation: fadeInScale 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-@keyframes bounce {
-
-    0%,
-    100% {
-        transform: scale(1);
+@keyframes fadeInScale {
+    0% {
+        opacity: 0;
+        transform: scale(0.92);
     }
 
-    50% {
-        transform: scale(1.2);
+    100% {
+        opacity: 1;
+        transform: scale(1);
     }
 }
 
@@ -1260,11 +1260,13 @@ h6 {
 }
 
 .toast.success {
-    border-left: 4px solid var(--success);
+    border: 1px solid rgba(0, 184, 148, 0.35);
+    box-shadow: 0 10px 28px rgba(0, 184, 148, 0.14);
 }
 
 .toast.error {
-    border-left: 4px solid var(--danger);
+    border: 1px solid rgba(255, 118, 117, 0.35);
+    box-shadow: 0 10px 28px rgba(255, 118, 117, 0.14);
 }
 
 .toast-icon {
@@ -1288,12 +1290,12 @@ h6 {
 }
 
 .spinner {
-    width: 50px;
-    height: 50px;
-    border: 4px solid #eee;
-    border-top: 4px solid var(--primary);
+    width: 44px;
+    height: 44px;
+    border: 3px solid rgba(255, 255, 255, 0.12);
     border-radius: 50%;
-    animation: spin 1s linear infinite;
+    box-shadow: inset 0 3px 0 var(--primary);
+    animation: spin 0.9s linear infinite;
 }
 
 @keyframes spin {
@@ -1746,12 +1748,12 @@ h6 {
 }
 
 .loading-spinner .spinner {
-    width: 60px;
-    height: 60px;
-    border: 5px solid rgba(255, 255, 255, 0.2);
-    border-top: 5px solid var(--primary);
+    width: 52px;
+    height: 52px;
+    border: 3px solid rgba(255, 255, 255, 0.16);
     border-radius: 50%;
-    animation: spin 1s linear infinite;
+    box-shadow: inset 0 3px 0 var(--primary);
+    animation: spin 0.9s linear infinite;
     margin: 0 auto 20px;
 }
 
@@ -1790,7 +1792,7 @@ h6 {
     align-items: center;
     gap: 12px;
     z-index: 3000;
-    animation: slideInRight 0.4s ease;
+    animation: slideInRight 0.3s cubic-bezier(0.22, 1, 0.36, 1);
     min-width: 280px;
     max-width: 350px;
 }
@@ -1808,15 +1810,15 @@ h6 {
 }
 
 .toast.success {
-    border-left: 4px solid var(--success);
+    border: 1px solid rgba(0, 184, 148, 0.35);
 }
 
 .toast.error {
-    border-left: 4px solid var(--danger);
+    border: 1px solid rgba(255, 118, 117, 0.35);
 }
 
 .toast.info {
-    border-left: 4px solid var(--primary);
+    border: 1px solid rgba(255, 107, 53, 0.35);
 }
 
 .toast-icon {
@@ -1879,7 +1881,11 @@ h6 {
 }
 
 /* Touch Targets Optimization */
-button, input[type="button"], input[type="submit"], a.btn, .touch-target {
+button,
+input[type="button"],
+input[type="submit"],
+a.btn,
+.touch-target {
     min-height: 44px;
     touch-action: manipulation;
 }
@@ -2026,8 +2032,9 @@ button, input[type="button"], input[type="submit"], a.btn, .touch-target {
         opacity: 0;
         transform: translateY(40px);
     }
+
     to {
         opacity: 1;
         transform: translateY(0);
     }
-}
+}

@@ -13,12 +13,12 @@ include 'includes/sidebar.php';
         <header class="sticky top-0 z-40 bg-zinc-950/90 backdrop-blur-xl border-b border-zinc-800/80 px-4 md:px-8 py-3.5">
             <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
                 <div>
-                    <h1 class="text-lg font-black text-white">📊 Inventory Reports & Intelligence</h1>
+                    <h1 class="text-lg font-black text-white flex items-center gap-2"><?= Icon::svg('bar-chart-2', 'w-5 h-5 text-amber-400') ?> Inventory Reports & Intelligence</h1>
                     <p class="text-xs text-zinc-400">Valuation, Consumption, Purchases, Suppliers, Waste, Movements, and Expiry Analysis</p>
                 </div>
                 <div class="flex items-center gap-2">
-                    <button onclick="window.print()" class="h-10 px-4 rounded-2xl bg-zinc-900 border border-zinc-800 text-zinc-300 font-bold text-xs hover:border-amber-500/40">
-                        🖨️ Print / Export PDF
+                    <button onclick="window.print()" class="h-10 px-4 rounded-2xl bg-zinc-900 border border-zinc-800 text-zinc-300 font-bold text-xs hover:border-amber-500/40 inline-flex items-center gap-1.5">
+                        <?= Icon::svg('printer', 'w-3.5 h-3.5') ?> Print / Export PDF
                     </button>
                 </div>
             </div>
@@ -28,26 +28,26 @@ include 'includes/sidebar.php';
 
             <!-- REPORT TYPE SELECTOR TABS -->
             <div class="flex items-center gap-2 overflow-x-auto pb-2 no-scrollbar border-b border-zinc-800">
-                <button onclick="switchReport('valuation')" id="tab-valuation" class="px-4 py-2.5 rounded-2xl font-bold text-xs bg-amber-500 text-zinc-950 shadow-lg shadow-amber-500/20 whitespace-nowrap">
-                    💰 Inventory Valuation
+                <button onclick="switchReport('valuation')" id="tab-valuation" class="px-4 py-2.5 rounded-2xl font-bold text-xs bg-amber-500 text-zinc-950 shadow-lg shadow-amber-500/20 whitespace-nowrap inline-flex items-center gap-1.5">
+                    <?= Icon::svg('dollar-sign', 'w-3.5 h-3.5') ?> Inventory Valuation
                 </button>
-                <button onclick="switchReport('consumption')" id="tab-consumption" class="px-4 py-2.5 rounded-2xl font-bold text-xs text-zinc-400 hover:text-white hover:bg-zinc-900 whitespace-nowrap">
-                    🔥 Consumption Report
+                <button onclick="switchReport('consumption')" id="tab-consumption" class="px-4 py-2.5 rounded-2xl font-bold text-xs text-zinc-400 hover:text-white hover:bg-zinc-900 whitespace-nowrap inline-flex items-center gap-1.5">
+                    <?= Icon::svg('flame', 'w-3.5 h-3.5') ?> Consumption Report
                 </button>
-                <button onclick="switchReport('purchase')" id="tab-purchase" class="px-4 py-2.5 rounded-2xl font-bold text-xs text-zinc-400 hover:text-white hover:bg-zinc-900 whitespace-nowrap">
-                    🛒 Purchase Report
+                <button onclick="switchReport('purchase')" id="tab-purchase" class="px-4 py-2.5 rounded-2xl font-bold text-xs text-zinc-400 hover:text-white hover:bg-zinc-900 whitespace-nowrap inline-flex items-center gap-1.5">
+                    <?= Icon::svg('shopping-cart', 'w-3.5 h-3.5') ?> Purchase Report
                 </button>
-                <button onclick="switchReport('supplier')" id="tab-supplier" class="px-4 py-2.5 rounded-2xl font-bold text-xs text-zinc-400 hover:text-white hover:bg-zinc-900 whitespace-nowrap">
-                    🏭 Supplier Report
+                <button onclick="switchReport('supplier')" id="tab-supplier" class="px-4 py-2.5 rounded-2xl font-bold text-xs text-zinc-400 hover:text-white hover:bg-zinc-900 whitespace-nowrap inline-flex items-center gap-1.5">
+                    <?= Icon::svg('building', 'w-3.5 h-3.5') ?> Supplier Report
                 </button>
-                <button onclick="switchReport('waste')" id="tab-waste" class="px-4 py-2.5 rounded-2xl font-bold text-xs text-zinc-400 hover:text-white hover:bg-zinc-900 whitespace-nowrap">
-                    🗑️ Waste Report
+                <button onclick="switchReport('waste')" id="tab-waste" class="px-4 py-2.5 rounded-2xl font-bold text-xs text-zinc-400 hover:text-white hover:bg-zinc-900 whitespace-nowrap inline-flex items-center gap-1.5">
+                    <?= Icon::svg('trash', 'w-3.5 h-3.5') ?> Waste Report
                 </button>
-                <button onclick="switchReport('movement')" id="tab-movement" class="px-4 py-2.5 rounded-2xl font-bold text-xs text-zinc-400 hover:text-white hover:bg-zinc-900 whitespace-nowrap">
-                    🔄 Movements Log
+                <button onclick="switchReport('movement')" id="tab-movement" class="px-4 py-2.5 rounded-2xl font-bold text-xs text-zinc-400 hover:text-white hover:bg-zinc-900 whitespace-nowrap inline-flex items-center gap-1.5">
+                    <?= Icon::svg('refresh-cw', 'w-3.5 h-3.5') ?> Movements Log
                 </button>
-                <button onclick="switchReport('expiry')" id="tab-expiry" class="px-4 py-2.5 rounded-2xl font-bold text-xs text-zinc-400 hover:text-white hover:bg-zinc-900 whitespace-nowrap">
-                    ⏰ Expiry Report
+                <button onclick="switchReport('expiry')" id="tab-expiry" class="px-4 py-2.5 rounded-2xl font-bold text-xs text-zinc-400 hover:text-white hover:bg-zinc-900 whitespace-nowrap inline-flex items-center gap-1.5">
+                    <?= Icon::svg('clock', 'w-3.5 h-3.5') ?> Expiry Report
                 </button>
             </div>
 
@@ -105,7 +105,7 @@ include 'includes/sidebar.php';
             body.innerHTML = '<tr><td colspan="6" class="text-center py-12 text-zinc-500">Loading report data...</td></tr>';
 
             if (currentTab === 'valuation') {
-                title.textContent = '💰 Inventory Valuation Report';
+                title.textContent = 'Inventory Valuation Report';
                 desc.textContent = 'Total value of active ingredients and supplies on hand';
                 const r = await fetch(API + '?action=list_items&status=active');
                 const j = await r.json();
@@ -128,9 +128,9 @@ include 'includes/sidebar.php';
                     const val = stock * cost;
                     grandTotal += val;
                     return `
-                        <tr class="hover:bg-zinc-950/50">
+                        <tr class="hover:bg-zinc-950/50 tabular-nums">
                             <td class="py-3 px-4 font-bold text-white">${i.name}</td>
-                            <td class="py-3 px-4 text-zinc-400">${i.category_icon||'📦'} ${i.category_name||'—'}</td>
+                            <td class="py-3 px-4 text-zinc-400"><span class="inline-flex items-center gap-1.5">${RMSIcon.fromLegacy(i.category_icon||'box', 'w-3.5 h-3.5 text-amber-400', 'box')} ${i.category_name||'—'}</span></td>
                             <td class="py-3 px-4 font-bold text-zinc-200">${stock.toFixed(2)} ${i.unit_abbr||'pcs'}</td>
                             <td class="py-3 px-4">${fmt(cost)}</td>
                             <td class="py-3 px-4 font-black text-amber-400">${fmt(val)}</td>
@@ -141,7 +141,7 @@ include 'includes/sidebar.php';
                 totalVal.textContent = fmt(grandTotal);
 
             } else if (currentTab === 'consumption') {
-                title.textContent = '🔥 Ingredient Consumption Report';
+                title.textContent = 'Ingredient Consumption Report';
                 desc.textContent = 'Kitchen ingredient usage triggered by POS completed orders';
                 const r = await fetch(API + '?action=list_movements&type=consumption');
                 const j = await r.json();
@@ -164,12 +164,12 @@ include 'includes/sidebar.php';
                     const val = qty * cost;
                     grandTotal += val;
                     return `
-                        <tr class="hover:bg-zinc-950/50">
+                        <tr class="hover:bg-zinc-950/50 tabular-nums">
                             <td class="py-3 px-4 font-bold text-white">${i.item_name}</td>
                             <td class="py-3 px-4 text-zinc-400">${new Date(i.created_at).toLocaleString()}</td>
-                            <td class="py-3 px-4 font-bold text-purple-400">${qty.toFixed(2)} ${i.unit_abbr||'pcs'}</td>
+                            <td class="py-3 px-4 font-bold text-amber-400">${qty.toFixed(2)} ${i.unit_abbr||'pcs'}</td>
                             <td class="py-3 px-4">${fmt(cost)}</td>
-                            <td class="py-3 px-4 font-black text-purple-300">${fmt(val)}</td>
+                            <td class="py-3 px-4 font-black text-amber-300">${fmt(val)}</td>
                             <td class="py-3 px-4 text-zinc-500">${i.notes||'Order Deduction'}</td>
                         </tr>
                     `;
@@ -177,7 +177,7 @@ include 'includes/sidebar.php';
                 totalVal.textContent = fmt(grandTotal);
 
             } else if (currentTab === 'purchase') {
-                title.textContent = '🛒 Purchase & Procurement Report';
+                title.textContent = 'Purchase & Procurement Report';
                 desc.textContent = 'Summary of purchase orders placed and vendor invoices';
                 const r = await fetch(API + '?action=list_pos');
                 const j = await r.json();
@@ -209,7 +209,7 @@ include 'includes/sidebar.php';
                 totalVal.textContent = fmt(grandTotal);
 
             } else if (currentTab === 'supplier') {
-                title.textContent = '🏭 Supplier Performance Report';
+                title.textContent = 'Supplier Performance Report';
                 desc.textContent = 'Active vendors, outstanding balances, and rating stats';
                 const r = await fetch(API + '?action=list_suppliers');
                 const j = await r.json();
@@ -235,15 +235,15 @@ include 'includes/sidebar.php';
                             <td class="py-3 px-4 text-zinc-300">${s.contact_person||'—'}</td>
                             <td class="py-3 px-4 text-zinc-400">${s.phone||'—'} / ${s.email||'—'}</td>
                             <td class="py-3 px-4 text-zinc-400">${s.vat_pan||'—'}</td>
-                            <td class="py-3 px-4 font-bold text-amber-400">★ ${parseFloat(s.performance_rating||5).toFixed(1)}</td>
-                            <td class="py-3 px-4 font-black text-rose-400">${fmt(bal)}</td>
+                            <td class="py-3 px-4 font-bold text-amber-400 tabular-nums"><span class="inline-flex items-center gap-1">${RMSIcon.svg('star', 'w-3.5 h-3.5')} ${parseFloat(s.performance_rating||5).toFixed(1)}</span></td>
+                            <td class="py-3 px-4 font-black text-rose-400 tabular-nums">${fmt(bal)}</td>
                         </tr>
                     `;
                 }).join('');
                 totalVal.textContent = fmt(grandTotal);
 
             } else if (currentTab === 'waste') {
-                title.textContent = '🗑️ Kitchen Waste & Loss Report';
+                title.textContent = 'Kitchen Waste & Loss Report';
                 desc.textContent = 'Recorded waste entries, spoilage loss, and approval statuses';
                 const r = await fetch(API + '?action=list_waste');
                 const j = await r.json();
@@ -277,7 +277,7 @@ include 'includes/sidebar.php';
                 totalVal.textContent = fmt(grandTotal);
 
             } else if (currentTab === 'movement') {
-                title.textContent = '🔄 Immutable Stock Movement Audit Log';
+                title.textContent = 'Immutable Stock Movement Audit Log';
                 desc.textContent = 'Complete audit history of stock inflows, outflows, and adjustments';
                 const r = await fetch(API + '?action=list_movements');
                 const j = await r.json();
@@ -310,7 +310,7 @@ include 'includes/sidebar.php';
                 }).join('');
 
             } else if (currentTab === 'expiry') {
-                title.textContent = '⏰ Expiry & Near Expiry Alert Report';
+                title.textContent = 'Expiry & Near Expiry Alert Report';
                 desc.textContent = 'Perishable stock items nearing or past expiry dates';
                 const r = await fetch(API + '?action=list_items&status=active');
                 const j = await r.json();
@@ -330,7 +330,7 @@ include 'includes/sidebar.php';
                 `;
                 body.innerHTML = expItems.map(i => {
                     const isExpired = new Date(i.expiry_date) < new Date();
-                    const statusText = isExpired ? '☠️ EXPIRED' : '⏰ NEAR EXPIRY';
+                    const statusText = isExpired ? 'EXPIRED' : 'NEAR EXPIRY';
                     const statusColor = isExpired ? 'rose' : 'orange';
                     return `
                         <tr class="hover:bg-zinc-950/50">

@@ -293,11 +293,11 @@ $currentPage = 'staff';
                 <p class="text-xs text-zinc-400">Employees &middot; Shifts &middot; Attendance &middot; Payroll &middot; Role Access</p>
             </div>
             <div class="flex items-center gap-2">
-                <button onclick="document.getElementById('clockModal').classList.remove('hidden')" class="px-3.5 py-2 rounded-xl bg-zinc-800 border border-zinc-700 text-zinc-200 font-bold text-xs hover:border-amber-500">
-                    🕒 Clock In / Out
+                <button onclick="document.getElementById('clockModal').classList.remove('hidden')" class="px-3.5 py-2 rounded-xl bg-zinc-800 border border-zinc-700 text-zinc-200 font-bold text-xs hover:border-amber-500 inline-flex items-center gap-1.5">
+                    <?= Icon::svg('clock', 'w-3.5 h-3.5 text-amber-400') ?> Clock In / Out
                 </button>
-                <button onclick="document.getElementById('addEmployeeModal').classList.remove('hidden')" class="px-4 py-2 rounded-xl bg-amber-500 text-zinc-950 font-black text-xs active:scale-95 shadow-lg shadow-amber-500/20">
-                    ➕ Add Employee
+                <button onclick="document.getElementById('addEmployeeModal').classList.remove('hidden')" class="px-4 py-2 rounded-xl bg-amber-500 text-zinc-950 font-black text-xs active:scale-95 shadow-lg shadow-amber-500/20 inline-flex items-center gap-1.5">
+                    <?= Icon::svg('user', 'w-3.5 h-3.5') ?> Add Employee
                 </button>
             </div>
         </header>
@@ -306,14 +306,14 @@ $currentPage = 'staff';
 
             <!-- Alert Messages -->
             <?php if ($message): ?>
-                <div class="p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-bold">✅ <?= htmlspecialchars($message) ?></div>
+                <div class="p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-bold flex items-center gap-2"><?= Icon::svg('check-circle', 'w-4 h-4 shrink-0') ?><span><?= htmlspecialchars($message) ?></span></div>
             <?php endif; ?>
             <?php if ($error): ?>
-                <div class="p-3.5 rounded-2xl bg-rose-500/10 border border-rose-500/30 text-rose-400 text-xs font-bold">⚠️ <?= htmlspecialchars($error) ?></div>
+                <div class="p-3.5 rounded-2xl bg-rose-500/10 border border-rose-500/30 text-rose-400 text-xs font-bold flex items-center gap-2"><?= Icon::svg('alert-circle', 'w-4 h-4 shrink-0') ?><span><?= htmlspecialchars($error) ?></span></div>
             <?php endif; ?>
 
             <!-- HR Metrics Summary Cards -->
-            <div class="grid grid-cols-2 md:grid-cols-6 gap-3">
+            <div class="grid grid-cols-2 md:grid-cols-6 gap-3 tabular-nums">
                 <div class="p-4 rounded-2xl bg-zinc-900 border border-zinc-800 text-center">
                     <div class="text-[10px] font-extrabold uppercase tracking-wider text-zinc-500">Total Staff</div>
                     <div class="text-xl font-black text-white mt-1"><?= $metrics['total_employees'] ?></div>
@@ -337,25 +337,29 @@ $currentPage = 'staff';
                 <div class="p-4 rounded-2xl bg-zinc-900 border border-zinc-800 text-center col-span-2">
                     <div class="text-[10px] font-extrabold uppercase tracking-wider text-zinc-500">Month Payroll Expense</div>
                     <div class="text-xl font-black text-amber-400 mt-1">
-                        <?= $canManageSalary ? 'NPR ' . number_format($metrics['month_payroll'], 2) : '🔒 Protected' ?>
+                        <?php if ($canManageSalary): ?>
+                            NPR <?= number_format($metrics['month_payroll'], 2) ?>
+                        <?php else: ?>
+                            <span class="inline-flex items-center gap-1"><?= Icon::svg('lock', 'w-4 h-4') ?> Protected</span>
+                        <?php endif; ?>
                     </div>
                     <div class="text-[11px] text-zinc-400 font-semibold mt-0.5">Disbursed &amp; Approved</div>
                 </div>
             </div>
 
             <!-- Tab Navigation Bar -->
-            <div class="flex border-b border-zinc-800 gap-2">
-                <a href="staff.php?tab=employees" class="px-5 py-3 font-extrabold text-xs transition-colors border-b-2 <?= $activeTab === 'employees' ? 'border-amber-500 text-amber-400' : 'border-transparent text-zinc-400 hover:text-white' ?>">
-                    👥 Employees (<?= count($employees) ?>)
+            <div class="flex border-b border-zinc-800 gap-2 overflow-x-auto no-scrollbar">
+                <a href="staff.php?tab=employees" class="px-5 py-3 font-extrabold text-xs transition-colors border-b-2 whitespace-nowrap inline-flex items-center gap-1.5 <?= $activeTab === 'employees' ? 'border-amber-500 text-amber-400' : 'border-transparent text-zinc-400 hover:text-white' ?>">
+                    <?= Icon::svg('users', 'w-3.5 h-3.5') ?> Employees (<?= count($employees) ?>)
                 </a>
-                <a href="staff.php?tab=shifts" class="px-5 py-3 font-extrabold text-xs transition-colors border-b-2 <?= $activeTab === 'shifts' ? 'border-amber-500 text-amber-400' : 'border-transparent text-zinc-400 hover:text-white' ?>">
-                    ⏰ Shifts &amp; Schedules
+                <a href="staff.php?tab=shifts" class="px-5 py-3 font-extrabold text-xs transition-colors border-b-2 whitespace-nowrap inline-flex items-center gap-1.5 <?= $activeTab === 'shifts' ? 'border-amber-500 text-amber-400' : 'border-transparent text-zinc-400 hover:text-white' ?>">
+                    <?= Icon::svg('clock', 'w-3.5 h-3.5') ?> Shifts &amp; Schedules
                 </a>
-                <a href="staff.php?tab=attendance" class="px-5 py-3 font-extrabold text-xs transition-colors border-b-2 <?= $activeTab === 'attendance' ? 'border-amber-500 text-amber-400' : 'border-transparent text-zinc-400 hover:text-white' ?>">
-                    📅 Attendance (<?= count($attendanceRecords) ?>)
+                <a href="staff.php?tab=attendance" class="px-5 py-3 font-extrabold text-xs transition-colors border-b-2 whitespace-nowrap inline-flex items-center gap-1.5 <?= $activeTab === 'attendance' ? 'border-amber-500 text-amber-400' : 'border-transparent text-zinc-400 hover:text-white' ?>">
+                    <?= Icon::svg('calendar', 'w-3.5 h-3.5') ?> Attendance (<?= count($attendanceRecords) ?>)
                 </a>
-                <a href="staff.php?tab=payroll" class="px-5 py-3 font-extrabold text-xs transition-colors border-b-2 <?= $activeTab === 'payroll' ? 'border-amber-500 text-amber-400' : 'border-transparent text-zinc-400 hover:text-white' ?>">
-                    💵 Salary &amp; Payroll <?= $canManageSalary ? '' : '🔒' ?>
+                <a href="staff.php?tab=payroll" class="px-5 py-3 font-extrabold text-xs transition-colors border-b-2 whitespace-nowrap inline-flex items-center gap-1.5 <?= $activeTab === 'payroll' ? 'border-amber-500 text-amber-400' : 'border-transparent text-zinc-400 hover:text-white' ?>">
+                    <?= Icon::svg('banknote', 'w-3.5 h-3.5') ?> Salary &amp; Payroll <?= $canManageSalary ? '' : Icon::svg('lock', 'w-3 h-3') ?>
                 </a>
             </div>
 
@@ -419,19 +423,19 @@ $currentPage = 'staff';
                                         </td>
                                         <td class="py-3 px-3">
                                             <?php if (!empty($emp['system_email'])): ?>
-                                                <span class="px-2 py-0.5 rounded bg-zinc-800 border border-zinc-700 text-amber-400 font-bold text-[10px]">
-                                                    ✉️ <?= htmlspecialchars($emp['system_email']) ?> (<?= htmlspecialchars($emp['system_role']) ?>)
+                                                <span class="px-2 py-0.5 rounded bg-zinc-800 border border-zinc-700 text-amber-400 font-bold text-[10px] inline-flex items-center gap-1">
+                                                    <?= Icon::svg('mail', 'w-3 h-3') ?> <?= htmlspecialchars($emp['system_email']) ?> (<?= htmlspecialchars($emp['system_role']) ?>)
                                                 </span>
                                             <?php else: ?>
                                                 <span class="text-zinc-500 italic text-[11px]">No Login Account</span>
                                             <?php endif; ?>
                                         </td>
                                         <td class="py-3 px-3 font-mono font-bold text-white">
-                                            <?= $canManageSalary ? 'NPR ' . number_format((float)$emp['base_salary'], 2) : '🔒 Protected' ?>
+                                            <?= $canManageSalary ? 'NPR ' . number_format((float)$emp['base_salary'], 2) : '<span class="inline-flex items-center gap-1 text-zinc-400">' . Icon::svg('lock', 'w-3 h-3') . ' Protected</span>' ?>
                                         </td>
                                         <td class="py-3 px-3 text-right space-x-2">
-                                            <a href="staff.php?tab=employees&amp;view_profile_id=<?= $emp['id'] ?>" class="px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-200 font-bold text-[11px]">👁️ Profile</a>
-                                            <button onclick="editEmployee(<?= htmlspecialchars(json_encode($emp)) ?>)" class="px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-400 font-bold text-[11px]">✏️ Edit</button>
+                                            <a href="staff.php?tab=employees&amp;view_profile_id=<?= $emp['id'] ?>" class="px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-200 font-bold text-[11px] inline-flex items-center gap-1"><?= Icon::svg('eye', 'w-3 h-3') ?> Profile</a>
+                                            <button onclick="editEmployee(<?= htmlspecialchars(json_encode($emp)) ?>)" class="px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-400 font-bold text-[11px] inline-flex items-center gap-1"><?= Icon::svg('edit', 'w-3 h-3') ?> Edit</button>
                                         </td>
                                     </tr>
                                 <?php endforeach; ?>
@@ -460,12 +464,12 @@ $currentPage = 'staff';
                                     <div class="text-zinc-500 text-[11px] flex justify-between items-center border-t border-zinc-800/60 pt-2">
                                         <span>Break: <?= $st['break_duration_mins'] ?>m &middot; Grace: <?= $st['grace_period_mins'] ?>m &middot; OT: <?= round($st['overtime_threshold_mins']/60, 1) ?>h</span>
                                         <div class="flex items-center gap-1.5">
-                                            <button type="button" onclick="editShift(<?= htmlspecialchars(json_encode($st)) ?>)" class="px-2 py-0.5 rounded bg-zinc-800 hover:bg-zinc-700 text-amber-400 font-bold text-[10px]">✏️ Edit</button>
+                                            <button type="button" onclick="editShift(<?= htmlspecialchars(json_encode($st)) ?>)" class="px-2 py-0.5 rounded bg-zinc-800 hover:bg-zinc-700 text-amber-400 font-bold text-[10px] inline-flex items-center gap-1"><?= Icon::svg('edit', 'w-3 h-3') ?> Edit</button>
                                             <form method="POST" onsubmit="return confirm('Are you sure you want to delete this shift template?')" class="inline">
                                                 <?= CSRF::getField() ?>
                                                 <input type="hidden" name="action" value="delete_shift">
                                                 <input type="hidden" name="shift_template_id" value="<?= $st['id'] ?>">
-                                                <button type="submit" class="px-2 py-0.5 rounded bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 font-bold text-[10px]">🗑️ Delete</button>
+                                                <button type="submit" class="px-2 py-0.5 rounded bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 font-bold text-[10px] inline-flex items-center gap-1"><?= Icon::svg('trash', 'w-3 h-3') ?> Delete</button>
                                             </form>
                                         </div>
                                     </div>
@@ -568,8 +572,8 @@ $currentPage = 'staff';
             <!-- TAB 4: SALARY / PAYROLL -->
             <?php if ($activeTab === 'payroll'): ?>
                 <?php if (!$canManageSalary): ?>
-                    <div class="p-6 rounded-3xl bg-rose-500/10 border border-rose-500/30 text-rose-400 text-xs font-bold text-center">
-                        🔒 Access Denied: Salary &amp; Payroll information is restricted to authorized HR / Accountant roles.
+                    <div class="p-6 rounded-3xl bg-rose-500/10 border border-rose-500/30 text-rose-400 text-xs font-bold flex items-center justify-center gap-2">
+                        <?= Icon::svg('lock', 'w-4 h-4') ?> Access Denied: Salary &amp; Payroll information is restricted to authorized HR / Accountant roles.
                     </div>
                 <?php else: ?>
                     <div class="space-y-6">
@@ -577,11 +581,11 @@ $currentPage = 'staff';
                         <div class="flex flex-wrap items-center justify-between gap-3 bg-zinc-900 border border-zinc-800 rounded-2xl p-4">
                             <h3 class="font-extrabold text-white text-sm">Payroll Periods &amp; Disbursements</h3>
                             <div class="flex gap-2">
-                                <button onclick="document.getElementById('requestAdvanceModal').classList.remove('hidden')" class="px-3.5 py-2 rounded-xl bg-zinc-800 text-zinc-300 font-bold text-xs hover:border-amber-500 border border-zinc-700">
-                                    💵 Record Salary Advance
+                                <button onclick="document.getElementById('requestAdvanceModal').classList.remove('hidden')" class="px-3.5 py-2 rounded-xl bg-zinc-800 text-zinc-300 font-bold text-xs hover:border-amber-500 border border-zinc-700 inline-flex items-center gap-1.5">
+                                    <?= Icon::svg('banknote', 'w-3.5 h-3.5 text-amber-400') ?> Record Salary Advance
                                 </button>
-                                <button onclick="document.getElementById('createPeriodModal').classList.remove('hidden')" class="px-4 py-2 rounded-xl bg-amber-500 text-zinc-950 font-black text-xs shadow-lg">
-                                    🗓️ Create Payroll Period
+                                <button onclick="document.getElementById('createPeriodModal').classList.remove('hidden')" class="px-4 py-2 rounded-xl bg-amber-500 text-zinc-950 font-black text-xs shadow-lg inline-flex items-center gap-1.5">
+                                    <?= Icon::svg('calendar', 'w-3.5 h-3.5') ?> Create Payroll Period
                                 </button>
                             </div>
                         </div>
@@ -618,14 +622,14 @@ $currentPage = 'staff';
                                                             <?= CSRF::getField() ?>
                                                             <input type="hidden" name="action" value="calculate_payroll">
                                                             <input type="hidden" name="payroll_period_id" value="<?= $pp['id'] ?>">
-                                                            <button type="submit" class="px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-400 font-bold text-[11px]">⚡ Calculate</button>
+                                                            <button type="submit" class="px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-400 font-bold text-[11px] inline-flex items-center gap-1"><?= Icon::svg('zap', 'w-3 h-3') ?> Calculate</button>
                                                         </form>
                                                     <?php elseif ($pp['status'] === 'Calculated'): ?>
                                                         <form method="POST" class="inline">
                                                             <?= CSRF::getField() ?>
                                                             <input type="hidden" name="action" value="approve_payroll">
                                                             <input type="hidden" name="payroll_period_id" value="<?= $pp['id'] ?>">
-                                                            <button type="submit" class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-400 font-bold text-[11px]">✅ Approve</button>
+                                                            <button type="submit" class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-400 font-bold text-[11px] inline-flex items-center gap-1"><?= Icon::svg('check', 'w-3 h-3') ?> Approve</button>
                                                         </form>
                                                     <?php elseif ($pp['status'] === 'Approved'): ?>
                                                         <form method="POST" class="inline">
@@ -633,7 +637,7 @@ $currentPage = 'staff';
                                                             <input type="hidden" name="action" value="pay_payroll">
                                                             <input type="hidden" name="payroll_period_id" value="<?= $pp['id'] ?>">
                                                             <input type="hidden" name="payment_method" value="Bank Transfer">
-                                                            <button type="submit" class="px-2.5 py-1 rounded-lg bg-emerald-500 text-zinc-950 font-black text-[11px]">💵 Disburse &amp; Pay</button>
+                                                            <button type="submit" class="px-2.5 py-1 rounded-lg bg-emerald-500 text-zinc-950 font-black text-[11px] inline-flex items-center gap-1"><?= Icon::svg('banknote', 'w-3 h-3') ?> Disburse &amp; Pay</button>
                                                         </form>
                                                     <?php endif; ?>
                                                 </td>
@@ -690,7 +694,7 @@ $currentPage = 'staff';
             <input type="hidden" name="action" value="create_employee">
             <div class="flex justify-between items-center border-b border-zinc-800 pb-3">
                 <h3 class="font-black text-white text-base">Add New Restaurant Employee</h3>
-                <button type="button" onclick="document.getElementById('addEmployeeModal').classList.add('hidden')" class="text-zinc-400 hover:text-white">✕</button>
+                <button type="button" onclick="document.getElementById('addEmployeeModal').classList.add('hidden')" aria-label="Close" class="text-zinc-400 hover:text-white p-1"><?= Icon::svg('x', 'w-4 h-4') ?></button>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                 <div class="sm:col-span-2">
@@ -775,7 +779,7 @@ $currentPage = 'staff';
         <div class="bg-zinc-900 border border-zinc-800 rounded-3xl p-6 max-w-md w-full space-y-4">
             <div class="flex justify-between items-center border-b border-zinc-800 pb-3">
                 <h3 class="font-black text-white text-base">Quick Attendance Clock In / Out</h3>
-                <button type="button" onclick="document.getElementById('clockModal').classList.add('hidden')" class="text-zinc-400 hover:text-white">✕</button>
+                <button type="button" onclick="document.getElementById('clockModal').classList.add('hidden')" aria-label="Close" class="text-zinc-400 hover:text-white p-1"><?= Icon::svg('x', 'w-4 h-4') ?></button>
             </div>
             <form method="POST" class="space-y-3 text-xs">
                 <?= CSRF::getField() ?>
@@ -792,8 +796,8 @@ $currentPage = 'staff';
                     <input type="datetime-local" name="clock_in_time" class="w-full h-10 bg-zinc-950 border border-zinc-800 rounded-xl px-3 text-white outline-none">
                 </div>
                 <div class="flex gap-2 pt-2">
-                    <button type="submit" name="action" value="clock_in" class="flex-1 py-2.5 rounded-xl bg-emerald-500 text-zinc-950 font-black text-xs">📥 Clock In</button>
-                    <button type="submit" name="action" value="clock_out" class="flex-1 py-2.5 rounded-xl bg-rose-500 text-white font-black text-xs">📤 Clock Out</button>
+                    <button type="submit" name="action" value="clock_in" class="flex-1 py-2.5 rounded-xl bg-emerald-500 text-zinc-950 font-black text-xs inline-flex items-center justify-center gap-1.5"><?= Icon::svg('arrow-down-left', 'w-3.5 h-3.5') ?> Clock In</button>
+                    <button type="submit" name="action" value="clock_out" class="flex-1 py-2.5 rounded-xl bg-rose-500 text-white font-black text-xs inline-flex items-center justify-center gap-1.5"><?= Icon::svg('arrow-up-right', 'w-3.5 h-3.5') ?> Clock Out</button>
                 </div>
             </form>
         </div>
@@ -806,7 +810,7 @@ $currentPage = 'staff';
             <input type="hidden" name="action" value="create_payroll_period">
             <div class="flex justify-between items-center border-b border-zinc-800 pb-3">
                 <h3 class="font-black text-white text-base">Create Payroll Period</h3>
-                <button type="button" onclick="document.getElementById('createPeriodModal').classList.add('hidden')" class="text-zinc-400 hover:text-white">✕</button>
+                <button type="button" onclick="document.getElementById('createPeriodModal').classList.add('hidden')" aria-label="Close" class="text-zinc-400 hover:text-white p-1"><?= Icon::svg('x', 'w-4 h-4') ?></button>
             </div>
             <div class="space-y-3 text-xs">
                 <div>
@@ -836,7 +840,7 @@ $currentPage = 'staff';
             <input type="hidden" name="action" value="request_advance">
             <div class="flex justify-between items-center border-b border-zinc-800 pb-3">
                 <h3 class="font-black text-white text-base">Record Salary Advance</h3>
-                <button type="button" onclick="document.getElementById('requestAdvanceModal').classList.add('hidden')" class="text-zinc-400 hover:text-white">✕</button>
+                <button type="button" onclick="document.getElementById('requestAdvanceModal').classList.add('hidden')" aria-label="Close" class="text-zinc-400 hover:text-white p-1"><?= Icon::svg('x', 'w-4 h-4') ?></button>
             </div>
             <div class="space-y-3 text-xs">
                 <div>
@@ -872,7 +876,7 @@ $currentPage = 'staff';
                         <span class="text-xs text-amber-400 font-mono font-bold"><?= htmlspecialchars($viewProfileEmp['emp_code']) ?></span>
                         <h3 class="font-black text-white text-lg"><?= htmlspecialchars($viewProfileEmp['full_name']) ?></h3>
                     </div>
-                    <a href="staff.php?tab=employees" class="text-zinc-400 hover:text-white font-bold text-sm">✕ Close</a>
+                    <a href="staff.php?tab=employees" class="text-zinc-400 hover:text-white font-bold text-sm inline-flex items-center gap-1"><?= Icon::svg('x', 'w-3.5 h-3.5') ?> Close</a>
                 </div>
                 <div class="grid grid-cols-2 gap-4 text-xs">
                     <div class="p-3.5 rounded-2xl bg-zinc-950 space-y-1">
@@ -889,7 +893,7 @@ $currentPage = 'staff';
                     </div>
                     <div class="p-3.5 rounded-2xl bg-zinc-950 space-y-1">
                         <div class="font-bold text-zinc-400">Base Salary</div>
-                        <div class="text-emerald-400 font-mono font-bold"><?= $canManageSalary ? 'NPR ' . number_format((float)$viewProfileEmp['base_salary'], 2) : '🔒 Protected' ?></div>
+                        <div class="text-emerald-400 font-mono font-bold"><?= $canManageSalary ? 'NPR ' . number_format((float)$viewProfileEmp['base_salary'], 2) : '<span class="inline-flex items-center gap-1 text-zinc-400">' . Icon::svg('lock', 'w-3 h-3') . ' Protected</span>' ?></div>
                     </div>
                 </div>
 
@@ -920,7 +924,7 @@ $currentPage = 'staff';
             <input type="hidden" name="shift_template_id" id="edit_shift_id">
             <div class="flex justify-between items-center border-b border-zinc-800 pb-3">
                 <h3 class="font-black text-white text-base">Edit Shift Template</h3>
-                <button type="button" onclick="document.getElementById('editShiftModal').classList.add('hidden')" class="text-zinc-400 hover:text-white">✕</button>
+                <button type="button" onclick="document.getElementById('editShiftModal').classList.add('hidden')" aria-label="Close" class="text-zinc-400 hover:text-white p-1"><?= Icon::svg('x', 'w-4 h-4') ?></button>
             </div>
             <div class="space-y-3 text-xs">
                 <div>

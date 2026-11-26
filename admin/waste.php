@@ -10,7 +10,7 @@ include 'includes/sidebar.php';
     <div class="md:pl-64 min-h-screen">
         <header class="sticky top-0 z-40 bg-zinc-950/90 backdrop-blur-xl border-b border-zinc-800/80 px-4 md:px-8 py-3.5">
             <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
-                <div><h1 class="text-lg font-black text-white">🗑️ Waste Management</h1><p class="text-xs text-zinc-400">Track kitchen waste, spoilage, and expired items</p></div>
+                <div><h1 class="text-lg font-black text-white flex items-center gap-2"><?= Icon::svg('trash', 'w-5 h-5 text-amber-400') ?> Waste Management</h1><p class="text-xs text-zinc-400">Track kitchen waste, spoilage, and expired items</p></div>
                 <button onclick="openModal()" class="h-10 px-4 rounded-2xl bg-amber-500 text-zinc-950 font-black text-xs shadow-lg shadow-amber-500/20">+ Log Waste</button>
             </div>
         </header>
@@ -24,8 +24,8 @@ include 'includes/sidebar.php';
     <div id="modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
         <div class="bg-zinc-900 border border-zinc-800 rounded-3xl w-full max-w-md shadow-2xl">
             <div class="p-5 border-b border-zinc-800 flex items-center justify-between">
-                <h2 class="text-sm font-black text-white">🗑️ Log Waste</h2>
-                <button onclick="closeModal()" class="text-zinc-400 hover:text-white text-lg">✕</button>
+                <h2 class="text-sm font-black text-white flex items-center gap-2"><?= Icon::svg('trash', 'w-4 h-4 text-rose-400') ?> Log Waste</h2>
+                <button onclick="closeModal()" aria-label="Close" class="text-zinc-400 hover:text-white p-1"><?= Icon::svg('x', 'w-4 h-4') ?></button>
             </div>
             <form id="wForm" class="p-5 space-y-3" onsubmit="save(event)">
                 <input type="hidden" name="csrf_token" value="<?php echo $csrfToken; ?>">
@@ -44,7 +44,7 @@ include 'includes/sidebar.php';
                 </div>
                 <div><label class="text-[11px] text-zinc-400 font-bold block mb-1">Notes</label>
                     <textarea name="notes" rows="2" class="w-full px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white outline-none resize-none focus:border-amber-500/50"></textarea></div>
-                <button type="submit" class="w-full h-11 rounded-2xl bg-rose-500 text-white font-black text-xs">🗑️ Record Waste</button>
+                <button type="submit" class="w-full h-11 rounded-2xl bg-rose-500 text-white font-black text-xs inline-flex items-center justify-center gap-2"><?= Icon::svg('trash', 'w-4 h-4') ?> Record Waste</button>
             </form>
         </div>
     </div>
@@ -65,14 +65,14 @@ include 'includes/sidebar.php';
             const j = await r.json();
             const el = document.getElementById('wasteList');
             const items = j.waste||[];
-            if (items.length===0) { el.innerHTML='<div class="text-center py-12"><div class="text-4xl mb-3">✅</div><div class="text-zinc-500 text-sm">No waste recorded</div></div>'; return; }
+            if (items.length===0) { el.innerHTML=`<div class="text-center py-12"><div class="w-12 h-12 mx-auto mb-3 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400">${RMSIcon.svg('check-circle', 'w-6 h-6')}</div><div class="text-zinc-500 text-sm">No waste recorded</div></div>`; return; }
             el.innerHTML = items.map(w => {
-                const reasonLabels = {kitchen_waste:'🔥 Kitchen',expired:'☠️ Expired',customer_return:'↩️ Return',damaged:'💔 Damaged',spoilage:'🦠 Spoilage',other:'📋 Other'};
+                const reasonLabels = {kitchen_waste:'Kitchen',expired:'Expired',customer_return:'Return',damaged:'Damaged',spoilage:'Spoilage',other:'Other'};
                 const appStatus = w.approval_status || 'pending';
                 const appColor = appStatus === 'approved' ? 'emerald' : appStatus === 'rejected' ? 'rose' : 'amber';
-                return `<div class="bg-zinc-900/90 border border-zinc-800 rounded-2xl p-3 flex items-center justify-between hover:border-zinc-700 transition-all">
+                return `<div class="bg-zinc-900/90 border border-zinc-800 rounded-2xl p-3 flex items-center justify-between hover:border-zinc-700 transition-all tabular-nums">
                     <div class="flex items-center gap-3">
-                        <span class="text-xl">🗑️</span>
+                        <span class="w-9 h-9 rounded-xl bg-rose-500/10 border border-rose-500/20 flex items-center justify-center text-rose-400">${RMSIcon.svg('trash', 'w-4 h-4')}</span>
                         <div><div class="text-xs font-bold text-white">${w.item_name}</div>
                         <div class="flex items-center gap-2 mt-0.5">
                             <span class="px-1.5 py-0.5 rounded-md bg-rose-500/10 text-rose-400 text-[9px] font-bold">${reasonLabels[w.reason]||w.reason}</span>

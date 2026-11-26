@@ -156,9 +156,9 @@ foreach ($tables_list as &$t) {
 $notifications = [];
 try {
     $notif_res = $conn->query("
-        (SELECT 'waiter' as type, CONCAT('🔔 Table ', table_number, ' requested waiter assistance') as msg, created_at FROM waiter_calls WHERE restaurant_id = $tenantId AND status = 'pending')
+        (SELECT 'waiter' as type, CONCAT('Table ', table_number, ' requested waiter assistance') as msg, created_at FROM waiter_calls WHERE restaurant_id = $tenantId AND status = 'pending')
         UNION ALL
-        (SELECT 'order' as type, CONCAT('🍽 Table ', table_number, ' placed Order #', id, ' (Rs. ', total_amount, ')') as msg, created_at FROM orders WHERE restaurant_id = $tenantId AND status = 'new')
+        (SELECT 'order' as type, CONCAT('Table ', table_number, ' placed Order #', id, ' (Rs. ', total_amount, ')') as msg, created_at FROM orders WHERE restaurant_id = $tenantId AND status = 'new')
         ORDER BY created_at DESC LIMIT 8
     ");
     if ($notif_res) {

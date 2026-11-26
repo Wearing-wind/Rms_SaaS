@@ -14,11 +14,11 @@ include 'includes/sidebar.php';
         <header class="sticky top-0 z-40 bg-zinc-950/90 backdrop-blur-xl border-b border-zinc-800/80 px-4 md:px-8 py-3.5">
             <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
                 <div>
-                    <h1 class="text-lg font-black text-white">📉 Asset Depreciation Engine</h1>
+                    <h1 class="text-lg font-black text-white flex items-center gap-2"><?= Icon::svg('trending-down', 'w-5 h-5 text-amber-400') ?> Asset Depreciation Engine</h1>
                     <p class="text-xs text-zinc-400">Straight Line & Declining Balance automated asset write-offs and book value schedules</p>
                 </div>
-                <button onclick="runDepreciationBatch()" class="h-10 px-4 rounded-2xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-black text-xs shadow-lg shadow-amber-500/20">
-                    ⚡ Execute Monthly Depreciation Batch
+                <button onclick="runDepreciationBatch()" class="h-10 px-4 rounded-2xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-black text-xs shadow-lg shadow-amber-500/20 inline-flex items-center gap-1.5">
+                    <?= Icon::svg('zap', 'w-3.5 h-3.5') ?> Execute Monthly Depreciation Batch
                 </button>
             </div>
         </header>
@@ -29,7 +29,7 @@ include 'includes/sidebar.php';
             <div class="bg-zinc-900/90 border border-zinc-800 rounded-3xl p-6 shadow-xl space-y-4">
                 <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
                     <div>
-                        <h2 class="text-sm font-black text-white">📜 Depreciation Log & Accumulated Write-Offs</h2>
+                        <h2 class="text-sm font-black text-white flex items-center gap-2"><?= Icon::svg('clipboard', 'w-4 h-4 text-amber-400') ?> Depreciation Log & Accumulated Write-Offs</h2>
                         <p class="text-xs text-zinc-500">Monthly asset depreciation entries and updated net book values</p>
                     </div>
                     <span class="text-xs text-amber-400 font-bold">Automated Batch Calculations</span>

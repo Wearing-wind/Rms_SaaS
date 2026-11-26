@@ -277,14 +277,16 @@ $csrfField = CSRF::getField();
     </div>
 
     <?php if ($message): ?>
-        <div class="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-bold">
-            ✅ <?= htmlspecialchars($message) ?>
+        <div class="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-semibold flex items-center gap-2">
+            <?= Icon::svg('check-circle', 'w-4 h-4 shrink-0') ?>
+            <span><?= htmlspecialchars($message) ?></span>
         </div>
     <?php endif; ?>
 
     <?php if ($error): ?>
-        <div class="p-4 rounded-2xl bg-rose-500/10 border border-rose-500/30 text-rose-400 text-xs font-bold">
-            ⚠️ <?= htmlspecialchars($error) ?>
+        <div class="p-4 rounded-2xl bg-rose-500/10 border border-rose-500/30 text-rose-400 text-xs font-semibold flex items-center gap-2">
+            <?= Icon::svg('alert-triangle', 'w-4 h-4 shrink-0') ?>
+            <span><?= htmlspecialchars($error) ?></span>
         </div>
     <?php endif; ?>
 
@@ -309,8 +311,9 @@ $csrfField = CSRF::getField();
                             </span>
 
                             <div class="flex items-center space-x-1.5">
-                                <button type="button" onclick="openEditPlanModal(<?= htmlspecialchars(json_encode($p), ENT_QUOTES) ?>);" class="text-xs text-zinc-400 hover:text-amber-400 font-bold transition-colors">
-                                    ✏️ Edit
+                                <button type="button" onclick="openEditPlanModal(<?= htmlspecialchars(json_encode($p), ENT_QUOTES) ?>);" class="inline-flex items-center gap-1 text-xs text-zinc-400 hover:text-amber-400 font-semibold transition-colors">
+                                    <?= Icon::svg('edit', 'w-3.5 h-3.5') ?>
+                                    <span>Edit</span>
                                 </button>
                                 <form method="POST" class="inline" onsubmit="return confirm('Toggle status for <?= htmlspecialchars($p['name'], ENT_QUOTES) ?>?');">
                                     <?= $csrfField ?>
@@ -441,11 +444,13 @@ $csrfField = CSRF::getField();
 
                                     <td class="py-4 px-4 text-right">
                                         <div class="flex items-center justify-end space-x-2">
-                                            <button type="button" onclick="openUpdateSubModal(<?= htmlspecialchars(json_encode($ts), ENT_QUOTES) ?>);" class="px-3 py-1.5 rounded-xl bg-amber-500 text-zinc-950 font-black text-xs hover:bg-amber-400 transition-all shadow-sm">
-                                                ⚙️ Update Subscription
+                                            <button type="button" onclick="openUpdateSubModal(<?= htmlspecialchars(json_encode($ts), ENT_QUOTES) ?>);" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-500 text-zinc-950 font-bold text-xs hover:bg-amber-400 transition-colors shadow-sm">
+                                                <?= Icon::svg('settings', 'w-3.5 h-3.5') ?>
+                                                <span>Update Subscription</span>
                                             </button>
-                                            <a href="subscriptions.php?view_history=<?= $ts['id'] ?>" class="px-2.5 py-1.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-300 text-xs font-bold transition-all">
-                                                📜 History
+                                            <a href="subscriptions.php?view_history=<?= $ts['id'] ?>" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-300 text-xs font-semibold transition-colors">
+                                                <?= Icon::svg('file-text', 'w-3.5 h-3.5') ?>
+                                                <span>History</span>
                                             </a>
                                         </div>
                                     </td>

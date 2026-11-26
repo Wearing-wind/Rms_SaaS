@@ -1,6 +1,7 @@
 <?php
 require_once 'config.php';
 requireKitchenLogin();
+$csrfToken = CSRF::generateToken();
 ?>
 <!DOCTYPE html>
 <html lang="en" class="h-full bg-zinc-950 text-zinc-100">
@@ -8,8 +9,11 @@ requireKitchenLogin();
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <meta name="theme-color" content="#09090b">
+    <meta name="csrf-token" content="<?= htmlspecialchars($csrfToken) ?>">
     <title>Today's Menu Catalog - Kitchen View</title>
     <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="css/elevation.css">
+    <script src="js/icons.js"></script>
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
       tailwind.config = {
@@ -20,13 +24,17 @@ requireKitchenLogin();
                 500: '#f59e0b',
                 600: '#d97706',
               }
+            },
+            fontFamily: {
+              sans: ['-apple-system', 'BlinkMacSystemFont', '"SF Pro Text"', 'system-ui', 'sans-serif'],
+              mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace']
             }
           }
         }
       }
     </script>
     <style>
-        body { overscroll-behavior-y: contain; -webkit-tap-highlight-color: transparent; }
+        body { overscroll-behavior-y: contain; -webkit-tap-highlight-color: transparent; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif; }
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     </style>
@@ -34,23 +42,26 @@ requireKitchenLogin();
 <body class="min-h-full pb-24 md:pb-8 font-sans antialiased selection:bg-amber-500 selection:text-zinc-950">
 
     <?php
-    require_once 'config.php';
     $conn = getDBConnection();
     $db_error = ($conn === null);
     ?>
 
     <!-- Sticky Header -->
-    <header class="sticky top-0 z-40 bg-zinc-950/90 backdrop-blur-xl border-b border-zinc-800/80 px-4 md:px-8 py-3.5">
+    <header class="sticky top-0 z-40 bg-zinc-950/85 backdrop-blur-xl border-b border-zinc-800/80 px-4 md:px-8 py-3.5">
         <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
-            <div class="flex items-center gap-3 font-black text-lg text-white">
-                <span class="text-2xl">📋</span>
+            <div class="flex items-center gap-3 text-white">
+                <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-400 flex items-center justify-center shrink-0">
+                    <?= Icon::svg('clipboard-list', 'w-5 h-5') ?>
+                </div>
                 <div>
-                    <h1 class="text-base md:text-lg font-black leading-tight">Today's Kitchen Menu Catalog</h1>
-                    <p class="text-[10px] text-zinc-400 font-medium hidden sm:block">Read-Only Dish Reference & Stock Status</p>
+                    <h1 class="text-base md:text-lg font-bold tracking-tight leading-tight">Today's Kitchen Menu Catalog</h1>
+                    <p class="text-[11px] text-zinc-400 font-medium hidden sm:block">Dish reference and real-time 86 / stock control</p>
                 </div>
             </div>
-            <a href="kitchen-dashboard.php" class="px-4 py-2 rounded-2xl bg-amber-500 text-zinc-950 font-black text-xs active:scale-95 shadow-lg shadow-amber-500/20">
-                👨‍🍳 KDS Monitor →
+            <a href="kitchen-dashboard.php" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-semibold text-xs transition-colors active:scale-95 shadow-lg shadow-amber-500/20">
+                <?= Icon::svg('chef', 'w-4 h-4') ?>
+                <span>KDS Monitor</span>
+                <?= Icon::svg('arrow-right', 'w-3.5 h-3.5') ?>
             </a>
         </div>
     </header>
@@ -59,8 +70,8 @@ requireKitchenLogin();
         
         <!-- Search & Filter Bar -->
         <div class="relative max-w-md">
-            <input type="text" id="searchInput" placeholder="Search menu items or categories..." class="w-full bg-zinc-900 border border-zinc-800 rounded-2xl py-3 pl-11 pr-4 text-sm text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-amber-500 transition-all">
-            <span class="absolute left-4 top-3.5 text-zinc-500 text-sm">🔍</span>
+            <input type="text" id="searchInput" placeholder="Search menu items or categories..." class="w-full bg-zinc-900 border border-zinc-800 rounded-2xl py-3 pl-10 pr-4 text-sm text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-amber-500 transition-colors">
+            <span class="absolute left-3.5 top-3.5 text-zinc-500 pointer-events-none"><?= Icon::svg('search', 'w-4 h-4') ?></span>
         </div>
 
         <!-- Adaptive Responsive Grid (1 col mobile, 2 cols tablet, 3-4 cols desktop) -->
@@ -116,8 +127,8 @@ requireKitchenLogin();
 
                         echo '<div class="text-right shrink-0 flex items-center gap-3">';
                         echo '<div>';
-                        echo '<div class="font-black text-sm text-amber-400 mb-0.5">Rs. ' . number_format($item['price'], 0) . '</div>';
-                        echo '<span id="stock-lbl-' . $item['id'] . '" class="text-xs font-black ' . (!$is_out_of_stock ? 'text-emerald-400' : 'text-rose-400') . '">' . (!$is_out_of_stock ? 'In Stock' : 'Out of Stock') . '</span>';
+                        echo '<div class="font-bold text-sm text-amber-400 tabular-nums mb-0.5">Rs. ' . number_format($item['price'], 0) . '</div>';
+                        echo '<span id="stock-lbl-' . $item['id'] . '" class="text-xs font-semibold ' . (!$is_out_of_stock ? 'text-emerald-400' : 'text-rose-400') . '">' . (!$is_out_of_stock ? 'In Stock' : 'Out of Stock') . '</span>';
                         echo '</div>';
 
                         echo '<label class="relative inline-flex items-center cursor-pointer shrink-0" title="Toggle Stock Status">';
@@ -136,18 +147,20 @@ requireKitchenLogin();
     </main>
 
     <!-- Kitchen Navigation Bar (Mobile Only, Hidden on md: desktop) -->
-    <nav class="md:hidden fixed bottom-0 left-0 right-0 z-40 max-w-md mx-auto bg-zinc-950/95 backdrop-blur-xl border-t border-zinc-800/80 flex justify-around items-center h-16 rounded-t-2xl px-2">
-        <a href="kitchen-dashboard.php" class="flex flex-col items-center gap-0.5 text-zinc-400 font-bold text-xs">
-            <span class="text-lg">👨‍🍳</span>
+    <nav class="md:hidden fixed bottom-0 left-0 right-0 z-40 max-w-md mx-auto bg-zinc-950/90 backdrop-blur-xl border-t border-zinc-800/80 flex justify-around items-center h-16 rounded-t-2xl px-2">
+        <a href="kitchen-dashboard.php" class="flex flex-col items-center gap-1 text-zinc-400 hover:text-zinc-200 font-semibold text-xs transition-colors">
+            <?= Icon::svg('chef', 'w-5 h-5') ?>
             <span>KDS Stream</span>
         </a>
-        <a href="kitchen-menu.php" class="flex flex-col items-center gap-0.5 text-amber-500 font-extrabold text-xs">
-            <span class="text-lg">📋</span>
+        <a href="kitchen-menu.php" class="flex flex-col items-center gap-1 text-amber-500 font-semibold text-xs">
+            <?= Icon::svg('clipboard-list', 'w-5 h-5') ?>
             <span>Today's Menu</span>
         </a>
     </nav>
 
     <script>
+        const KDS_CSRF_TOKEN = <?= json_encode($csrfToken) ?>;
+
         document.getElementById('searchInput').addEventListener('input', function(e) {
             const q = e.target.value.toLowerCase().trim();
             document.querySelectorAll('.menu-item-row').forEach(row => {
@@ -162,23 +175,25 @@ requireKitchenLogin();
             
             // Immediate optimistic UI update for instant feedback
             const text = isChecked ? 'In Stock' : 'Out of Stock';
-            const cls = 'text-xs font-black ' + (isChecked ? 'text-emerald-400' : 'text-rose-400');
+            const cls = 'text-xs font-semibold ' + (isChecked ? 'text-emerald-400' : 'text-rose-400');
             if (label) { label.textContent = text; label.className = cls; }
 
             fetch('api/toggle-stock.php', {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ id: itemId, status: status })
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRF-Token': KDS_CSRF_TOKEN
+                },
+                body: JSON.stringify({ id: itemId, status: status, csrf_token: KDS_CSRF_TOKEN })
             })
             .then(r => r.json())
             .then(data => {
                 if (data.success) {
                     showToast(isChecked ? 'Item marked In Stock!' : 'Item marked Out of Stock!', isChecked ? 'success' : 'warning');
                 } else {
-                    // Revert UI on failure
                     const revertChecked = !isChecked;
                     const revText = revertChecked ? 'In Stock' : 'Out of Stock';
-                    const revCls = 'text-xs font-black ' + (revertChecked ? 'text-emerald-400' : 'text-rose-400');
+                    const revCls = 'text-xs font-semibold ' + (revertChecked ? 'text-emerald-400' : 'text-rose-400');
                     if (label) { label.textContent = revText; label.className = revCls; }
                     const checkbox = label ? label.parentElement.parentElement.querySelector('input[type="checkbox"]') : null;
                     if (checkbox) checkbox.checked = revertChecked;
@@ -187,6 +202,12 @@ requireKitchenLogin();
             })
             .catch(err => {
                 console.error(err);
+                const revertChecked = !isChecked;
+                const revText = revertChecked ? 'In Stock' : 'Out of Stock';
+                const revCls = 'text-xs font-semibold ' + (revertChecked ? 'text-emerald-400' : 'text-rose-400');
+                if (label) { label.textContent = revText; label.className = revCls; }
+                const checkbox = label ? label.parentElement.parentElement.querySelector('input[type="checkbox"]') : null;
+                if (checkbox) checkbox.checked = revertChecked;
                 showToast('Network error updating stock', 'error');
             });
         }
@@ -194,8 +215,14 @@ requireKitchenLogin();
         function showToast(message, type = 'info') {
             const toast = document.createElement('div');
             const bgColor = type === 'success' ? 'bg-emerald-500 text-zinc-950' : (type === 'warning' ? 'bg-rose-500 text-white' : 'bg-amber-500 text-zinc-950');
-            toast.className = `fixed top-20 right-4 z-50 ${bgColor} px-4 py-2.5 rounded-2xl font-black text-xs shadow-2xl transition-all duration-300 transform translate-y-2 opacity-0 flex items-center gap-2`;
-            toast.innerHTML = `<span>${type === 'success' ? '✅' : '⚠️'}</span> <span>${message}</span>`;
+            toast.className = `fixed top-20 right-4 z-50 ${bgColor} px-4 py-2.5 rounded-2xl font-semibold text-xs shadow-2xl transition-all duration-300 transform translate-y-2 opacity-0 flex items-center gap-2`;
+            const iconWrap = document.createElement('span');
+            iconWrap.className = 'inline-flex items-center shrink-0';
+            iconWrap.innerHTML = RMSIcon.svg(type === 'success' ? 'check-circle' : 'alert-triangle', 'w-4 h-4');
+            const textSpan = document.createElement('span');
+            textSpan.textContent = message;
+            toast.appendChild(iconWrap);
+            toast.appendChild(textSpan);
             document.body.appendChild(toast);
             
             setTimeout(() => {

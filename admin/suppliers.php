@@ -13,7 +13,7 @@ include 'includes/sidebar.php';
         <header class="sticky top-0 z-40 bg-zinc-950/90 backdrop-blur-xl border-b border-zinc-800/80 px-4 md:px-8 py-3.5">
             <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
                 <div>
-                    <h1 class="text-lg font-black text-white">🏭 Supplier Directory</h1>
+                    <h1 class="text-lg font-black text-white flex items-center gap-2"><?= Icon::svg('building', 'w-5 h-5 text-amber-400') ?> Supplier Directory</h1>
                     <p class="text-xs text-zinc-400">Vendor profiles, balances, purchase histories, and performance ratings</p>
                 </div>
                 <button onclick="openModal()" class="h-10 px-4 rounded-2xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-black text-xs shadow-lg shadow-amber-500/20">
@@ -34,7 +34,7 @@ include 'includes/sidebar.php';
         <div class="bg-zinc-900 border border-zinc-800 rounded-3xl w-full max-w-lg max-h-[90vh] overflow-y-auto no-scrollbar shadow-2xl">
             <div class="p-5 border-b border-zinc-800 flex items-center justify-between">
                 <h2 id="mTitle" class="text-sm font-black text-white">Add Supplier</h2>
-                <button onclick="closeModal()" class="text-zinc-400 hover:text-white text-lg">✕</button>
+                <button onclick="closeModal()" aria-label="Close" class="text-zinc-400 hover:text-white p-1"><?= Icon::svg('x', 'w-4 h-4') ?></button>
             </div>
             <form id="sForm" class="p-5 space-y-3" onsubmit="save(event)">
                 <input type="hidden" name="csrf_token" value="<?php echo $csrfToken; ?>">
@@ -72,7 +72,7 @@ include 'includes/sidebar.php';
                     <label class="text-[11px] text-zinc-400 font-bold block mb-1">Notes</label>
                     <textarea name="notes" id="sNotes" rows="2" class="w-full px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white outline-none resize-none focus:border-amber-500/50"></textarea>
                 </div>
-                <button type="submit" class="w-full h-11 rounded-2xl bg-amber-500 text-zinc-950 font-black text-xs shadow-lg shadow-amber-500/20">💾 Save Supplier</button>
+                <button type="submit" class="w-full h-11 rounded-2xl bg-amber-500 text-zinc-950 font-black text-xs shadow-lg shadow-amber-500/20 inline-flex items-center justify-center gap-2"><?= Icon::svg('check', 'w-4 h-4') ?> Save Supplier</button>
             </form>
         </div>
     </div>
@@ -87,11 +87,11 @@ include 'includes/sidebar.php';
             const list = document.getElementById('supplierList');
             const items = j.suppliers || [];
             if (items.length === 0) {
-                list.innerHTML = '<div class="col-span-full text-center py-12"><div class="text-4xl mb-3">🏭</div><div class="text-zinc-500 text-sm">No suppliers registered yet</div></div>';
+                list.innerHTML = `<div class="col-span-full text-center py-12"><div class="w-12 h-12 mx-auto mb-3 rounded-2xl bg-zinc-900 border border-zinc-800 flex items-center justify-center text-zinc-500">${RMSIcon.svg('building', 'w-6 h-6')}</div><div class="text-zinc-500 text-sm">No suppliers registered yet</div></div>`;
                 return;
             }
             list.innerHTML = items.map(s => `
-                <div class="bg-zinc-900/90 border border-zinc-800 rounded-3xl p-5 space-y-3 hover:border-amber-500/30 transition-all shadow-lg">
+                <div class="bg-zinc-900/90 border border-zinc-800 rounded-3xl p-5 space-y-3 hover:border-amber-500/30 transition-all shadow-lg tabular-nums">
                     <div class="flex items-start justify-between">
                         <div>
                             <div class="text-sm font-black text-white">${s.company_name}</div>
@@ -100,17 +100,17 @@ include 'includes/sidebar.php';
                         <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-[10px] font-black">${(s.status||'active').toUpperCase()}</span>
                     </div>
                     <div class="grid grid-cols-2 gap-2 text-xs text-zinc-400 bg-zinc-950 p-3 rounded-2xl border border-zinc-800/80">
-                        <div>📞 ${s.phone || '—'}</div>
-                        <div>📧 ${s.email || '—'}</div>
-                        <div class="col-span-2 text-[11px] text-zinc-400">📍 ${s.address || 'No address specified'}</div>
+                        <div class="inline-flex items-center gap-1.5">${RMSIcon.svg('phone', 'w-3 h-3 text-zinc-500')} ${s.phone || '—'}</div>
+                        <div class="inline-flex items-center gap-1.5">${RMSIcon.svg('mail', 'w-3 h-3 text-zinc-500')} ${s.email || '—'}</div>
+                        <div class="col-span-2 text-[11px] text-zinc-400 inline-flex items-center gap-1.5">${RMSIcon.svg('map-pin', 'w-3 h-3 text-zinc-500')} ${s.address || 'No address specified'}</div>
                     </div>
                     <div class="flex items-center justify-between text-[11px] text-zinc-500 pt-1">
                         <span>Balance: <strong class="text-rose-400">Rs.${parseFloat(s.outstanding_balance||0).toFixed(2)}</strong></span>
-                        <span class="text-amber-400 font-bold">★ ${parseFloat(s.performance_rating||5.0).toFixed(1)} / 5.0</span>
+                        <span class="text-amber-400 font-bold inline-flex items-center gap-1">${RMSIcon.svg('star', 'w-3.5 h-3.5')} ${parseFloat(s.performance_rating||5.0).toFixed(1)} / 5.0</span>
                     </div>
                     <div class="flex gap-2 pt-1">
-                        <button onclick="edit(${s.id})" class="flex-1 h-9 rounded-xl bg-zinc-950 border border-zinc-800 text-xs font-bold text-zinc-300 hover:border-amber-500/40">✏️ Edit Profile</button>
-                        <button onclick="del(${s.id})" class="h-9 px-3 rounded-xl bg-zinc-950 border border-zinc-800 text-xs font-bold text-rose-400 hover:border-rose-500/40">🗑️</button>
+                        <button onclick="edit(${s.id})" class="flex-1 h-9 rounded-xl bg-zinc-950 border border-zinc-800 text-xs font-bold text-zinc-300 hover:border-amber-500/40 inline-flex items-center justify-center gap-1.5">${RMSIcon.svg('edit', 'w-3.5 h-3.5 text-amber-400')} Edit Profile</button>
+                        <button onclick="del(${s.id})" aria-label="Delete supplier" class="h-9 px-3 rounded-xl bg-zinc-950 border border-zinc-800 text-xs font-bold text-rose-400 hover:border-rose-500/40 inline-flex items-center justify-center">${RMSIcon.svg('trash', 'w-3.5 h-3.5')}</button>
                     </div>
                 </div>
             `).join('');

@@ -93,22 +93,29 @@ $base_url = $scheme . $host . str_replace('/admin', '', $uri_dir);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <meta name="theme-color" content="#09090b">
-    <title>POS Table & Seating Operations - QR Cafe</title>
+    <title>POS Table &amp; Seating Operations - QR Cafe</title>
     <link rel="manifest" href="../manifest.json">
+    <link rel="stylesheet" href="../css/elevation.css">
+    <script src="../js/icons.js"></script>
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
       tailwind.config = {
         theme: {
           extend: {
             colors: {
+              brand: { 500: '#f59e0b', 600: '#d97706' },
               amber: { 500: '#f59e0b', 600: '#d97706' }
+            },
+            fontFamily: {
+              sans: ['-apple-system', 'BlinkMacSystemFont', '"SF Pro Text"', 'system-ui', 'sans-serif'],
+              mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace']
             }
           }
         }
       }
     </script>
     <style>
-        body { overscroll-behavior-y: contain; -webkit-tap-highlight-color: transparent; }
+        body { overscroll-behavior-y: contain; -webkit-tap-highlight-color: transparent; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif; }
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
         
@@ -129,25 +136,27 @@ $base_url = $scheme . $host . str_replace('/admin', '', $uri_dir);
     <div class="md:pl-64 min-h-screen">
 
         <!-- HEADER BAR -->
-        <header class="sticky top-0 z-40 bg-zinc-950/90 backdrop-blur-xl border-b border-zinc-800/80 px-4 md:px-8 py-3.5">
+        <header class="sticky top-0 z-40 bg-zinc-950/85 backdrop-blur-xl border-b border-zinc-800/80 px-4 md:px-8 py-3.5">
             <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
                 <div>
                     <div class="flex items-center gap-2">
-                        <h1 class="text-lg md:text-xl font-black text-white">Restaurant Floor Operations</h1>
-                        <span class="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-[10px] font-black uppercase tracking-wider">
-                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span> Live POS
+                        <h1 class="text-lg md:text-xl font-bold tracking-tight text-white">Restaurant Floor Operations</h1>
+                        <span class="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-[10px] font-bold uppercase tracking-wider">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Live POS
                         </span>
                     </div>
-                    <p class="text-xs text-zinc-400 hidden sm:block">Realtime Table Status, Seating Capacity, POS Orders & Waiter Calls</p>
+                    <p class="text-xs text-zinc-400 hidden sm:block">Realtime Table Status, Seating Capacity, POS Orders &amp; Waiter Calls</p>
                 </div>
 
                 <!-- Action Controls -->
                 <div class="flex items-center gap-2 shrink-0">
-                    <button onclick="openAddTableModal()" class="h-10 px-4 rounded-2xl bg-amber-500 text-zinc-950 font-black text-xs flex items-center gap-1.5 active:scale-95 shadow-lg shadow-amber-500/20">
-                        <span>➕</span> Add Table
+                    <button onclick="openAddTableModal()" class="h-10 px-4 rounded-2xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold text-xs flex items-center gap-1.5 transition-colors active:scale-95 shadow-lg shadow-amber-500/20">
+                        <?= Icon::svg('plus', 'w-4 h-4') ?>
+                        <span>Add Table</span>
                     </button>
-                    <button onclick="refreshDashboardStream()" class="h-10 px-3 rounded-2xl bg-zinc-900 border border-zinc-800 text-zinc-300 font-bold text-xs hover:border-amber-500/40">
-                        🔄 Refresh
+                    <button onclick="refreshDashboardStream()" class="h-10 px-3 rounded-2xl bg-zinc-900 border border-zinc-800 text-zinc-300 font-semibold text-xs hover:border-amber-500/40 inline-flex items-center gap-1.5 transition-colors">
+                        <?= Icon::svg('refresh', 'w-3.5 h-3.5') ?>
+                        <span>Refresh</span>
                     </button>
                 </div>
             </div>
@@ -157,60 +166,60 @@ $base_url = $scheme . $host . str_replace('/admin', '', $uri_dir);
 
             <!-- NOTIFICATION ALERTS & MESSAGES -->
             <?php if (isset($_SESSION['success'])): ?>
-                <div class="p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-bold flex items-center justify-between">
-                    <span>✅ <?php echo $_SESSION['success']; unset($_SESSION['success']); ?></span>
-                    <button onclick="this.parentElement.remove()" class="text-zinc-400 hover:text-white">✕</button>
+                <div class="p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-semibold flex items-center justify-between">
+                    <span class="inline-flex items-center gap-2"><?= Icon::svg('check-circle', 'w-4 h-4 shrink-0') ?> <?php echo htmlspecialchars($_SESSION['success']); unset($_SESSION['success']); ?></span>
+                    <button onclick="this.parentElement.remove()" class="text-zinc-400 hover:text-white" aria-label="Dismiss"><?= Icon::svg('x', 'w-4 h-4') ?></button>
                 </div>
             <?php endif; ?>
 
             <?php if (isset($_SESSION['error'])): ?>
-                <div class="p-3.5 rounded-2xl bg-rose-500/10 border border-rose-500/30 text-rose-400 text-xs font-bold flex items-center justify-between">
-                    <span>⚠️ <?php echo $_SESSION['error']; unset($_SESSION['error']); ?></span>
-                    <button onclick="this.parentElement.remove()" class="text-zinc-400 hover:text-white">✕</button>
+                <div class="p-3.5 rounded-2xl bg-rose-500/10 border border-rose-500/30 text-rose-400 text-xs font-semibold flex items-center justify-between">
+                    <span class="inline-flex items-center gap-2"><?= Icon::svg('alert-triangle', 'w-4 h-4 shrink-0') ?> <?php echo htmlspecialchars($_SESSION['error']); unset($_SESSION['error']); ?></span>
+                    <button onclick="this.parentElement.remove()" class="text-zinc-400 hover:text-white" aria-label="Dismiss"><?= Icon::svg('x', 'w-4 h-4') ?></button>
                 </div>
             <?php endif; ?>
 
             <!-- 1. KPI CARDS METRICS BAR (10 METRICS) -->
             <section class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-10 gap-3">
                 <div class="bg-zinc-900/90 border border-zinc-800/80 rounded-2xl p-3 text-center space-y-1">
-                    <span class="text-xs text-zinc-400 font-bold">🟢 Vacant</span>
-                    <div id="kpiVacant" class="text-lg font-black text-emerald-400">0</div>
+                    <span class="text-xs text-zinc-400 font-semibold inline-flex items-center justify-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-400"></span> Vacant</span>
+                    <div id="kpiVacant" class="text-lg font-bold text-emerald-400 font-mono tabular-nums">0</div>
                 </div>
                 <div class="bg-zinc-900/90 border border-zinc-800/80 rounded-2xl p-3 text-center space-y-1">
-                    <span class="text-xs text-zinc-400 font-bold">🔴 Occupied</span>
-                    <div id="kpiOccupied" class="text-lg font-black text-rose-400">0</div>
+                    <span class="text-xs text-zinc-400 font-semibold inline-flex items-center justify-center gap-1.5"><span class="w-2 h-2 rounded-full bg-rose-400"></span> Occupied</span>
+                    <div id="kpiOccupied" class="text-lg font-bold text-rose-400 font-mono tabular-nums">0</div>
                 </div>
                 <div class="bg-zinc-900/90 border border-zinc-800/80 rounded-2xl p-3 text-center space-y-1">
-                    <span class="text-xs text-zinc-400 font-bold">🟡 Reserved</span>
-                    <div id="kpiReserved" class="text-lg font-black text-amber-400">0</div>
+                    <span class="text-xs text-zinc-400 font-semibold inline-flex items-center justify-center gap-1.5"><span class="w-2 h-2 rounded-full bg-amber-400"></span> Reserved</span>
+                    <div id="kpiReserved" class="text-lg font-bold text-amber-400 font-mono tabular-nums">0</div>
                 </div>
                 <div class="bg-zinc-900/90 border border-zinc-800/80 rounded-2xl p-3 text-center space-y-1">
-                    <span class="text-xs text-zinc-400 font-bold">⚫ Cleaning</span>
-                    <div id="kpiCleaning" class="text-lg font-black text-zinc-400">0</div>
+                    <span class="text-xs text-zinc-400 font-semibold inline-flex items-center justify-center gap-1.5"><span class="w-2 h-2 rounded-full bg-zinc-400"></span> Cleaning</span>
+                    <div id="kpiCleaning" class="text-lg font-bold text-zinc-300 font-mono tabular-nums">0</div>
                 </div>
                 <div class="bg-zinc-900/90 border border-zinc-800/80 rounded-2xl p-3 text-center space-y-1">
-                    <span class="text-xs text-zinc-400 font-bold">🟣 Pending</span>
-                    <div id="kpiPending" class="text-lg font-black text-purple-400">0</div>
+                    <span class="text-xs text-zinc-400 font-semibold inline-flex items-center justify-center gap-1.5"><span class="w-2 h-2 rounded-full bg-orange-400"></span> Pending</span>
+                    <div id="kpiPending" class="text-lg font-bold text-orange-400 font-mono tabular-nums">0</div>
                 </div>
                 <div class="bg-zinc-900/90 border border-zinc-800/80 rounded-2xl p-3 text-center space-y-1">
-                    <span class="text-xs text-zinc-400 font-bold">🍽 Orders</span>
-                    <div id="kpiActiveOrders" class="text-lg font-black text-white">0</div>
+                    <span class="text-xs text-zinc-400 font-semibold inline-flex items-center justify-center gap-1"><?= Icon::svg('utensils', 'w-3.5 h-3.5 text-zinc-400') ?> Orders</span>
+                    <div id="kpiActiveOrders" class="text-lg font-bold text-white font-mono tabular-nums">0</div>
                 </div>
                 <div class="bg-zinc-900/90 border border-zinc-800/80 rounded-2xl p-3 text-center space-y-1">
-                    <span class="text-xs text-zinc-400 font-bold">👥 Guests</span>
-                    <div id="kpiGuests" class="text-lg font-black text-white">0</div>
+                    <span class="text-xs text-zinc-400 font-semibold inline-flex items-center justify-center gap-1"><?= Icon::svg('users', 'w-3.5 h-3.5 text-zinc-400') ?> Guests</span>
+                    <div id="kpiGuests" class="text-lg font-bold text-white font-mono tabular-nums">0</div>
                 </div>
                 <div class="bg-zinc-900/90 border border-zinc-800/80 rounded-2xl p-3 text-center space-y-1">
-                    <span class="text-xs text-zinc-400 font-bold">💰 Revenue</span>
-                    <div id="kpiRevenue" class="text-sm font-black text-emerald-400 truncate">Rs.0</div>
+                    <span class="text-xs text-zinc-400 font-semibold inline-flex items-center justify-center gap-1"><?= Icon::svg('banknote', 'w-3.5 h-3.5 text-emerald-400') ?> Revenue</span>
+                    <div id="kpiRevenue" class="text-sm font-bold text-emerald-400 font-mono tabular-nums truncate">Rs.0</div>
                 </div>
                 <div class="bg-zinc-900/90 border border-zinc-800/80 rounded-2xl p-3 text-center space-y-1">
-                    <span class="text-xs text-zinc-400 font-bold">📈 Avg Dining</span>
-                    <div id="kpiDiningTime" class="text-xs font-black text-amber-400">32m</div>
+                    <span class="text-xs text-zinc-400 font-semibold inline-flex items-center justify-center gap-1"><?= Icon::svg('trending-up', 'w-3.5 h-3.5 text-amber-400') ?> Avg Dining</span>
+                    <div id="kpiDiningTime" class="text-xs font-bold text-amber-400 font-mono tabular-nums">32m</div>
                 </div>
                 <div class="bg-zinc-900/90 border border-zinc-800/80 rounded-2xl p-3 text-center space-y-1">
-                    <span class="text-xs text-zinc-400 font-bold">⏱ Avg Prep</span>
-                    <div id="kpiPrepTime" class="text-xs font-black text-blue-400">14m</div>
+                    <span class="text-xs text-zinc-400 font-semibold inline-flex items-center justify-center gap-1"><?= Icon::svg('clock', 'w-3.5 h-3.5 text-sky-400') ?> Avg Prep</span>
+                    <div id="kpiPrepTime" class="text-xs font-bold text-sky-400 font-mono tabular-nums">14m</div>
                 </div>
             </section>
 
@@ -220,29 +229,29 @@ $base_url = $scheme . $host . str_replace('/admin', '', $uri_dir);
                     
                     <!-- Search Field -->
                     <div class="relative flex-1">
-                        <span class="absolute left-3.5 top-3 text-zinc-500 text-xs">🔍</span>
-                        <input type="text" id="searchInput" oninput="filterTableCards()" placeholder="Search Table #, Customer Name, Order ID..." class="w-full h-11 bg-zinc-950 border border-zinc-800 rounded-2xl pl-9 pr-4 text-xs text-white placeholder-zinc-500 outline-none focus:border-amber-500 font-medium">
+                        <span class="absolute left-3.5 top-3.5 text-zinc-500 pointer-events-none"><?= Icon::svg('search', 'w-4 h-4') ?></span>
+                        <input type="text" id="searchInput" oninput="filterTableCards()" placeholder="Search Table #, Customer Name, Order ID..." class="w-full h-11 bg-zinc-950 border border-zinc-800 rounded-2xl pl-10 pr-4 text-xs text-white placeholder-zinc-500 outline-none focus:border-amber-500 font-medium">
                     </div>
 
                     <!-- Floor Zone Filter Tabs -->
                     <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-1">
-                        <button onclick="setZoneFilter('all')" id="zoneTabAll" class="px-3.5 py-2 rounded-xl text-xs font-black bg-amber-500 text-zinc-950 shadow-md">All Zones</button>
-                        <button onclick="setZoneFilter('Ground Floor')" id="zoneTabGround" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-zinc-950 border border-zinc-800 text-zinc-400 hover:text-white">Ground Floor</button>
-                        <button onclick="setZoneFilter('First Floor')" id="zoneTabFirst" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-zinc-950 border border-zinc-800 text-zinc-400 hover:text-white">First Floor</button>
-                        <button onclick="setZoneFilter('Outdoor Patio')" id="zoneTabOutdoor" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-zinc-950 border border-zinc-800 text-zinc-400 hover:text-white">Outdoor Patio</button>
-                        <button onclick="setZoneFilter('VIP Lounge')" id="zoneTabVIP" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-zinc-950 border border-zinc-800 text-zinc-400 hover:text-white">VIP Lounge</button>
+                        <button onclick="setZoneFilter('all')" id="zoneTabAll" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-amber-500 text-zinc-950 shadow-md">All Zones</button>
+                        <button onclick="setZoneFilter('Ground Floor')" id="zoneTabGround" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-zinc-950 border border-zinc-800 text-zinc-400 hover:text-white">Ground Floor</button>
+                        <button onclick="setZoneFilter('First Floor')" id="zoneTabFirst" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-zinc-950 border border-zinc-800 text-zinc-400 hover:text-white">First Floor</button>
+                        <button onclick="setZoneFilter('Outdoor Patio')" id="zoneTabOutdoor" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-zinc-950 border border-zinc-800 text-zinc-400 hover:text-white">Outdoor Patio</button>
+                        <button onclick="setZoneFilter('VIP Lounge')" id="zoneTabVIP" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-zinc-950 border border-zinc-800 text-zinc-400 hover:text-white">VIP Lounge</button>
                     </div>
                 </div>
 
                 <!-- Status Filter Pills -->
                 <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pt-1 border-t border-zinc-800/80">
-                    <span class="text-[11px] font-bold text-zinc-500 shrink-0">Filter Status:</span>
-                    <button onclick="setStatusFilter('all')" class="status-pill px-3 py-1 rounded-full text-xs font-bold bg-zinc-800 text-white" data-status="all">All</button>
-                    <button onclick="setStatusFilter('vacant')" class="status-pill px-3 py-1 rounded-full text-xs font-bold bg-zinc-950 text-emerald-400 border border-emerald-500/30" data-status="vacant">🟢 Vacant</button>
-                    <button onclick="setStatusFilter('occupied')" class="status-pill px-3 py-1 rounded-full text-xs font-bold bg-zinc-950 text-rose-400 border border-rose-500/30" data-status="occupied">🔴 Occupied</button>
-                    <button onclick="setStatusFilter('reserved')" class="status-pill px-3 py-1 rounded-full text-xs font-bold bg-zinc-950 text-amber-400 border border-amber-500/30" data-status="reserved">🟡 Reserved</button>
-                    <button onclick="setStatusFilter('cleaning')" class="status-pill px-3 py-1 rounded-full text-xs font-bold bg-zinc-950 text-zinc-400 border border-zinc-700" data-status="cleaning">⚫ Cleaning</button>
-                    <button onclick="setStatusFilter('payment_pending')" class="status-pill px-3 py-1 rounded-full text-xs font-bold bg-zinc-950 text-purple-400 border border-purple-500/30" data-status="payment_pending">🟣 Payment Pending</button>
+                    <span class="text-[11px] font-semibold text-zinc-500 shrink-0">Filter Status:</span>
+                    <button onclick="setStatusFilter('all')" class="status-pill px-3 py-1 rounded-full text-xs font-semibold bg-zinc-800 text-white" data-status="all">All</button>
+                    <button onclick="setStatusFilter('vacant')" class="status-pill inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-zinc-950 text-emerald-400 border border-emerald-500/30" data-status="vacant"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Vacant</button>
+                    <button onclick="setStatusFilter('occupied')" class="status-pill inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-zinc-950 text-rose-400 border border-rose-500/30" data-status="occupied"><span class="w-1.5 h-1.5 rounded-full bg-rose-400"></span> Occupied</button>
+                    <button onclick="setStatusFilter('reserved')" class="status-pill inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-zinc-950 text-amber-400 border border-amber-500/30" data-status="reserved"><span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span> Reserved</button>
+                    <button onclick="setStatusFilter('cleaning')" class="status-pill inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-zinc-950 text-zinc-400 border border-zinc-700" data-status="cleaning"><span class="w-1.5 h-1.5 rounded-full bg-zinc-400"></span> Cleaning</button>
+                    <button onclick="setStatusFilter('payment_pending')" class="status-pill inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-zinc-950 text-orange-400 border border-orange-500/30" data-status="payment_pending"><span class="w-1.5 h-1.5 rounded-full bg-orange-400"></span> Payment Pending</button>
                 </div>
             </section>
 
@@ -252,24 +261,25 @@ $base_url = $scheme . $host . str_replace('/admin', '', $uri_dir);
                 <!-- Floor Map Layout Demarcation Header -->
                 <div class="flex items-center justify-between bg-zinc-900/60 border border-zinc-800/80 rounded-2xl px-4 py-2.5 text-xs text-zinc-400">
                     <div class="flex items-center gap-2">
-                        <span>🚪 ENTRANCE</span>
-                        <span class="text-zinc-600">─────────────────────</span>
+                        <span class="inline-flex items-center gap-1.5 font-semibold"><?= Icon::svg('login', 'w-3.5 h-3.5 text-zinc-400') ?> ENTRANCE</span>
+                        <span class="text-zinc-700 hidden sm:inline">──────────────</span>
                     </div>
-                    <div class="font-extrabold text-amber-400 flex items-center gap-1.5">
-                        <span>🍽 FLOOR SEATING MATRIX</span>
+                    <div class="font-bold text-amber-400 flex items-center gap-1.5">
+                        <?= Icon::svg('grid', 'w-4 h-4') ?>
+                        <span>FLOOR SEATING MATRIX</span>
                     </div>
                     <div class="flex items-center gap-2">
-                        <span class="text-zinc-600">─────────────────────</span>
-                        <span>👨‍🍳 KITCHEN PASS</span>
+                        <span class="text-zinc-700 hidden sm:inline">──────────────</span>
+                        <span class="inline-flex items-center gap-1.5 font-semibold"><?= Icon::svg('chef', 'w-3.5 h-3.5 text-zinc-400') ?> KITCHEN PASS</span>
                     </div>
                 </div>
 
                 <!-- Table Grid Container -->
                 <div id="tableGridContainer" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
                     <!-- Dynamic Table Cards Injected Here by Realtime Stream -->
-                    <div class="col-span-full py-12 text-center text-zinc-500">
-                        <div class="text-4xl mb-2 animate-bounce">⏳</div>
-                        <p class="font-bold text-xs">Loading Realtime Floor Layout...</p>
+                    <div class="col-span-full py-12 text-center text-zinc-500 space-y-2">
+                        <div class="w-10 h-10 mx-auto rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center"><?= Icon::svg('clock', 'w-5 h-5') ?></div>
+                        <p class="font-semibold text-xs">Loading Realtime Floor Layout...</p>
                     </div>
                 </div>
             </section>
@@ -289,7 +299,7 @@ $base_url = $scheme . $host . str_replace('/admin', '', $uri_dir);
                     <p id="drawerTableZone" class="text-xs text-zinc-400">Ground Floor • 4 Seats</p>
                 </div>
             </div>
-            <button onclick="closeTableDrawer()" class="w-9 h-9 rounded-xl bg-zinc-800 text-zinc-400 hover:text-white font-bold flex items-center justify-center">✕</button>
+            <button onclick="closeTableDrawer()" class="w-9 h-9 rounded-xl bg-zinc-800 text-zinc-400 hover:text-white flex items-center justify-center" aria-label="Close panel"><?= Icon::svg('x', 'w-4 h-4') ?></button>
         </div>
 
         <!-- Drawer Scrollable Body -->
@@ -299,7 +309,7 @@ $base_url = $scheme . $host . str_replace('/admin', '', $uri_dir);
             <div class="flex items-center justify-between bg-zinc-950 p-3 rounded-2xl border border-zinc-800/80">
                 <div>
                     <span class="text-[10px] font-bold text-zinc-500 uppercase">Current Status</span>
-                    <div id="drawerStatusBadge" class="text-xs font-black text-emerald-400">🟢 Vacant</div>
+                    <div id="drawerStatusBadge" class="text-xs font-bold text-emerald-400 inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-400"></span> Vacant</div>
                 </div>
                 <div>
                     <span class="text-[10px] font-bold text-zinc-500 uppercase">Assigned Staff</span>
@@ -307,37 +317,37 @@ $base_url = $scheme . $host . str_replace('/admin', '', $uri_dir);
                 </div>
                 <div>
                     <span class="text-[10px] font-bold text-zinc-500 uppercase">Dining Time</span>
-                    <div id="drawerDiningTime" class="text-xs font-bold text-amber-400">0m</div>
+                    <div id="drawerDiningTime" class="text-xs font-bold text-amber-400 font-mono tabular-nums">0m</div>
                 </div>
             </div>
 
             <!-- ORDER TIMELINE STAGE -->
             <div class="space-y-2">
-                <h4 class="text-xs font-black text-zinc-400 uppercase tracking-wider">Order Progression Timeline</h4>
+                <h4 class="text-xs font-bold text-zinc-400 uppercase tracking-wider">Order Progression Timeline</h4>
                 <div class="bg-zinc-950 border border-zinc-800 rounded-2xl p-4 space-y-2">
                     <div class="flex items-center gap-3 text-xs">
-                        <span class="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-400 font-bold flex items-center justify-center text-[10px]">✓</span>
+                        <span class="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-400 font-bold flex items-center justify-center"><?= Icon::svg('check', 'w-3 h-3') ?></span>
                         <span class="font-bold text-white">Customer Seated</span>
-                        <span id="timelineSeatedTime" class="text-[10px] text-zinc-500 ml-auto">Just now</span>
+                        <span id="timelineSeatedTime" class="text-[10px] text-zinc-500 ml-auto font-mono">Just now</span>
                     </div>
                     <div class="flex items-center gap-3 text-xs">
-                        <span id="timelineOrderIcon" class="w-5 h-5 rounded-full bg-zinc-800 text-zinc-500 font-bold flex items-center justify-center text-[10px]">2</span>
+                        <span id="timelineOrderIcon" class="w-5 h-5 rounded-full bg-zinc-800 text-zinc-500 font-bold flex items-center justify-center text-[10px] tabular-nums">2</span>
                         <span id="timelineOrderText" class="font-medium text-zinc-400">Order Placed</span>
                     </div>
                     <div class="flex items-center gap-3 text-xs">
-                        <span id="timelinePrepIcon" class="w-5 h-5 rounded-full bg-zinc-800 text-zinc-500 font-bold flex items-center justify-center text-[10px]">3</span>
+                        <span id="timelinePrepIcon" class="w-5 h-5 rounded-full bg-zinc-800 text-zinc-500 font-bold flex items-center justify-center text-[10px] tabular-nums">3</span>
                         <span id="timelinePrepText" class="font-medium text-zinc-400">Kitchen Preparing</span>
                     </div>
                     <div class="flex items-center gap-3 text-xs">
-                        <span id="timelineReadyIcon" class="w-5 h-5 rounded-full bg-zinc-800 text-zinc-500 font-bold flex items-center justify-center text-[10px]">4</span>
-                        <span id="timelineReadyText" class="font-medium text-zinc-400">Served & Dining</span>
+                        <span id="timelineReadyIcon" class="w-5 h-5 rounded-full bg-zinc-800 text-zinc-500 font-bold flex items-center justify-center text-[10px] tabular-nums">4</span>
+                        <span id="timelineReadyText" class="font-medium text-zinc-400">Served &amp; Dining</span>
                     </div>
                 </div>
             </div>
 
             <!-- ACTIVE ORDER ITEMIZED ITEMS -->
             <div class="space-y-2">
-                <h4 class="text-xs font-black text-zinc-400 uppercase tracking-wider">Current Itemized Order</h4>
+                <h4 class="text-xs font-bold text-zinc-400 uppercase tracking-wider">Current Itemized Order</h4>
                 <div id="drawerItemsList" class="space-y-2">
                     <div class="text-center py-6 text-xs text-zinc-500 bg-zinc-950 rounded-2xl border border-zinc-800">
                         No active order for this table
@@ -347,27 +357,27 @@ $base_url = $scheme . $host . str_replace('/admin', '', $uri_dir);
 
             <!-- CUSTOMER SECTION -->
             <div class="space-y-2">
-                <h4 class="text-xs font-black text-zinc-400 uppercase tracking-wider">Customer</h4>
+                <h4 class="text-xs font-bold text-zinc-400 uppercase tracking-wider">Customer</h4>
                 <div id="customerSection" class="space-y-3">
                     <div class="bg-zinc-950 border border-zinc-800 rounded-2xl p-4 space-y-3">
                         <div class="flex items-center gap-2">
-                            <span class="w-8 h-8 rounded-xl bg-zinc-900 border border-zinc-800 flex items-center justify-center text-xs">👤</span>
+                            <span class="w-8 h-8 rounded-xl bg-zinc-900 border border-zinc-800 text-zinc-400 flex items-center justify-center"><?= Icon::svg('user', 'w-4 h-4') ?></span>
                             <span class="text-xs font-bold text-zinc-400">Walk-in Guest</span>
                         </div>
                         <div class="flex gap-2">
                             <input type="tel" id="customerPhoneInput" placeholder="Enter phone to find/create customer" class="flex-1 h-10 bg-zinc-900 border border-zinc-800 rounded-xl px-3 text-xs text-white outline-none focus:border-amber-500" maxlength="15">
-                            <button onclick="searchCustomerByPhone()" class="h-10 px-4 rounded-xl bg-amber-500 text-zinc-950 font-black text-xs active:scale-95 shadow-md">Search</button>
+                            <button onclick="searchCustomerByPhone()" class="h-10 px-4 rounded-xl bg-amber-500 text-zinc-950 font-bold text-xs active:scale-95 shadow-md">Search</button>
                         </div>
                         <div id="customerCreateForm" class="hidden space-y-2 pt-2 border-t border-zinc-800">
                             <input type="text" id="customerNameInput" placeholder="Customer Name" class="w-full h-10 bg-zinc-900 border border-zinc-800 rounded-xl px-3 text-xs text-white outline-none focus:border-amber-500">
                             <input type="email" id="customerEmailInput" placeholder="Email (optional)" class="w-full h-10 bg-zinc-900 border border-zinc-800 rounded-xl px-3 text-xs text-white outline-none focus:border-amber-500">
-                            <button onclick="createCustomer()" class="w-full h-10 rounded-xl bg-emerald-500 text-zinc-950 font-black text-xs active:scale-95 shadow-md">Create Customer</button>
+                            <button onclick="createCustomer()" class="w-full h-10 rounded-xl bg-emerald-500 text-zinc-950 font-bold text-xs active:scale-95 shadow-md">Create Customer</button>
                         </div>
                     </div>
                     <div id="customerDetailsBox" class="hidden bg-zinc-950 border border-zinc-800 rounded-2xl p-4 space-y-2">
                         <div class="flex items-center justify-between">
                             <div class="flex items-center gap-2">
-                                <span class="w-8 h-8 rounded-xl bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center text-sm">✓</span>
+                                <span class="w-8 h-8 rounded-xl bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 flex items-center justify-center"><?= Icon::svg('check', 'w-4 h-4') ?></span>
                                 <span class="text-xs font-bold text-emerald-400">Customer Linked</span>
                             </div>
                             <button onclick="unlinkCustomer()" class="text-xs text-rose-400 hover:text-rose-300 font-bold">Unlink</button>
@@ -396,11 +406,11 @@ $base_url = $scheme . $host . str_replace('/admin', '', $uri_dir);
 
             <!-- LOYALTY SECTION -->
             <div class="space-y-2" id="loyaltySection" style="display: none;">
-                <h4 class="text-xs font-black text-zinc-400 uppercase tracking-wider">Loyalty</h4>
+                <h4 class="text-xs font-bold text-zinc-400 uppercase tracking-wider">Loyalty</h4>
                 <div id="loyaltyBox" class="bg-zinc-950 border border-emerald-500/20 rounded-2xl p-4 space-y-3">
                     <div class="flex items-center justify-between">
-                        <span class="text-xs font-bold text-emerald-400">🏆 Available Points</span>
-                        <span id="loyaltyPointsDisplay" class="text-lg font-black text-emerald-400">0</span>
+                        <span class="text-xs font-bold text-emerald-400 inline-flex items-center gap-1.5"><?= Icon::svg('award', 'w-4 h-4') ?> Available Points</span>
+                        <span id="loyaltyPointsDisplay" class="text-lg font-bold text-emerald-400 font-mono tabular-nums">0</span>
                     </div>
                     <div class="flex items-center justify-between text-xs text-zinc-400">
                         <span>Points Value</span>
@@ -452,18 +462,18 @@ $base_url = $scheme . $host . str_replace('/admin', '', $uri_dir);
 
             <!-- PAYMENT METHOD SELECTION -->
             <div class="space-y-3" id="paymentSection" style="display: none;">
-                <h4 class="text-xs font-black text-zinc-400 uppercase tracking-wider">Payment</h4>
+                <h4 class="text-xs font-bold text-zinc-400 uppercase tracking-wider">Payment</h4>
                 <div class="grid grid-cols-3 gap-2" id="paymentMethodButtons">
-                    <button type="button" onclick="selectPaymentMethod('cash')" class="h-14 rounded-2xl bg-zinc-950 border border-zinc-800 text-zinc-300 font-bold text-xs flex flex-col items-center justify-center gap-1.5 hover:border-amber-500/40 transition-all" data-method="cash">
-                        <span class="text-2xl">💵</span>
+                    <button type="button" onclick="selectPaymentMethod('cash')" class="h-14 rounded-2xl bg-zinc-950 border border-zinc-800 text-zinc-300 font-semibold text-xs flex flex-col items-center justify-center gap-1.5 hover:border-amber-500/40 transition-colors" data-method="cash">
+                        <span class="text-emerald-400"><?= Icon::svg('banknote', 'w-5 h-5') ?></span>
                         <span>Cash</span>
                     </button>
-                    <button type="button" onclick="selectPaymentMethod('card')" class="h-14 rounded-2xl bg-zinc-950 border border-zinc-800 text-zinc-300 font-bold text-xs flex flex-col items-center justify-center gap-1.5 hover:border-blue-500/40 transition-all" data-method="card">
-                        <span class="text-2xl">💳</span>
+                    <button type="button" onclick="selectPaymentMethod('card')" class="h-14 rounded-2xl bg-zinc-950 border border-zinc-800 text-zinc-300 font-semibold text-xs flex flex-col items-center justify-center gap-1.5 hover:border-sky-500/40 transition-colors" data-method="card">
+                        <span class="text-sky-400"><?= Icon::svg('card', 'w-5 h-5') ?></span>
                         <span>Card</span>
                     </button>
-                    <button type="button" onclick="selectPaymentMethod('digital')" class="h-14 rounded-2xl bg-zinc-950 border border-zinc-800 text-zinc-300 font-bold text-xs flex flex-col items-center justify-center gap-1.5 hover:border-purple-500/40 transition-all" data-method="digital">
-                        <span class="text-2xl">📱</span>
+                    <button type="button" onclick="selectPaymentMethod('digital')" class="h-14 rounded-2xl bg-zinc-950 border border-zinc-800 text-zinc-300 font-semibold text-xs flex flex-col items-center justify-center gap-1.5 hover:border-amber-500/40 transition-colors" data-method="digital">
+                        <span class="text-amber-400"><?= Icon::svg('smartphone', 'w-5 h-5') ?></span>
                         <span>Digital QR</span>
                     </button>
                 </div>
@@ -471,104 +481,104 @@ $base_url = $scheme . $host . str_replace('/admin', '', $uri_dir);
 
             <!-- CASH PAYMENT INPUT -->
             <div class="hidden bg-zinc-950 border border-zinc-800 rounded-2xl p-4 space-y-3" id="cashPaymentSection">
-                <h4 class="text-xs font-black text-zinc-400 uppercase tracking-wider">Cash Payment</h4>
+                <h4 class="text-xs font-bold text-zinc-400 uppercase tracking-wider">Cash Payment</h4>
                 <div class="space-y-2">
                     <div class="flex justify-between text-xs text-zinc-400">
                         <span>Amount Due</span>
-                        <span id="cashAmountDue" class="font-black text-amber-400">Rs.0</span>
+                        <span id="cashAmountDue" class="font-bold text-amber-400 font-mono tabular-nums">Rs.0</span>
                     </div>
                     <div>
-                        <label class="block text-xs font-bold text-zinc-300 mb-1">Cash Received</label>
-                        <input type="number" step="0.01" id="cashReceivedInput" placeholder="Enter amount received" class="w-full h-11 bg-zinc-900 border border-zinc-800 rounded-xl px-3 text-base text-white font-black outline-none focus:border-amber-500 text-right" oninput="validateCashPayment()">
+                        <label class="block text-xs font-semibold text-zinc-300 mb-1">Cash Received</label>
+                        <input type="number" step="0.01" id="cashReceivedInput" placeholder="Enter amount received" class="w-full h-11 bg-zinc-900 border border-zinc-800 rounded-xl px-3 text-base text-white font-bold font-mono tabular-nums outline-none focus:border-amber-500 text-right" oninput="validateCashPayment()">
                     </div>
                     <div class="flex justify-between text-sm font-bold">
                         <span class="text-zinc-400">Change Due</span>
-                        <span id="cashChangeDue" class="text-emerald-400">Rs.0</span>
+                        <span id="cashChangeDue" class="text-emerald-400 font-mono tabular-nums">Rs.0</span>
                     </div>
-                    <div id="cashValidationError" class="hidden text-xs text-rose-400 font-bold text-center py-1">
+                    <div id="cashValidationError" class="hidden text-xs text-rose-400 font-semibold text-center py-1">
                         Insufficient cash received. Amount received must be greater than or equal to amount due.
                     </div>
-                    <button type="button" onclick="showPaymentConfirmation('cash')" id="cashPayButton" class="w-full h-12 rounded-2xl bg-amber-500 text-zinc-950 font-black text-xs active:scale-95 shadow-lg shadow-amber-500/20 disabled:opacity-50 disabled:cursor-not-allowed" disabled>
-                        ✓ PAY
+                    <button type="button" onclick="showPaymentConfirmation('cash')" id="cashPayButton" class="w-full h-12 rounded-2xl bg-amber-500 text-zinc-950 font-bold text-xs active:scale-95 shadow-lg shadow-amber-500/20 disabled:opacity-50 disabled:cursor-not-allowed inline-flex items-center justify-center gap-1.5" disabled>
+                        <?= Icon::svg('check', 'w-4 h-4') ?> PAY
                     </button>
                 </div>
             </div>
 
             <!-- CARD PAYMENT INPUT -->
             <div class="hidden bg-zinc-950 border border-zinc-800 rounded-2xl p-4 space-y-3" id="cardPaymentSection">
-                <h4 class="text-xs font-black text-zinc-400 uppercase tracking-wider">Card Payment</h4>
+                <h4 class="text-xs font-bold text-zinc-400 uppercase tracking-wider">Card Payment</h4>
                 <div class="space-y-2">
                     <div class="flex justify-between text-xs text-zinc-400">
                         <span>Amount</span>
-                        <span id="cardAmountDue" class="font-black text-blue-400">Rs.0</span>
+                        <span id="cardAmountDue" class="font-bold text-sky-400 font-mono tabular-nums">Rs.0</span>
                     </div>
                     <div class="text-center py-2">
                         <span class="text-xs text-zinc-500">Tap/Insert card on terminal</span>
                     </div>
-                    <button type="button" onclick="showPaymentConfirmation('card')" id="cardPayButton" class="w-full h-12 rounded-2xl bg-blue-500 text-white font-black text-xs active:scale-95 shadow-lg shadow-blue-500/20">
-                        ✓ PAY
+                    <button type="button" onclick="showPaymentConfirmation('card')" id="cardPayButton" class="w-full h-12 rounded-2xl bg-sky-500 text-zinc-950 font-bold text-xs active:scale-95 shadow-lg shadow-sky-500/20 inline-flex items-center justify-center gap-1.5">
+                        <?= Icon::svg('check', 'w-4 h-4') ?> PAY
                     </button>
                 </div>
             </div>
 
             <!-- DIGITAL QR PAYMENT INPUT -->
             <div class="hidden bg-zinc-950 border border-zinc-800 rounded-2xl p-4 space-y-3" id="digitalPaymentSection">
-                <h4 class="text-xs font-black text-zinc-400 uppercase tracking-wider">Digital QR Payment</h4>
+                <h4 class="text-xs font-bold text-zinc-400 uppercase tracking-wider">Digital QR Payment</h4>
                 <div class="space-y-2">
                     <div class="flex justify-between text-xs text-zinc-400">
                         <span>Amount</span>
-                        <span id="digitalAmountDue" class="font-black text-purple-400">Rs.0</span>
+                        <span id="digitalAmountDue" class="font-bold text-amber-400 font-mono tabular-nums">Rs.0</span>
                     </div>
                     <div class="text-center py-2">
                         <span class="text-xs text-zinc-500">Customer scans QR to pay</span>
                     </div>
                     <div class="p-3 bg-white rounded-xl inline-block">
-                        <img id="digitalQRImage" src="" alt="Payment QR" class="w-32 h-32 mx-auto">
+                        <img id="digitalQRImage" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Payment QR" class="w-32 h-32 mx-auto">
                     </div>
-                    <button type="button" onclick="showPaymentConfirmation('digital')" id="digitalPayButton" class="w-full h-12 rounded-2xl bg-purple-500 text-white font-black text-xs active:scale-95 shadow-lg shadow-purple-500/20">
-                        ✓ PAYMENT RECEIVED
+                    <button type="button" onclick="showPaymentConfirmation('digital')" id="digitalPayButton" class="w-full h-12 rounded-2xl bg-amber-500 text-zinc-950 font-bold text-xs active:scale-95 shadow-lg shadow-amber-500/20 inline-flex items-center justify-center gap-1.5">
+                        <?= Icon::svg('check', 'w-4 h-4') ?> PAYMENT RECEIVED
                     </button>
                 </div>
             </div>
 
             <!-- PAYMENT CONFIRMATION -->
             <div class="hidden bg-zinc-950 border border-amber-500/20 rounded-2xl p-4 space-y-3" id="paymentConfirmationSection">
-                <h4 class="text-xs font-black text-amber-400 uppercase tracking-wider flex items-center gap-1.5">⚠️ Confirm Payment</h4>
+                <h4 class="text-xs font-bold text-amber-400 uppercase tracking-wider flex items-center gap-1.5"><?= Icon::svg('alert-triangle', 'w-4 h-4') ?> Confirm Payment</h4>
                 <div class="space-y-2 text-xs">
                     <div class="flex justify-between text-zinc-400"><span>Table:</span><span id="confirmTable" class="font-bold text-white"></span></div>
                     <div class="flex justify-between text-zinc-400"><span>Order:</span><span id="confirmOrder" class="font-bold text-white"></span></div>
                     <div class="flex justify-between text-zinc-400"><span>Customer:</span><span id="confirmCustomer" class="font-bold text-white"></span></div>
                     <div class="flex justify-between text-zinc-400"><span>Payment Method:</span><span id="confirmMethod" class="font-bold text-amber-400"></span></div>
-                    <div class="flex justify-between text-zinc-400 pt-2 border-t border-zinc-800"><span class="font-black">Grand Total:</span><span id="confirmTotal" class="font-black text-amber-400 text-lg"></span></div>
+                    <div class="flex justify-between text-zinc-400 pt-2 border-t border-zinc-800"><span class="font-bold">Grand Total:</span><span id="confirmTotal" class="font-bold text-amber-400 text-lg font-mono tabular-nums"></span></div>
                     <div id="confirmCashDetails" class="hidden space-y-1 text-[10px] text-zinc-500">
-                        <div class="flex justify-between"><span>Received:</span><span id="confirmCashReceived" class="font-bold"></span></div>
-                        <div class="flex justify-between"><span>Change:</span><span id="confirmCashChange" class="font-bold text-emerald-400"></span></div>
+                        <div class="flex justify-between"><span>Received:</span><span id="confirmCashReceived" class="font-bold font-mono tabular-nums"></span></div>
+                        <div class="flex justify-between"><span>Change:</span><span id="confirmCashChange" class="font-bold text-emerald-400 font-mono tabular-nums"></span></div>
                     </div>
                 </div>
                 <div class="grid grid-cols-2 gap-2 pt-2">
-                    <button onclick="hidePaymentConfirmation()" class="h-11 rounded-2xl bg-zinc-800 font-bold text-xs text-zinc-300">Cancel</button>
-                    <button onclick="processPayment()" class="h-11 rounded-2xl bg-amber-500 text-zinc-950 font-black text-xs active:scale-95 shadow-lg shadow-amber-500/20">✓ Confirm & Settle</button>
+                    <button onclick="hidePaymentConfirmation()" class="h-11 rounded-2xl bg-zinc-800 font-semibold text-xs text-zinc-300">Cancel</button>
+                    <button onclick="processPayment()" class="h-11 rounded-2xl bg-amber-500 text-zinc-950 font-bold text-xs active:scale-95 shadow-lg shadow-amber-500/20 inline-flex items-center justify-center gap-1.5"><?= Icon::svg('check', 'w-3.5 h-3.5') ?> Confirm &amp; Settle</button>
                 </div>
             </div>
 
             <!-- PAYMENT SUCCESS STATE -->
             <div class="hidden bg-zinc-950 border border-emerald-500/30 rounded-2xl p-6 text-center space-y-4" id="paymentSuccessSection">
-                <div class="w-16 h-16 rounded-full bg-emerald-500/20 border-2 border-emerald-500 flex items-center justify-center text-emerald-400 font-black text-3xl mx-auto">✓</div>
+                <div class="w-14 h-14 rounded-full bg-emerald-500/20 border-2 border-emerald-500 flex items-center justify-center text-emerald-400 mx-auto"><?= Icon::svg('check', 'w-7 h-7') ?></div>
                 <div>
-                    <h4 class="font-black text-white text-base">✓ PAYMENT SUCCESSFUL</h4>
+                    <h4 class="font-bold text-white text-base">PAYMENT SUCCESSFUL</h4>
                     <p class="text-xs text-zinc-400 mt-1">Table <span id="successTableNum" class="font-bold text-amber-400"></span> settled</p>
                 </div>
                 <div class="bg-zinc-900/50 rounded-xl p-3 border border-zinc-800/40 space-y-1 text-xs text-left">
-                    <div class="flex justify-between text-zinc-400"><span>Bill #</span><span id="successBillNum" class="font-bold text-amber-400"></span></div>
-                    <div class="flex justify-between text-zinc-400"><span>Order:</span><span id="successOrderId" class="font-bold text-white"></span></div>
-                    <div class="flex justify-between text-zinc-400"><span>Amount Paid:</span><span id="successAmount" class="font-bold text-emerald-400"></span></div>
+                    <div class="flex justify-between text-zinc-400"><span>Bill #</span><span id="successBillNum" class="font-bold text-amber-400 font-mono"></span></div>
+                    <div class="flex justify-between text-zinc-400"><span>Order:</span><span id="successOrderId" class="font-bold text-white font-mono"></span></div>
+                    <div class="flex justify-between text-zinc-400"><span>Amount Paid:</span><span id="successAmount" class="font-bold text-emerald-400 font-mono tabular-nums"></span></div>
                     <div class="flex justify-between text-zinc-400"><span>Payment Method:</span><span id="successMethod" class="font-bold text-amber-400"></span></div>
                     <div id="successCashDetails" class="hidden space-y-1 text-zinc-500 border-t border-zinc-800 pt-2">
-                        <div class="flex justify-between"><span>Cash Received:</span><span id="successCashReceived" class="font-bold text-white"></span></div>
-                        <div class="flex justify-between"><span>Change Due:</span><span id="successChangeDue" class="font-bold text-emerald-400"></span></div>
+                        <div class="flex justify-between"><span>Cash Received:</span><span id="successCashReceived" class="font-bold text-white font-mono tabular-nums"></span></div>
+                        <div class="flex justify-between"><span>Change Due:</span><span id="successChangeDue" class="font-bold text-emerald-400 font-mono tabular-nums"></span></div>
                     </div>
                     <div class="flex justify-between text-zinc-400 border-t border-zinc-800 pt-2">
-                        <span class="font-black">Status:</span>
+                        <span class="font-bold">Status:</span>
                         <span class="font-bold text-emerald-400">PAID</span>
                     </div>
                     <div class="flex justify-between text-[10px] text-zinc-500 border-t border-zinc-800 pt-2">
@@ -577,13 +587,13 @@ $base_url = $scheme . $host . str_replace('/admin', '', $uri_dir);
                     </div>
                 </div>
                 <div class="grid grid-cols-2 gap-2 pt-2 border-t border-zinc-800">
-                    <button onclick="printReceipt()" class="h-11 rounded-2xl bg-zinc-800 text-zinc-300 font-bold text-xs hover:text-white flex items-center justify-center gap-1.5 active:scale-95 transition-all">
-                        🧾 Print Receipt
+                    <button onclick="printReceipt()" class="h-11 rounded-2xl bg-zinc-800 text-zinc-300 font-semibold text-xs hover:text-white flex items-center justify-center gap-1.5 active:scale-95 transition-colors">
+                        <?= Icon::svg('printer', 'w-4 h-4') ?> Print Receipt
                     </button>
-                    <button onclick="viewReceipt()" class="h-11 rounded-2xl bg-blue-500 text-white font-bold text-xs active:scale-95 shadow-lg flex items-center justify-center gap-1.5 hover:bg-blue-600 transition-all">
-                        👁️ View Receipt
+                    <button onclick="viewReceipt()" class="h-11 rounded-2xl bg-amber-500 text-zinc-950 font-bold text-xs active:scale-95 shadow-lg flex items-center justify-center gap-1.5 hover:bg-amber-400 transition-colors">
+                        <?= Icon::svg('eye', 'w-4 h-4') ?> View Receipt
                     </button>
-                    <button onclick="closeTableDrawer(); refreshDashboardStream()" class="col-span-2 h-11 rounded-2xl bg-amber-500 text-zinc-950 font-black text-xs active:scale-95 shadow-lg shadow-amber-500/20">
+                    <button onclick="closeTableDrawer(); refreshDashboardStream()" class="col-span-2 h-11 rounded-2xl bg-zinc-800 hover:bg-zinc-700 text-white font-semibold text-xs active:scale-95 transition-colors">
                         Close Panel
                     </button>
                 </div>
@@ -591,23 +601,23 @@ $base_url = $scheme . $host . str_replace('/admin', '', $uri_dir);
 
             <!-- QUICK ACTIONS -->
             <div class="grid grid-cols-2 gap-2" id="quickActionsSection">
-                <button onclick="openTableQRModalFromDrawer()" class="h-11 rounded-2xl bg-zinc-800 text-white font-bold text-xs flex items-center justify-center gap-1.5 active:scale-95 hover:border-amber-500/40">
-                    📱 View Table QR
+                <button onclick="openTableQRModalFromDrawer()" class="h-11 rounded-2xl bg-zinc-800 text-white font-semibold text-xs flex items-center justify-center gap-1.5 active:scale-95 hover:border-amber-500/40">
+                    <?= Icon::svg('scan', 'w-4 h-4 text-amber-400') ?> View Table QR
                 </button>
-                <button onclick="promptTransferTable()" class="h-11 rounded-2xl bg-zinc-900 border border-zinc-800 text-blue-400 font-bold text-xs flex items-center justify-center gap-1.5 hover:border-blue-500/40">
-                    ➡️ Transfer Table
+                <button onclick="promptTransferTable()" class="h-11 rounded-2xl bg-zinc-900 border border-zinc-800 text-sky-400 font-semibold text-xs flex items-center justify-center gap-1.5 hover:border-sky-500/40">
+                    <?= Icon::svg('arrow-right', 'w-4 h-4') ?> Transfer Table
                 </button>
-                <button onclick="promptMergeTables()" class="h-11 rounded-2xl bg-zinc-900 border border-zinc-800 text-purple-400 font-bold text-xs flex items-center justify-center gap-1.5 hover:border-purple-500/40">
-                    🔀 Merge Tables
+                <button onclick="promptMergeTables()" class="h-11 rounded-2xl bg-zinc-900 border border-zinc-800 text-amber-400 font-semibold text-xs flex items-center justify-center gap-1.5 hover:border-amber-500/40">
+                    <?= Icon::svg('split', 'w-4 h-4') ?> Merge Tables
                 </button>
-                <button onclick="updateSelectedTableStatus('cleaning')" class="h-11 rounded-2xl bg-zinc-950 border border-zinc-800 text-zinc-300 font-bold text-xs hover:border-amber-500/40">
-                    🧹 Mark Cleaning
+                <button onclick="updateSelectedTableStatus('cleaning')" class="h-11 rounded-2xl bg-zinc-950 border border-zinc-800 text-zinc-300 font-semibold text-xs inline-flex items-center justify-center gap-1.5 hover:border-amber-500/40">
+                    <?= Icon::svg('refresh', 'w-3.5 h-3.5 text-zinc-400') ?> Mark Cleaning
                 </button>
-                <button onclick="updateSelectedTableStatus('vacant')" class="h-11 rounded-2xl bg-zinc-950 border border-zinc-800 text-emerald-400 font-bold text-xs hover:border-emerald-500/40">
-                    🟢 Mark Vacant
+                <button onclick="updateSelectedTableStatus('vacant')" class="h-11 rounded-2xl bg-zinc-950 border border-zinc-800 text-emerald-400 font-semibold text-xs inline-flex items-center justify-center gap-1.5 hover:border-emerald-500/40">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400"></span> Mark Vacant
                 </button>
-                <button onclick="updateSelectedTableStatus('reserved')" class="h-11 rounded-2xl bg-zinc-950 border border-zinc-800 text-amber-400 font-bold text-xs hover:border-amber-500/40">
-                    🟡 Reserve
+                <button onclick="updateSelectedTableStatus('reserved')" class="h-11 rounded-2xl bg-zinc-950 border border-zinc-800 text-amber-400 font-semibold text-xs inline-flex items-center justify-center gap-1.5 hover:border-amber-500/40">
+                    <span class="w-2 h-2 rounded-full bg-amber-400"></span> Reserve
                 </button>
             </div>
 
@@ -623,12 +633,12 @@ $base_url = $scheme . $host . str_replace('/admin', '', $uri_dir);
     <div id="qrModal" class="fixed inset-0 z-50 flex items-center justify-center bg-zinc-950/90 backdrop-blur-md p-4 hidden">
         <div class="bg-zinc-900 border border-zinc-800 rounded-3xl p-6 text-center max-w-sm w-full shadow-2xl space-y-4">
             <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
-                <h3 id="qrModalTitle" class="font-black text-white text-base">Table 1 QR Code</h3>
-                <button onclick="closeQRModal()" class="text-zinc-400 hover:text-white font-bold text-lg">✕</button>
+                <h3 id="qrModalTitle" class="font-bold text-white text-base">Table 1 QR Code</h3>
+                <button onclick="closeQRModal()" class="text-zinc-400 hover:text-white" aria-label="Close modal"><?= Icon::svg('x', 'w-4 h-4') ?></button>
             </div>
 
             <div class="p-4 bg-white rounded-2xl inline-block shadow-inner">
-                <img id="qrModalImg" src="" alt="Table QR Code" class="w-48 h-48 mx-auto">
+                <img id="qrModalImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Table QR Code" class="w-48 h-48 mx-auto">
             </div>
 
             <!-- Customer Destination URL Box -->
@@ -638,23 +648,23 @@ $base_url = $scheme . $host . str_replace('/admin', '', $uri_dir);
             </div>
 
             <div class="grid grid-cols-2 gap-2">
-                <button onclick="copyCustomerUrl()" class="h-10 rounded-2xl bg-amber-500 text-zinc-950 font-black text-xs flex items-center justify-center gap-1 active:scale-95 shadow-md">
-                    📋 Copy Table URL
+                <button onclick="copyCustomerUrl()" class="h-10 rounded-2xl bg-amber-500 text-zinc-950 font-bold text-xs flex items-center justify-center gap-1.5 active:scale-95 shadow-md">
+                    <?= Icon::svg('copy', 'w-3.5 h-3.5') ?> Copy Table URL
                 </button>
-                <button onclick="openCustomerMenu()" class="h-10 rounded-2xl bg-zinc-800 border border-zinc-700 text-white font-bold text-xs flex items-center justify-center gap-1 hover:border-amber-500">
-                    🌐 Open Menu
+                <button onclick="openCustomerMenu()" class="h-10 rounded-2xl bg-zinc-800 border border-zinc-700 text-white font-semibold text-xs flex items-center justify-center gap-1.5 hover:border-amber-500">
+                    <?= Icon::svg('globe', 'w-3.5 h-3.5') ?> Open Menu
                 </button>
             </div>
 
             <div class="grid grid-cols-3 gap-2 pt-1 border-t border-zinc-800/80">
-                <a id="qrDownloadLink" download="table_qr.png" target="_blank" class="h-9 rounded-xl bg-zinc-800 text-zinc-300 font-bold text-[11px] flex items-center justify-center gap-1 hover:text-white">
-                    ⬇️ Download
+                <a id="qrDownloadLink" download="table_qr.png" target="_blank" class="h-9 rounded-xl bg-zinc-800 text-zinc-300 font-semibold text-[11px] flex items-center justify-center gap-1 hover:text-white">
+                    <?= Icon::svg('download', 'w-3.5 h-3.5') ?> Download
                 </a>
-                <button onclick="printQrCode()" class="h-9 rounded-xl bg-zinc-800 text-zinc-300 font-bold text-[11px] flex items-center justify-center gap-1 hover:text-white">
-                    🖨️ Print
+                <button onclick="printQrCode()" class="h-9 rounded-xl bg-zinc-800 text-zinc-300 font-semibold text-[11px] flex items-center justify-center gap-1 hover:text-white">
+                    <?= Icon::svg('printer', 'w-3.5 h-3.5') ?> Print
                 </button>
-                <button onclick="shareCustomerUrl()" class="h-9 rounded-xl bg-zinc-800 text-zinc-300 font-bold text-[11px] flex items-center justify-center gap-1 hover:text-white">
-                    🔗 Share
+                <button onclick="shareCustomerUrl()" class="h-9 rounded-xl bg-zinc-800 text-zinc-300 font-semibold text-[11px] flex items-center justify-center gap-1 hover:text-white">
+                    <?= Icon::svg('arrow-up-right', 'w-3.5 h-3.5') ?> Share
                 </button>
             </div>
         </div>
@@ -664,8 +674,8 @@ $base_url = $scheme . $host . str_replace('/admin', '', $uri_dir);
     <div id="addTableModal" class="fixed inset-0 z-50 flex items-center justify-center bg-zinc-950/90 backdrop-blur-md p-4 hidden">
         <div class="bg-zinc-900 border border-zinc-800 rounded-3xl p-6 max-w-md w-full shadow-2xl space-y-4">
             <div class="flex items-center justify-between">
-                <h3 class="font-black text-white text-base">➕ Add New Dining Table</h3>
-                <button onclick="closeAddTableModal()" class="text-zinc-400 hover:text-white font-bold">✕</button>
+                <h3 class="font-bold text-white text-base inline-flex items-center gap-2"><?= Icon::svg('plus', 'w-4 h-4 text-amber-400') ?> Add New Dining Table</h3>
+                <button onclick="closeAddTableModal()" class="text-zinc-400 hover:text-white" aria-label="Close modal"><?= Icon::svg('x', 'w-4 h-4') ?></button>
             </div>
 
             <form method="POST" action="tables.php" class="space-y-4">
@@ -706,21 +716,21 @@ $base_url = $scheme . $host . str_replace('/admin', '', $uri_dir);
     </div>
 
     <!-- MOBILE BOTTOM NAVIGATION -->
-    <nav class="md:hidden fixed bottom-0 left-0 right-0 z-40 max-w-md mx-auto bg-zinc-950/95 backdrop-blur-xl border-t border-zinc-800/80 flex justify-around items-center h-16 rounded-t-2xl px-2">
-        <a href="index.php" class="flex flex-col items-center gap-0.5 text-zinc-400 font-bold text-[10px]">
-            <span class="text-lg">📊</span>
+    <nav class="md:hidden fixed bottom-0 left-0 right-0 z-40 max-w-md mx-auto bg-zinc-950/90 backdrop-blur-xl border-t border-zinc-800/80 flex justify-around items-center h-16 rounded-t-2xl px-2">
+        <a href="index.php" class="flex flex-col items-center gap-1 text-zinc-400 font-semibold text-[10px]">
+            <?= Icon::svg('chart', 'w-5 h-5') ?>
             <span>Summary</span>
         </a>
-        <a href="tables.php" class="flex flex-col items-center gap-0.5 text-amber-500 font-black text-[10px]">
-            <span class="text-lg">📍</span>
+        <a href="tables.php" class="flex flex-col items-center gap-1 text-amber-500 font-bold text-[10px]">
+            <?= Icon::svg('map-pin', 'w-5 h-5') ?>
             <span>Tables</span>
         </a>
-        <a href="orders.php" class="flex flex-col items-center gap-0.5 text-zinc-400 font-bold text-[10px]">
-            <span class="text-lg">📋</span>
+        <a href="orders.php" class="flex flex-col items-center gap-1 text-zinc-400 font-semibold text-[10px]">
+            <?= Icon::svg('clipboard-list', 'w-5 h-5') ?>
             <span>Orders</span>
         </a>
-        <a href="menu-items.php" class="flex flex-col items-center gap-0.5 text-zinc-400 font-bold text-[10px]">
-            <span class="text-lg">🍔</span>
+        <a href="menu-items.php" class="flex flex-col items-center gap-1 text-zinc-400 font-semibold text-[10px]">
+            <?= Icon::svg('utensils', 'w-5 h-5') ?>
             <span>Menu</span>
         </a>
     </nav>
@@ -831,12 +841,12 @@ $base_url = $scheme . $host . str_replace('/admin', '', $uri_dir);
             if (isAuthError) {
                 container.innerHTML = `
                     <div class="col-span-full bg-rose-500/10 border border-rose-500/30 rounded-3xl p-8 text-center space-y-3">
-                        <div class="text-4xl mb-1">🔒</div>
-                        <h4 class="font-black text-base text-rose-400">Session Expired</h4>
+                        <div class="w-12 h-12 mx-auto rounded-2xl bg-rose-500/15 text-rose-400 flex items-center justify-center">${RMSIcon.svg('lock', 'w-6 h-6')}</div>
+                        <h4 class="font-bold text-base text-rose-400">Session Expired</h4>
                         <p class="text-xs text-zinc-400 max-w-md mx-auto">${msg}</p>
                         <div class="pt-2">
-                            <a href="../login.php" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-amber-500 text-zinc-950 font-black text-xs hover:brightness-110 active:scale-95 shadow-lg">
-                                🔑 Login to Staff Portal
+                            <a href="login.php" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-amber-500 text-zinc-950 font-bold text-xs hover:brightness-110 active:scale-95 shadow-lg">
+                                ${RMSIcon.svg('key', 'w-4 h-4')} Login to Staff Portal
                             </a>
                         </div>
                     </div>
@@ -844,12 +854,12 @@ $base_url = $scheme . $host . str_replace('/admin', '', $uri_dir);
             } else {
                 container.innerHTML = `
                     <div class="col-span-full bg-zinc-900 border border-amber-500/30 rounded-3xl p-8 text-center space-y-3">
-                        <div class="text-4xl mb-1">⚠️</div>
-                        <h4 class="font-black text-base text-white">Unable to Load Floor Layout</h4>
+                        <div class="w-12 h-12 mx-auto rounded-2xl bg-amber-500/15 text-amber-400 flex items-center justify-center">${RMSIcon.svg('alert-triangle', 'w-6 h-6')}</div>
+                        <h4 class="font-bold text-base text-white">Unable to Load Floor Layout</h4>
                         <p class="text-xs text-zinc-400 max-w-md mx-auto">${msg}</p>
                         <div class="pt-2">
-                            <button onclick="refreshDashboardStream()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-amber-500 text-zinc-950 font-black text-xs hover:brightness-110 active:scale-95 shadow-lg">
-                                🔄 Retry Floor Layout
+                            <button onclick="refreshDashboardStream()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-amber-500 text-zinc-950 font-bold text-xs hover:brightness-110 active:scale-95 shadow-lg">
+                                ${RMSIcon.svg('refresh', 'w-4 h-4')} Retry Floor Layout
                             </button>
                         </div>
                     </div>
@@ -898,10 +908,10 @@ $base_url = $scheme . $host . str_replace('/admin', '', $uri_dir);
 
             if (filtered.length === 0) {
                 container.innerHTML = `
-                    <div class="col-span-full bg-zinc-900/80 border border-zinc-800 rounded-3xl p-12 text-center text-zinc-500">
-                        <div class="text-4xl mb-2">📍</div>
+                    <div class="col-span-full bg-zinc-900/80 border border-zinc-800 rounded-3xl p-12 text-center text-zinc-500 space-y-2">
+                        <div class="w-12 h-12 mx-auto rounded-2xl bg-zinc-800/80 text-zinc-400 flex items-center justify-center">${RMSIcon.svg('map-pin', 'w-6 h-6')}</div>
                         <h4 class="font-bold text-sm text-zinc-300">No tables match active filters</h4>
-                        <p class="text-xs text-zinc-500 mt-1">Try resetting zone or status filters</p>
+                        <p class="text-xs text-zinc-500">Try resetting zone or status filters</p>
                     </div>
                 `;
                 return;
@@ -911,49 +921,51 @@ $base_url = $scheme . $host . str_replace('/admin', '', $uri_dir);
                 try {
                     const st = (t && (t.computed_status || t.status)) ? String(t.computed_status || t.status).toLowerCase() : 'vacant';
                     let cardBorder = 'border-white/10 bg-[#0D0F17]';
-                    let statusBadge = '<span class="px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 font-mono font-bold text-[10px]">🟢 Vacant</span>';
+                    let statusBadge = '<span class="px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 font-mono font-semibold text-[10px] inline-flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Vacant</span>';
 
                     if (st === 'payment_pending') {
                         cardBorder = 'border-rose-500/60 bg-gradient-to-b from-[#220E15] to-[#0D0F17] red-flash-ticket';
-                        statusBadge = '<span class="px-2.5 py-0.5 rounded-full bg-rose-500/20 border border-rose-500/40 text-rose-300 font-mono font-bold text-[10px]">🔴 Waiting Bill</span>';
+                        statusBadge = '<span class="px-2.5 py-0.5 rounded-full bg-rose-500/20 border border-rose-500/40 text-rose-300 font-mono font-semibold text-[10px] inline-flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-rose-400"></span> Waiting Bill</span>';
                     } else if (st === 'dining') {
-                        cardBorder = 'border-brand-500/40 bg-gradient-to-b from-[#181322] to-[#0D0F17]';
-                        statusBadge = '<span class="px-2.5 py-0.5 rounded-full bg-brand-500/10 border border-brand-500/30 text-brand-400 font-mono font-bold text-[10px]">🟠 Dining</span>';
+                        cardBorder = 'border-brand-500/40 bg-gradient-to-b from-[#1A140D] to-[#0D0F17]';
+                        statusBadge = '<span class="px-2.5 py-0.5 rounded-full bg-orange-500/10 border border-orange-500/30 text-orange-400 font-mono font-semibold text-[10px] inline-flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-orange-400"></span> Dining</span>';
                     } else if (st === 'preparing') {
-                        cardBorder = 'border-amber-500/40 bg-gradient-to-b from-[#18141F] to-[#0D0F17]';
-                        statusBadge = '<span class="px-2.5 py-0.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 font-mono font-bold text-[10px]">🔥 Cooking</span>';
+                        cardBorder = 'border-amber-500/40 bg-gradient-to-b from-[#19150E] to-[#0D0F17]';
+                        statusBadge = `<span class="px-2.5 py-0.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 font-mono font-semibold text-[10px] inline-flex items-center gap-1">${RMSIcon.svg('flame', 'w-3 h-3')} Cooking</span>`;
                     } else if (st === 'ordering') {
                         cardBorder = 'border-yellow-500/40 bg-[#0D0F17]';
-                        statusBadge = '<span class="px-2.5 py-0.5 rounded-full bg-yellow-500/10 border border-yellow-500/30 text-yellow-400 font-mono font-bold text-[10px]">🟡 Ordering</span>';
+                        statusBadge = '<span class="px-2.5 py-0.5 rounded-full bg-yellow-500/10 border border-yellow-500/30 text-yellow-400 font-mono font-semibold text-[10px] inline-flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-yellow-400"></span> Ordering</span>';
                     } else if (st === 'seated') {
-                        cardBorder = 'border-blue-500/40 bg-[#0D0F17]';
-                        statusBadge = '<span class="px-2.5 py-0.5 rounded-full bg-blue-500/10 border border-blue-500/30 text-blue-400 font-mono font-bold text-[10px]">🔵 Seated</span>';
+                        cardBorder = 'border-sky-500/40 bg-[#0D0F17]';
+                        statusBadge = '<span class="px-2.5 py-0.5 rounded-full bg-sky-500/10 border border-sky-500/30 text-sky-400 font-mono font-semibold text-[10px] inline-flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span> Seated</span>';
                     } else if (st === 'reserved') {
-                        cardBorder = 'border-purple-500/40 bg-[#120F1E]';
-                        statusBadge = '<span class="px-2.5 py-0.5 rounded-full bg-purple-500/15 border border-purple-500/30 text-purple-300 font-mono font-bold text-[10px]">🟣 Reserved</span>';
+                        cardBorder = 'border-amber-500/40 bg-[#14120C]';
+                        statusBadge = `<span class="px-2.5 py-0.5 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300 font-mono font-semibold text-[10px] inline-flex items-center gap-1">${RMSIcon.svg('calendar', 'w-3 h-3')} Reserved</span>`;
                     } else if (st === 'cleaning') {
                         cardBorder = 'border-zinc-700/60 bg-[#0D0F17]';
-                        statusBadge = '<span class="px-2.5 py-0.5 rounded-full bg-zinc-800 text-zinc-400 font-mono font-bold text-[10px]">⚪ Cleaning</span>';
+                        statusBadge = '<span class="px-2.5 py-0.5 rounded-full bg-zinc-800 text-zinc-400 font-mono font-semibold text-[10px] inline-flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-zinc-400"></span> Cleaning</span>';
                     } else if (st === 'vacant') {
                         cardBorder = 'border-emerald-500/30 bg-[#0D0F17] hover:border-emerald-400';
                     }
 
                     const isOccupied = ['seated', 'ordering', 'preparing', 'dining', 'payment_pending'].includes(st);
                     const isReserved = (st === 'reserved');
-                    const tableIcon = isOccupied ? '🍽️' : (isReserved ? '📅' : (st === 'cleaning' ? '🧹' : '🛋️'));
+                    const tableIcon = isOccupied
+                        ? RMSIcon.svg('utensils', 'w-5 h-5 text-amber-400')
+                        : (isReserved ? RMSIcon.svg('calendar', 'w-5 h-5 text-amber-300') : (st === 'cleaning' ? RMSIcon.svg('refresh', 'w-5 h-5 text-zinc-400') : RMSIcon.svg('grid', 'w-5 h-5 text-emerald-400')));
 
                     const totalBill = t.running_total ? formatPrice(t.running_total) : (t.active_order ? formatPrice(t.active_order.total_amount) : 'Rs.0');
                     const diningMins = t.active_order ? (t.active_order.dining_minutes || 10) + 'm' : '0m';
 
                     return `
-                        <div onclick="openTableDrawer('${t.table_number}')" class="border ${cardBorder} rounded-2xl p-4 space-y-3 cursor-pointer hover:border-brand-500/80 transition-all duration-150 shadow-xl relative group transform hover:-translate-y-1">
+                        <div onclick="openTableDrawer('${t.table_number}')" class="border ${cardBorder} rounded-2xl p-4 space-y-3 cursor-pointer hover:border-amber-500/80 transition-all duration-150 shadow-xl relative group transform hover:-translate-y-1">
                             
-                            ${t.waiter_called ? `<div class="absolute -top-2 -right-2 bg-rose-500 text-white text-[10px] font-mono font-bold px-2 py-0.5 rounded-full shadow-lg pulse-alert">🔔 WAITER</div>` : ''}
+                            ${t.waiter_called ? `<div class="absolute -top-2 -right-2 bg-rose-500 text-white text-[10px] font-mono font-bold px-2 py-0.5 rounded-full shadow-lg pulse-alert inline-flex items-center gap-1">${RMSIcon.svg('bell', 'w-3 h-3')} WAITER</div>` : ''}
 
                             <!-- Header -->
                             <div class="flex items-center justify-between border-b border-white/[0.06] pb-2.5">
-                                <div class="flex items-center gap-2">
-                                    <div class="text-xl">${tableIcon}</div>
+                                <div class="flex items-center gap-2.5">
+                                    <div class="w-9 h-9 rounded-xl bg-white/[0.04] border border-white/10 flex items-center justify-center shrink-0">${tableIcon}</div>
                                     <div>
                                         <div class="font-bold text-sm text-white font-mono tracking-tight">Table ${t.table_number}</div>
                                         <div class="text-[10px] text-zinc-400 font-medium">${t.zone || 'Ground Floor'}</div>
@@ -966,24 +978,24 @@ $base_url = $scheme . $host . str_replace('/admin', '', $uri_dir);
                             <div class="grid grid-cols-2 gap-2 text-xs">
                                 <div class="bg-[#121520] rounded-xl p-2 border border-white/5">
                                     <span class="text-[10px] font-mono text-zinc-400 block">Capacity</span>
-                                    <span class="font-bold text-white font-mono">👥 ${t.capacity || 4} Seats</span>
+                                    <span class="font-bold text-white font-mono inline-flex items-center gap-1 tabular-nums">${RMSIcon.svg('users', 'w-3 h-3 text-zinc-400')} ${t.capacity || 4} Seats</span>
                                 </div>
                                 <div class="bg-[#121520] rounded-xl p-2 border border-white/5">
                                     <span class="text-[10px] font-mono text-zinc-400 block">Running Bill</span>
-                                    <span class="font-bold text-brand-400 font-mono">${totalBill}</span>
+                                    <span class="font-bold text-amber-400 font-mono tabular-nums">${totalBill}</span>
                                 </div>
                             </div>
 
                             <!-- Sub-Footer -->
                             <div class="flex items-center justify-between text-[11px] text-zinc-400 pt-1 font-mono">
-                                <span>⏱ ${diningMins} seated</span>
-                                <span class="font-bold text-zinc-300">👨‍🍳 ${t.assigned_waiter || 'Staff'}</span>
+                                <span class="inline-flex items-center gap-1 tabular-nums">${RMSIcon.svg('clock', 'w-3 h-3')} ${diningMins} seated</span>
+                                <span class="font-semibold text-zinc-300 inline-flex items-center gap-1">${RMSIcon.svg('user', 'w-3 h-3 text-amber-400')} ${t.assigned_waiter || 'Staff'}</span>
                             </div>
 
                             <!-- Hover Action Bar -->
                             <div class="pt-2 border-t border-white/[0.06] flex items-center justify-between text-[11px]">
-                                <span class="text-brand-400 font-semibold group-hover:underline">Quick Settle Drawer →</span>
-                                <button onclick="event.stopPropagation(); showTableQRModal('${t.table_number}', '${t.qr_token || ''}')" class="px-2 py-1 rounded-lg bg-white/[0.05] border border-white/10 text-white font-mono font-bold hover:bg-brand-500 hover:text-zinc-950 transition-colors">📱 QR</button>
+                                <span class="text-amber-400 font-semibold group-hover:underline">Quick Settle Drawer →</span>
+                                <button onclick="event.stopPropagation(); showTableQRModal('${t.table_number}', '${t.qr_token || ''}')" class="px-2 py-1 rounded-lg bg-white/[0.05] border border-white/10 text-white font-mono font-bold hover:bg-amber-500 hover:text-zinc-950 transition-colors inline-flex items-center gap-1">${RMSIcon.svg('scan', 'w-3 h-3')} QR</button>
                             </div>
                         </div>
                     `;
@@ -1020,16 +1032,16 @@ $base_url = $scheme . $host . str_replace('/admin', '', $uri_dir);
             document.getElementById('drawerTableZone').textContent = t.zone + ' • ' + t.capacity + ' Seats';
             
             const st = t.computed_status || t.status || 'vacant';
-            let label = '🟢 Vacant';
-            if (st === 'payment_pending') label = '🔴 Waiting Bill';
-            else if (st === 'dining') label = '🟣 Dining';
-            else if (st === 'preparing') label = '🟠 Preparing';
-            else if (st === 'ordering') label = '🟡 Ordering';
-            else if (st === 'seated') label = '🔵 Seated';
-            else if (st === 'reserved') label = '⚫ Reserved';
-            else if (st === 'cleaning') label = '⚪ Cleaning';
+            let label = '<span class="w-2 h-2 rounded-full bg-emerald-400"></span> Vacant';
+            if (st === 'payment_pending') label = '<span class="w-2 h-2 rounded-full bg-rose-400"></span> Waiting Bill';
+            else if (st === 'dining') label = '<span class="w-2 h-2 rounded-full bg-orange-400"></span> Dining';
+            else if (st === 'preparing') label = '<span class="w-2 h-2 rounded-full bg-amber-400"></span> Preparing';
+            else if (st === 'ordering') label = '<span class="w-2 h-2 rounded-full bg-yellow-400"></span> Ordering';
+            else if (st === 'seated') label = '<span class="w-2 h-2 rounded-full bg-sky-400"></span> Seated';
+            else if (st === 'reserved') label = '<span class="w-2 h-2 rounded-full bg-amber-300"></span> Reserved';
+            else if (st === 'cleaning') label = '<span class="w-2 h-2 rounded-full bg-zinc-400"></span> Cleaning';
 
-            document.getElementById('drawerStatusBadge').textContent = label;
+            document.getElementById('drawerStatusBadge').innerHTML = label;
             document.getElementById('drawerStaffName').textContent = t.assigned_waiter || 'Unassigned';
             document.getElementById('drawerDiningTime').textContent = t.active_order ? (t.active_order.dining_minutes || 12) + 'm' : '0m';
 
@@ -1279,9 +1291,11 @@ $base_url = $scheme . $host . str_replace('/admin', '', $uri_dir);
             formData.append('table_number', tNum);
             if (t) formData.append('id', t.id);
             formData.append('status', status);
+            formData.append('csrf_token', window.csrfToken || '');
 
             fetch('../api/orders-stream.php', {
                 method: 'POST',
+                headers: { 'X-CSRF-Token': window.csrfToken || '' },
                 body: formData,
                 credentials: 'same-origin'
             })
@@ -1623,9 +1637,9 @@ $base_url = $scheme . $host . str_replace('/admin', '', $uri_dir);
             document.getElementById('confirmCustomer').textContent = customerName;
             
             const methodLabels = {
-                'cash': '💵 Cash',
-                'card': '💳 Card',
-                'digital': '📱 Digital QR'
+                'cash': 'Cash',
+                'card': 'Card',
+                'digital': 'Digital QR'
             };
             document.getElementById('confirmMethod').textContent = methodLabels[method] || method;
             document.getElementById('confirmTotal').textContent = grandTotalFormatted;
@@ -1826,9 +1840,9 @@ $base_url = $scheme . $host . str_replace('/admin', '', $uri_dir);
             document.getElementById('successAmount').textContent = formatPrice(grandTotal);
             
             const methodLabels = {
-                'cash': '💵 Cash',
-                'card': '💳 Card',
-                'digital': '📱 Digital QR'
+                'cash': 'Cash',
+                'card': 'Card',
+                'digital': 'Digital QR'
             };
             document.getElementById('successMethod').textContent = methodLabels[selectedPaymentMethod] || selectedPaymentMethod;
             

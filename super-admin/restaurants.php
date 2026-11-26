@@ -168,6 +168,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $_SESSION['impersonating_superadmin'] = true;
                 $_SESSION['sa_original_admin_id'] = $_SESSION['admin_id'];
                 $_SESSION['sa_original_email'] = $_SESSION['email'];
+                $_SESSION['sa_original_full_name'] = $_SESSION['full_name'] ?? 'Super Admin';
                 $_SESSION['sa_original_role'] = $_SESSION['role'];
                 $_SESSION['sa_original_restaurant_id'] = isset($_SESSION['restaurant_id']) ? (int)$_SESSION['restaurant_id'] : 1;
                 
@@ -210,6 +211,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $_SESSION['user_id'] = $_SESSION['sa_original_admin_id'];
                     $_SESSION['email'] = $_SESSION['sa_original_email'];
                     $_SESSION['admin_email'] = $_SESSION['sa_original_email'];
+                    $_SESSION['full_name'] = $_SESSION['sa_original_full_name'] ?? 'Super Admin';
                     $_SESSION['role'] = $_SESSION['sa_original_role'];
                     $_SESSION['restaurant_id'] = $_SESSION['sa_original_restaurant_id'];
                     $_SESSION['is_super_admin'] = true;
@@ -218,6 +220,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     unset($_SESSION['impersonating_superadmin']);
                     unset($_SESSION['sa_original_admin_id']);
                     unset($_SESSION['sa_original_email']);
+                    unset($_SESSION['sa_original_full_name']);
                     unset($_SESSION['sa_original_role']);
                     unset($_SESSION['sa_original_restaurant_id']);
                     unset($_SESSION['force_password_change']);
@@ -324,8 +327,8 @@ $csrfField = CSRF::getField();
     </div>
 
     <?php if ($message): ?>
-        <div class="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-bold flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <div>✅ <?= htmlspecialchars($message) ?></div>
+        <div class="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-semibold flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div class="inline-flex items-center gap-2"><?= Icon::svg('check-circle', 'w-4 h-4 shrink-0') ?> <span><?= htmlspecialchars($message) ?></span></div>
             <?php if ($resetResult): ?>
                 <div class="font-mono text-xs text-white">
                     Login Email: <strong class="text-amber-400 select-all"><?= htmlspecialchars($resetResult['email']) ?></strong> | 
@@ -336,8 +339,9 @@ $csrfField = CSRF::getField();
     <?php endif; ?>
 
     <?php if ($error): ?>
-        <div class="p-4 rounded-2xl bg-rose-500/10 border border-rose-500/30 text-rose-400 text-xs font-bold">
-            ⚠️ <?= htmlspecialchars($error) ?>
+        <div class="p-4 rounded-2xl bg-rose-500/10 border border-rose-500/30 text-rose-400 text-xs font-semibold inline-flex items-center gap-2 w-full">
+            <?= Icon::svg('alert-triangle', 'w-4 h-4 shrink-0') ?>
+            <span><?= htmlspecialchars($error) ?></span>
         </div>
     <?php endif; ?>
 
@@ -388,7 +392,7 @@ $csrfField = CSRF::getField();
                     <?php if (empty($restaurants)): ?>
                         <tr>
                             <td colspan="6" class="py-12 text-center space-y-3">
-                                <div class="text-4xl">🏪</div>
+                                <div class="w-12 h-12 mx-auto rounded-2xl bg-zinc-800/80 text-zinc-400 flex items-center justify-center"><?= Icon::svg('store', 'w-6 h-6') ?></div>
                                 <div class="text-sm font-bold text-white">No restaurants found.</div>
                                 <p class="text-xs text-zinc-500">No restaurant tenant accounts match your current search and filter criteria.</p>
                                 <?php if (!empty($search) || !empty($statusFilter)): ?>
@@ -419,8 +423,8 @@ $csrfField = CSRF::getField();
                                     <div class="flex items-center space-x-2">
                                         <div class="font-bold text-white text-sm"><?= htmlspecialchars($r['restaurant_name'] ?: 'N/A') ?></div>
                                         <?php if ($r['id'] == 1): ?>
-                                            <span class="px-2 py-0.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-[10px] font-black uppercase tracking-wider">
-                                                🧪 INTERNAL TEST TENANT
+                                            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-[10px] font-bold uppercase tracking-wider">
+                                                <?= Icon::svg('flask', 'w-3 h-3') ?> INTERNAL TEST TENANT
                                             </span>
                                         <?php endif; ?>
                                     </div>
@@ -432,8 +436,8 @@ $csrfField = CSRF::getField();
 
                                 <td class="py-4 px-4">
                                     <!-- Email action triggers Account Details Modal -->
-                                    <button type="button" onclick="openAccountModal(<?= $r['id'] ?>, '<?= htmlspecialchars($r['restaurant_name'], ENT_QUOTES) ?>', '<?= htmlspecialchars($r['restaurant_code'], ENT_QUOTES) ?>', '<?= htmlspecialchars($r['admin_email'] ?: 'Unassigned', ENT_QUOTES) ?>', '<?= htmlspecialchars($r['email'], ENT_QUOTES) ?>', '<?= htmlspecialchars($r['phone'], ENT_QUOTES) ?>', '<?= htmlspecialchars($r['status'], ENT_QUOTES) ?>', '<?= date('M d, Y', strtotime($r['created_at'])) ?>', '<?= !empty($r['last_login']) ? date('M d, Y H:i', strtotime($r['last_login'])) : 'Never' ?>')" class="font-mono font-bold text-amber-400 text-xs hover:underline cursor-pointer inline-flex items-center space-x-1">
-                                        <span>✉️</span>
+                                    <button type="button" onclick="openAccountModal(<?= $r['id'] ?>, '<?= htmlspecialchars($r['restaurant_name'], ENT_QUOTES) ?>', '<?= htmlspecialchars($r['restaurant_code'], ENT_QUOTES) ?>', '<?= htmlspecialchars($r['admin_email'] ?: 'Unassigned', ENT_QUOTES) ?>', '<?= htmlspecialchars($r['email'], ENT_QUOTES) ?>', '<?= htmlspecialchars($r['phone'], ENT_QUOTES) ?>', '<?= htmlspecialchars($r['status'], ENT_QUOTES) ?>', '<?= date('M d, Y', strtotime($r['created_at'])) ?>', '<?= !empty($r['last_login']) ? date('M d, Y H:i', strtotime($r['last_login'])) : 'Never' ?>')" class="font-mono font-semibold text-amber-400 text-xs hover:underline cursor-pointer inline-flex items-center space-x-1.5">
+                                        <?= Icon::svg('mail', 'w-3.5 h-3.5 shrink-0') ?>
                                         <span><?= htmlspecialchars($r['admin_email'] ?: 'N/A') ?></span>
                                     </button>
                                     <div class="font-semibold text-zinc-200 text-[11px] mt-0.5"><?= htmlspecialchars($r['owner_name'] ?: 'N/A') ?></div>
@@ -486,41 +490,46 @@ $csrfField = CSRF::getField();
                                                 <?= $csrfField ?>
                                                 <input type="hidden" name="action" value="impersonate">
                                                 <input type="hidden" name="restaurant_id" value="1">
-                                                <button type="submit" title="Open Internal Test Environment for Super Admin Testing" class="px-3 py-1.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-400 text-zinc-950 font-black text-[11px] hover:from-amber-400 hover:to-amber-300 transition-all shadow-md inline-flex items-center space-x-1">
-                                                    <span>🧪 Open Test Environment</span>
+                                                <button type="submit" title="Open Internal Test Environment for Super Admin Testing" class="px-3 py-1.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-400 text-zinc-950 font-bold text-[11px] hover:from-amber-400 hover:to-amber-300 transition-colors shadow-md inline-flex items-center space-x-1.5">
+                                                    <?= Icon::svg('flask', 'w-3.5 h-3.5') ?>
+                                                    <span>Open Test Environment</span>
                                                 </button>
                                             </form>
                                         <?php endif; ?>
 
                                         <!-- Manage Modal Trigger Button -->
-                                        <button type="button" onclick="openManageModal(<?= $r['id'] ?>, '<?= htmlspecialchars($r['restaurant_name'], ENT_QUOTES) ?>', '<?= htmlspecialchars($r['restaurant_code'], ENT_QUOTES) ?>', '<?= htmlspecialchars($r['owner_name'], ENT_QUOTES) ?>', '<?= htmlspecialchars($r['email'], ENT_QUOTES) ?>', '<?= htmlspecialchars($r['phone'], ENT_QUOTES) ?>', '<?= htmlspecialchars($r['pan_number'] ?: 'N/A', ENT_QUOTES) ?>', '<?= htmlspecialchars($r['address'] ?: 'N/A', ENT_QUOTES) ?>', '<?= htmlspecialchars($r['restaurant_type'], ENT_QUOTES) ?>', <?= (int)$r['subscription_plan_id'] ?>, '<?= htmlspecialchars($r['plan_name'] ?? 'Starter', ENT_QUOTES) ?>', '<?= htmlspecialchars($r['subscription_status'], ENT_QUOTES) ?>', '<?= htmlspecialchars($r['subscription_start'] ?? '', ENT_QUOTES) ?>', '<?= htmlspecialchars($r['subscription_end'] ?? '', ENT_QUOTES) ?>', <?= (int)$r['table_count'] ?>, <?= (int)$r['order_count'] ?>, <?= (int)$r['user_count'] ?>, '<?= date('M d, Y', strtotime($r['created_at'])) ?>', '<?= !empty($r['last_login']) ? date('M d, Y H:i', strtotime($r['last_login'])) : 'Never' ?>')" title="Manage Tenant Details & Subscription" class="px-2.5 py-1.5 rounded-xl bg-amber-500 text-zinc-950 font-black text-[11px] hover:bg-amber-400 transition-all shadow-sm">
-                                            ⚙️ Manage
+                                        <button type="button" onclick="openManageModal(<?= $r['id'] ?>, '<?= htmlspecialchars($r['restaurant_name'], ENT_QUOTES) ?>', '<?= htmlspecialchars($r['restaurant_code'], ENT_QUOTES) ?>', '<?= htmlspecialchars($r['owner_name'], ENT_QUOTES) ?>', '<?= htmlspecialchars($r['email'], ENT_QUOTES) ?>', '<?= htmlspecialchars($r['phone'], ENT_QUOTES) ?>', '<?= htmlspecialchars($r['pan_number'] ?: 'N/A', ENT_QUOTES) ?>', '<?= htmlspecialchars($r['address'] ?: 'N/A', ENT_QUOTES) ?>', '<?= htmlspecialchars($r['restaurant_type'], ENT_QUOTES) ?>', <?= (int)$r['subscription_plan_id'] ?>, '<?= htmlspecialchars($r['plan_name'] ?? 'Starter', ENT_QUOTES) ?>', '<?= htmlspecialchars($r['subscription_status'], ENT_QUOTES) ?>', '<?= htmlspecialchars($r['subscription_start'] ?? '', ENT_QUOTES) ?>', '<?= htmlspecialchars($r['subscription_end'] ?? '', ENT_QUOTES) ?>', <?= (int)$r['table_count'] ?>, <?= (int)$r['order_count'] ?>, <?= (int)$r['user_count'] ?>, '<?= date('M d, Y', strtotime($r['created_at'])) ?>', '<?= !empty($r['last_login']) ? date('M d, Y H:i', strtotime($r['last_login'])) : 'Never' ?>')" title="Manage Tenant Details & Subscription" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-amber-500 text-zinc-950 font-bold text-[11px] hover:bg-amber-400 transition-colors shadow-sm">
+                                            <?= Icon::svg('settings', 'w-3.5 h-3.5') ?>
+                                            <span>Manage</span>
                                         </button>
 
                                         <!-- Reset Password Modal Trigger Button -->
-                                        <button type="button" onclick="openResetModal(<?= $r['id'] ?>, '<?= htmlspecialchars($r['restaurant_name'], ENT_QUOTES) ?>', '<?= htmlspecialchars($r['admin_email'] ?: 'Admin', ENT_QUOTES) ?>')" title="Reset Administrator Password" class="p-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-amber-400 text-xs font-bold transition-all">
-                                            🔑 Reset Pass
+                                        <button type="button" onclick="openResetModal(<?= $r['id'] ?>, '<?= htmlspecialchars($r['restaurant_name'], ENT_QUOTES) ?>', '<?= htmlspecialchars($r['admin_email'] ?: 'Admin', ENT_QUOTES) ?>')" title="Reset Administrator Password" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-amber-400 text-xs font-semibold transition-colors">
+                                            <?= Icon::svg('key', 'w-3.5 h-3.5') ?>
+                                            <span>Reset Pass</span>
                                         </button>
 
                                         <!-- Support Modal Trigger Button -->
-                                        <button type="button" onclick="openSupportModal(<?= $r['id'] ?>, '<?= htmlspecialchars($r['restaurant_name'], ENT_QUOTES) ?>', '<?= htmlspecialchars($r['owner_name'], ENT_QUOTES) ?>', '<?= htmlspecialchars($r['email'], ENT_QUOTES) ?>', '<?= htmlspecialchars($r['phone'], ENT_QUOTES) ?>')" title="Tenant Support & Impersonation" class="p-2 rounded-xl bg-purple-500/10 border border-purple-500/30 text-purple-400 hover:bg-purple-500/20 text-xs font-bold transition-all">
-                                            👁️ Support
+                                        <button type="button" onclick="openSupportModal(<?= $r['id'] ?>, '<?= htmlspecialchars($r['restaurant_name'], ENT_QUOTES) ?>', '<?= htmlspecialchars($r['owner_name'], ENT_QUOTES) ?>', '<?= htmlspecialchars($r['email'], ENT_QUOTES) ?>', '<?= htmlspecialchars($r['phone'], ENT_QUOTES) ?>')" title="Tenant Support & Impersonation" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-300 hover:bg-amber-500/20 text-xs font-semibold transition-colors">
+                                            <?= Icon::svg('eye', 'w-3.5 h-3.5') ?>
+                                            <span>Support</span>
                                         </button>
 
                                         <!-- Status Toggle Controls (Suspend / Activate) -->
                                         <?php if ($r['status'] === 'ACTIVE'): ?>
-                                            <button type="button" onclick="openSuspendModal(<?= $r['id'] ?>, '<?= htmlspecialchars($r['restaurant_name'], ENT_QUOTES) ?>')" class="px-2.5 py-1.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-400 hover:bg-rose-500/20 text-[11px] font-bold transition-all">
+                                            <button type="button" onclick="openSuspendModal(<?= $r['id'] ?>, '<?= htmlspecialchars($r['restaurant_name'], ENT_QUOTES) ?>')" class="px-2.5 py-1.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-400 hover:bg-rose-500/20 text-[11px] font-semibold transition-colors">
                                                 Suspend
                                             </button>
                                         <?php else: ?>
-                                            <button type="button" onclick="openActivateModal(<?= $r['id'] ?>, '<?= htmlspecialchars($r['restaurant_name'], ENT_QUOTES) ?>')" class="px-2.5 py-1.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 hover:bg-emerald-500/20 text-[11px] font-bold transition-all">
+                                            <button type="button" onclick="openActivateModal(<?= $r['id'] ?>, '<?= htmlspecialchars($r['restaurant_name'], ENT_QUOTES) ?>')" class="px-2.5 py-1.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 hover:bg-emerald-500/20 text-[11px] font-semibold transition-colors">
                                                 Activate
                                             </button>
                                         <?php endif; ?>
 
                                         <!-- Permanently Delete Tenant Trigger Button -->
-                                        <button type="button" onclick="openDeleteModal(<?= $r['id'] ?>, '<?= htmlspecialchars($r['restaurant_name'], ENT_QUOTES) ?>')" title="Permanently Delete Tenant & All Data" class="px-2.5 py-1.5 rounded-xl bg-rose-500 text-white font-black text-[11px] hover:bg-rose-600 transition-all shadow-sm">
-                                            🗑️ Delete
+                                        <button type="button" onclick="openDeleteModal(<?= $r['id'] ?>, '<?= htmlspecialchars($r['restaurant_name'], ENT_QUOTES) ?>')" title="Permanently Delete Tenant & All Data" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-rose-500 text-white font-bold text-[11px] hover:bg-rose-600 transition-colors shadow-sm">
+                                            <?= Icon::svg('trash', 'w-3.5 h-3.5') ?>
+                                            <span>Delete</span>
                                         </button>
                                     </div>
                                 </td>
@@ -596,13 +605,14 @@ $csrfField = CSRF::getField();
                     <button type="submit" class="px-3 py-1.5 rounded-lg bg-amber-500 text-zinc-950 font-black text-[10px] hover:bg-amber-400">Update</button>
                 </div>
             </form>
-            <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/20 text-[11px] text-amber-300 font-medium">
-                🔒 Plaintext passwords are never stored or displayed for security compliance.
+            <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/20 text-[11px] text-amber-300 font-medium inline-flex items-center gap-2">
+                <?= Icon::svg('lock', 'w-4 h-4 shrink-0') ?>
+                <span>Plaintext passwords are never stored or displayed for security compliance.</span>
             </div>
         </div>
         <div class="flex items-center justify-between pt-2 border-t border-zinc-800">
-            <button type="button" onclick="closeUsernameModal()" class="px-4 py-2 rounded-xl bg-zinc-800 text-xs font-bold text-zinc-300">Close</button>
-            <button type="button" onclick="switchToResetFromDetails()" class="px-5 py-2 rounded-xl bg-amber-500 text-zinc-950 font-black text-xs hover:bg-amber-400">🔑 Reset Password →</button>
+            <button type="button" onclick="closeUsernameModal()" class="px-4 py-2 rounded-xl bg-zinc-800 text-xs font-semibold text-zinc-300">Close</button>
+            <button type="button" onclick="switchToResetFromDetails()" class="inline-flex items-center gap-1.5 px-5 py-2 rounded-xl bg-amber-500 text-zinc-950 font-bold text-xs hover:bg-amber-400"><?= Icon::svg('key', 'w-3.5 h-3.5') ?> Reset Password <?= Icon::svg('arrow-right', 'w-3.5 h-3.5') ?></button>
         </div>
     </div>
 </div>
@@ -660,8 +670,9 @@ $csrfField = CSRF::getField();
                 <div id="suspend-rest-name" class="text-base font-black text-white mt-0.5"></div>
             </div>
 
-            <div class="p-4 rounded-2xl bg-rose-500/10 border border-rose-500/30 text-xs text-rose-300 leading-relaxed font-medium">
-                ⚠️ <strong>Warning:</strong> The restaurant administrator and staff will no longer be able to access this RMS portal account. All existing orders and historical data will remain intact.
+            <div class="p-4 rounded-2xl bg-rose-500/10 border border-rose-500/30 text-xs text-rose-300 leading-relaxed font-medium flex items-start gap-2">
+                <?= Icon::svg('alert-triangle', 'w-4 h-4 shrink-0 mt-0.5') ?>
+                <span><strong>Warning:</strong> The restaurant administrator and staff will no longer be able to access this RMS portal account. All existing orders and historical data will remain intact.</span>
             </div>
 
             <div class="flex items-center justify-end space-x-2 pt-2 border-t border-zinc-800">
@@ -797,9 +808,9 @@ $csrfField = CSRF::getField();
 
 <!-- MODAL 6: SUPPORT & IMPERSONATION -->
 <div id="support-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-zinc-900 border border-purple-500/30 rounded-3xl p-6 max-w-md w-full space-y-4 shadow-2xl">
+    <div class="bg-zinc-900 border border-amber-500/30 rounded-3xl p-6 max-w-md w-full space-y-4 shadow-2xl">
         <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
-            <h3 class="text-base font-black text-white">Tenant Support & Impersonation</h3>
+            <h3 class="text-base font-bold text-white">Tenant Support &amp; Impersonation</h3>
             <button onclick="closeSupportModal()" class="text-zinc-500 hover:text-white font-mono text-lg">&times;</button>
         </div>
         <div class="space-y-3 text-xs">
@@ -812,16 +823,20 @@ $csrfField = CSRF::getField();
                 <div>Email: <strong id="sup-email" class="text-zinc-200"></strong></div>
                 <div>Phone: <strong id="sup-phone" class="text-amber-400 font-mono"></strong></div>
             </div>
-            <div class="p-3 rounded-xl bg-purple-500/10 border border-purple-500/20 text-[11px] text-purple-300 leading-relaxed font-medium">
-                👁️ <strong>Support Impersonation:</strong> This action initiates an audited support session inside the tenant's RMS portal. All impersonation actions are recorded in the security audit logs.
+            <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/20 text-[11px] text-amber-300 leading-relaxed font-medium flex items-start gap-2">
+                <?= Icon::svg('eye', 'w-4 h-4 shrink-0 mt-0.5') ?>
+                <span><strong>Support Impersonation:</strong> This action initiates an audited support session inside the tenant's RMS portal. All impersonation actions are recorded in the security audit logs.</span>
             </div>
         </div>
         <form method="POST" class="pt-2 border-t border-zinc-800 flex items-center justify-end space-x-2">
             <?= $csrfField ?>
             <input type="hidden" name="action" value="impersonate">
             <input type="hidden" name="restaurant_id" id="sup-rest-id">
-            <button type="button" onclick="closeSupportModal()" class="px-4 py-2 rounded-xl bg-zinc-800 text-xs font-bold text-zinc-300">Cancel</button>
-            <button type="submit" class="px-5 py-2 rounded-xl bg-purple-500 text-white font-black text-xs hover:bg-purple-600 shadow-lg shadow-purple-500/20">Initiate Impersonation →</button>
+            <button type="button" onclick="closeSupportModal()" class="px-4 py-2 rounded-xl bg-zinc-800 text-xs font-semibold text-zinc-300">Cancel</button>
+            <button type="submit" class="inline-flex items-center gap-1.5 px-5 py-2 rounded-xl bg-amber-500 text-zinc-950 font-bold text-xs hover:bg-amber-400 shadow-lg shadow-amber-500/20">
+                <span>Initiate Impersonation</span>
+                <?= Icon::svg('arrow-right', 'w-3.5 h-3.5') ?>
+            </button>
         </form>
     </div>
 </div>
@@ -830,7 +845,7 @@ $csrfField = CSRF::getField();
 <div id="delete-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-zinc-900 border border-rose-500/30 rounded-3xl p-6 max-w-md w-full space-y-4 shadow-2xl">
         <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
-            <h3 class="text-base font-black text-rose-400">Permanently Delete Restaurant?</h3>
+            <h3 class="text-base font-bold text-rose-400">Permanently Delete Restaurant?</h3>
             <button onclick="closeDeleteModal()" class="text-zinc-500 hover:text-white font-mono text-lg">&times;</button>
         </div>
         <form method="POST" class="space-y-4">
@@ -840,18 +855,19 @@ $csrfField = CSRF::getField();
 
             <div>
                 <span class="text-xs text-zinc-400 block font-semibold">Target Restaurant:</span>
-                <div id="delete-rest-name" class="text-base font-black text-white mt-0.5"></div>
+                <div id="delete-rest-name" class="text-base font-bold text-white mt-0.5"></div>
             </div>
 
-            <div class="p-4 rounded-2xl bg-rose-500/10 border border-rose-500/30 text-xs text-rose-300 leading-relaxed font-medium">
-                🗑️ <strong>This action is irreversible.</strong> The restaurant tenant, all staff accounts, orders, tables, menu items, inventory records, subscriptions, and audit history will be permanently deleted. Type <strong class="font-mono text-white" id="delete-confirm-label"></strong> to confirm.
+            <div class="p-4 rounded-2xl bg-rose-500/10 border border-rose-500/30 text-xs text-rose-300 leading-relaxed font-medium flex items-start gap-2">
+                <?= Icon::svg('trash', 'w-4 h-4 shrink-0 mt-0.5') ?>
+                <span><strong>This action is irreversible.</strong> The restaurant tenant, all staff accounts, orders, tables, menu items, inventory records, subscriptions, and audit history will be permanently deleted. Type <strong class="font-mono text-white" id="delete-confirm-label"></strong> to confirm.</span>
             </div>
 
             <input type="text" id="delete-confirm-input" autocomplete="off" placeholder="Type restaurant name to confirm..." oninput="toggleDeleteConfirm()" class="w-full h-10 bg-zinc-950 border border-zinc-800 rounded-xl px-3 text-xs text-white placeholder-zinc-500 outline-none focus:border-rose-500">
 
             <div class="flex items-center justify-end space-x-2 pt-2 border-t border-zinc-800">
-                <button type="button" onclick="closeDeleteModal()" class="px-4 py-2 rounded-xl bg-zinc-800 text-xs font-bold text-zinc-300">Cancel</button>
-                <button type="submit" id="delete-submit-btn" disabled class="px-5 py-2 rounded-xl bg-rose-500 text-white font-black text-xs hover:bg-rose-600 opacity-40 cursor-not-allowed">🗑️ Delete Permanently</button>
+                <button type="button" onclick="closeDeleteModal()" class="px-4 py-2 rounded-xl bg-zinc-800 text-xs font-semibold text-zinc-300">Cancel</button>
+                <button type="submit" id="delete-submit-btn" disabled class="inline-flex items-center gap-1.5 px-5 py-2 rounded-xl bg-rose-500 text-white font-bold text-xs hover:bg-rose-600 opacity-40 cursor-not-allowed"><?= Icon::svg('trash', 'w-3.5 h-3.5') ?> Delete Permanently</button>
             </div>
         </form>
     </div>

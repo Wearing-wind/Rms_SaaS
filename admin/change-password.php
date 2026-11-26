@@ -178,9 +178,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
     <title>Account Settings & Security • RMS SaaS</title>
     <link rel="manifest" href="../manifest.json">
     <link rel="stylesheet" href="../css/elevation.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <script src="../js/icons.js"></script>
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
       tailwind.config = {
@@ -188,14 +186,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
           extend: {
             colors: {
               brand: {
-                500: '#f97316',
-                600: '#ea580c'
+                500: '#f59e0b',
+                600: '#d97706'
               },
               amber: { 500: '#f59e0b', 600: '#d97706' }
             },
             fontFamily: {
-              sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
-              mono: ['"JetBrains Mono"', 'monospace']
+              sans: ["-apple-system", "BlinkMacSystemFont", "SF Pro Text", "system-ui", "sans-serif"],
+              mono: ["ui-monospace", "SFMono-Regular", "Menlo", "Monaco", "Consolas", "monospace"]
             }
           }
         }
@@ -205,14 +203,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
         body { 
             overscroll-behavior-y: contain; 
             -webkit-tap-highlight-color: transparent;
-            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif;
             background-color: #090A0F;
         }
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     </style>
 </head>
-<body class="min-h-full pb-20 md:pb-8 font-sans antialiased selection:bg-brand-500 selection:text-white bg-[#090A0F] text-zinc-100">
+<body class="min-h-full pb-20 md:pb-8 font-sans antialiased bg-[#090A0F] text-zinc-100">
 
     <!-- DESKTOP SIDEBAR NAVIGATION -->
     <?php $currentPage = 'security'; include 'includes/sidebar.php'; ?>
@@ -227,7 +225,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
                     <div class="flex items-center gap-2">
                         <h1 class="text-lg md:text-xl font-black text-white">Account & Security Management Center</h1>
                         <span class="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-[10px] font-black uppercase tracking-wider">
-                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span> Enterprise IAM
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Enterprise IAM
                         </span>
                     </div>
                     <p class="text-xs text-zinc-400 hidden sm:block">Email Identity Management, Role-Based Access Control, Session Auditing & Security Logs</p>
@@ -237,11 +235,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
                 <div class="flex items-center gap-2 shrink-0">
                     <?php if (Auth::isSuperAdmin()): ?>
                         <a href="../super-admin/index.php" class="h-10 px-4 rounded-2xl bg-amber-500 text-zinc-950 font-black text-xs inline-flex items-center gap-1.5 shadow-md hover:bg-amber-400">
-                            ⚡ Return to Super Admin Portal
+                            <?= Icon::svg('zap', 'w-3.5 h-3.5') ?> Return to Super Admin Portal
                         </a>
                     <?php endif; ?>
-                    <button onclick="refreshSecurityStream()" class="h-10 px-3 rounded-2xl bg-zinc-900 border border-zinc-800 text-zinc-300 font-bold text-xs hover:border-amber-500/40">
-                        🔄 Refresh Audit Stream
+                    <button onclick="refreshSecurityStream()" class="h-10 px-3 rounded-2xl bg-zinc-900 border border-zinc-800 text-zinc-300 font-bold text-xs hover:border-amber-500/40 inline-flex items-center gap-1.5">
+                        <?= Icon::svg('refresh-cw', 'w-3.5 h-3.5') ?> Refresh Audit Stream
                     </button>
                 </div>
             </div>
@@ -252,15 +250,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
             <!-- NOTIFICATION ALERTS -->
             <?php if (isset($_SESSION['success'])): ?>
                 <div class="p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-bold flex items-center justify-between">
-                    <span>✅ <?php echo $_SESSION['success']; unset($_SESSION['success']); ?></span>
-                    <button onclick="this.parentElement.remove()" class="text-zinc-400 hover:text-white">✕</button>
+                    <span class="flex items-center gap-2"><?= Icon::svg('check-circle', 'w-4 h-4 shrink-0') ?><span><?php echo htmlspecialchars((string)$_SESSION['success']); unset($_SESSION['success']); ?></span></span>
+                    <button onclick="this.parentElement.remove()" aria-label="Dismiss" class="text-zinc-400 hover:text-white p-1"><?= Icon::svg('x', 'w-4 h-4') ?></button>
                 </div>
             <?php endif; ?>
 
             <?php if (isset($_SESSION['error'])): ?>
                 <div class="p-3.5 rounded-2xl bg-rose-500/10 border border-rose-500/30 text-rose-400 text-xs font-bold flex items-center justify-between">
-                    <span>⚠️ <?php echo $_SESSION['error']; unset($_SESSION['error']); ?></span>
-                    <button onclick="this.parentElement.remove()" class="text-zinc-400 hover:text-white">✕</button>
+                    <span class="flex items-center gap-2"><?= Icon::svg('alert-circle', 'w-4 h-4 shrink-0') ?><span><?php echo htmlspecialchars((string)$_SESSION['error']); unset($_SESSION['error']); ?></span></span>
+                    <button onclick="this.parentElement.remove()" aria-label="Dismiss" class="text-zinc-400 hover:text-white p-1"><?= Icon::svg('x', 'w-4 h-4') ?></button>
                 </div>
             <?php endif; ?>
 
@@ -268,8 +266,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
             <section class="bg-zinc-900/90 border border-zinc-800 rounded-3xl p-6 shadow-2xl space-y-4">
                 <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-zinc-800 pb-4">
                     <div class="flex items-center gap-4">
-                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-amber-500 to-amber-400 flex items-center justify-center text-zinc-950 font-black text-2xl shadow-xl shadow-amber-500/20">
-                            👤
+                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-amber-500 to-amber-400 flex items-center justify-center text-zinc-950 font-black shadow-xl shadow-amber-500/20">
+                            <?= Icon::svg('user', 'w-7 h-7') ?>
                         </div>
                         <div>
                             <h2 class="text-lg font-black text-white"><?= htmlspecialchars($currentUser['full_name']) ?></h2>
@@ -277,8 +275,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
                         </div>
                     </div>
                     <div class="flex items-center gap-2">
-                        <span class="px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 font-extrabold text-xs">
-                            🟢 <?= htmlspecialchars($currentUser['tenant_status'] ?: 'ACTIVE') ?>
+                        <span class="px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 font-extrabold text-xs inline-flex items-center gap-1.5">
+                            <span class="w-2 h-2 rounded-full bg-emerald-400"></span> <?= htmlspecialchars($currentUser['tenant_status'] ?: 'ACTIVE') ?>
                         </span>
                     </div>
                 </div>
@@ -309,18 +307,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
             <!-- 2. TABBED SECURITY CENTER NAVIGATION -->
             <section class="space-y-6">
                 <div class="flex items-center gap-2 border-b border-zinc-800 pb-2 overflow-x-auto">
-                    <button onclick="switchSecurityTab('profile')" id="secTabProfile" class="px-4 py-2 rounded-2xl font-black text-xs bg-amber-500 text-zinc-950 shadow-md">✏️ Edit Profile</button>
-                    <button onclick="switchSecurityTab('credentials')" id="secTabCredentials" class="px-4 py-2 rounded-2xl font-bold text-xs bg-zinc-950 border border-zinc-800 text-zinc-400 hover:text-white">🔐 Change Password</button>
-                    <button onclick="switchSecurityTab('rbac')" id="secTabRBAC" class="px-4 py-2 rounded-2xl font-bold text-xs bg-zinc-950 border border-zinc-800 text-zinc-400 hover:text-white">👥 RBAC Matrix</button>
-                    <button onclick="switchSecurityTab('sessions')" id="secTabSessions" class="px-4 py-2 rounded-2xl font-bold text-xs bg-zinc-950 border border-zinc-800 text-zinc-400 hover:text-white">📱 Active Sessions</button>
-                    <button onclick="switchSecurityTab('audit')" id="secTabAudit" class="px-4 py-2 rounded-2xl font-bold text-xs bg-zinc-950 border border-zinc-800 text-zinc-400 hover:text-white">📋 Audit Logs</button>
+                    <button onclick="switchSecurityTab('profile')" id="secTabProfile" class="px-4 py-2 rounded-2xl font-black text-xs bg-amber-500 text-zinc-950 shadow-md inline-flex items-center gap-1.5"><?= Icon::svg('edit', 'w-3.5 h-3.5') ?> Edit Profile</button>
+                    <button onclick="switchSecurityTab('credentials')" id="secTabCredentials" class="px-4 py-2 rounded-2xl font-bold text-xs bg-zinc-950 border border-zinc-800 text-zinc-400 hover:text-white inline-flex items-center gap-1.5"><?= Icon::svg('lock', 'w-3.5 h-3.5') ?> Change Password</button>
+                    <button onclick="switchSecurityTab('rbac')" id="secTabRBAC" class="px-4 py-2 rounded-2xl font-bold text-xs bg-zinc-950 border border-zinc-800 text-zinc-400 hover:text-white inline-flex items-center gap-1.5"><?= Icon::svg('users', 'w-3.5 h-3.5') ?> RBAC Matrix</button>
+                    <button onclick="switchSecurityTab('sessions')" id="secTabSessions" class="px-4 py-2 rounded-2xl font-bold text-xs bg-zinc-950 border border-zinc-800 text-zinc-400 hover:text-white inline-flex items-center gap-1.5"><?= Icon::svg('smartphone', 'w-3.5 h-3.5') ?> Active Sessions</button>
+                    <button onclick="switchSecurityTab('audit')" id="secTabAudit" class="px-4 py-2 rounded-2xl font-bold text-xs bg-zinc-950 border border-zinc-800 text-zinc-400 hover:text-white inline-flex items-center gap-1.5"><?= Icon::svg('clipboard', 'w-3.5 h-3.5') ?> Audit Logs</button>
                 </div>
 
                 <!-- TAB 1: EDIT PROFILE (NAME & EMAIL CHANGE) -->
                 <div id="secContentProfile" class="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div class="bg-zinc-900/90 border border-zinc-800 rounded-3xl p-5 shadow-xl space-y-4">
                         <div class="border-b border-zinc-800 pb-3">
-                            <h3 class="font-black text-white text-base">✏️ Update Account Profile & Login Email</h3>
+                            <h3 class="font-black text-white text-base flex items-center gap-2"><?= Icon::svg('edit', 'w-4 h-4 text-amber-400') ?> Update Account Profile & Login Email</h3>
                             <p class="text-xs text-zinc-400">Update your account name and primary login email address</p>
                         </div>
 
@@ -336,7 +334,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
                             <div>
                                 <label class="block text-xs font-bold text-zinc-300 mb-1">Login Email Address *</label>
                                 <input type="email" name="email" required value="<?= htmlspecialchars($currentUser['email']) ?>" class="w-full h-11 bg-zinc-950 border border-zinc-800 rounded-2xl px-4 text-xs text-white font-mono font-bold outline-none focus:border-amber-500">
-                                <p class="text-[10px] text-amber-500/90 mt-1">⚠️ Changing your email address will update your primary login credential.</p>
+                                <p class="text-[10px] text-amber-500/90 mt-1 flex items-center gap-1"><?= Icon::svg('alert-triangle', 'w-3 h-3 shrink-0') ?> Changing your email address will update your primary login credential.</p>
                             </div>
 
                             <div>
@@ -351,7 +349,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
                     <!-- Kitchen KDS Access PIN Card -->
                     <div class="bg-zinc-900/90 border border-zinc-800 rounded-3xl p-5 shadow-xl space-y-4">
                         <div class="border-b border-zinc-800 pb-3">
-                            <h3 class="font-black text-white text-base">👨‍🍳 Kitchen Display (KDS) Security PIN</h3>
+                            <h3 class="font-black text-white text-base flex items-center gap-2"><?= Icon::svg('chef-hat', 'w-4 h-4 text-amber-400') ?> Kitchen Display (KDS) Security PIN</h3>
                             <p class="text-xs text-zinc-400">Configure quick access PIN for Kitchen Staff Portal</p>
                         </div>
 
@@ -377,7 +375,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
                     <!-- Admin Password Change Card -->
                     <div class="bg-zinc-900/90 border border-zinc-800 rounded-3xl p-5 shadow-xl space-y-4">
                         <div class="border-b border-zinc-800 pb-3">
-                            <h3 class="font-black text-white text-base">🔑 Administrator Password Update</h3>
+                            <h3 class="font-black text-white text-base flex items-center gap-2"><?= Icon::svg('lock', 'w-4 h-4 text-amber-400') ?> Administrator Password Update</h3>
                             <p class="text-xs text-zinc-400">Enforce strong BCRYPT credentials for POS Manager Portal</p>
                         </div>
 
@@ -409,7 +407,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
                 <!-- TAB 3: RBAC ROLES & USERS -->
                 <div id="secContentRBAC" class="bg-zinc-900/90 border border-zinc-800 rounded-3xl p-5 shadow-xl space-y-4 hidden">
                     <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
-                        <h3 class="font-black text-white text-base">👥 System Users & Role Permissions Matrix</h3>
+                        <h3 class="font-black text-white text-base flex items-center gap-2"><?= Icon::svg('users', 'w-4 h-4 text-amber-400') ?> System Users & Role Permissions Matrix</h3>
                         <span class="px-2.5 py-0.5 rounded-full bg-blue-500/10 text-blue-400 font-extrabold text-[10px]">5 Active Roles</span>
                     </div>
 
@@ -428,7 +426,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
                                     <td class="py-3 px-3 font-bold text-white">Owner / Admin</td>
                                     <td class="py-3 px-3 text-amber-400 font-mono"><?= htmlspecialchars($currentUser['email']) ?></td>
                                     <td class="py-3 px-3 font-black text-amber-400">Full System Access</td>
-                                    <td class="py-3 px-3 text-right"><span class="px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 font-bold text-[10px]">🟢 Active</span></td>
+                                    <td class="py-3 px-3 text-right"><span class="px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 font-bold text-[10px] inline-flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Active</span></td>
                                 </tr>
                             </tbody>
                         </table>
@@ -438,13 +436,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
                 <!-- TAB 4: ACTIVE SESSIONS -->
                 <div id="secContentSessions" class="bg-zinc-900/90 border border-zinc-800 rounded-3xl p-5 shadow-xl space-y-4 hidden">
                     <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
-                        <h3 class="font-black text-white text-base">📱 Active Sessions & Connected Devices</h3>
+                        <h3 class="font-black text-white text-base flex items-center gap-2"><?= Icon::svg('smartphone', 'w-4 h-4 text-amber-400') ?> Active Sessions & Connected Devices</h3>
                     </div>
 
                     <div id="sessionsContainer" class="space-y-3">
                         <div class="p-3.5 bg-zinc-950 rounded-2xl border border-zinc-800 text-xs flex items-center justify-between">
                             <div class="flex items-center gap-3">
-                                <span class="text-2xl">💻</span>
+                                <span class="w-10 h-10 rounded-xl bg-zinc-900 border border-zinc-800 flex items-center justify-center text-amber-400"><?= Icon::svg('monitor', 'w-5 h-5') ?></span>
                                 <div>
                                     <span class="font-bold text-white">Current Admin Browser Session</span>
                                     <div class="text-[10px] text-zinc-500">IP: <?php echo $_SERVER['REMOTE_ADDR'] ?? '127.0.0.1'; ?> • Active Now</div>
@@ -458,7 +456,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
                 <!-- TAB 5: REALTIME AUDIT LOGS -->
                 <div id="secContentAudit" class="bg-zinc-900/90 border border-zinc-800 rounded-3xl p-5 shadow-xl space-y-4 hidden">
                     <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
-                        <h3 class="font-black text-white text-base">📋 Realtime Security Audit Logs</h3>
+                        <h3 class="font-black text-white text-base flex items-center gap-2"><?= Icon::svg('clipboard', 'w-4 h-4 text-amber-400') ?> Realtime Security Audit Logs</h3>
                         <span class="text-xs text-zinc-500 font-bold">Immutable System Trail</span>
                     </div>
 

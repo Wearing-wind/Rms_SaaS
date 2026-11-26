@@ -13,11 +13,11 @@ include 'includes/sidebar.php';
         <header class="sticky top-0 z-40 bg-zinc-950/90 backdrop-blur-xl border-b border-zinc-800/80 px-4 md:px-8 py-3.5">
             <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
                 <div>
-                    <h1 class="text-lg font-black text-white">📈 Asset Reports & Financial Schedules</h1>
+                    <h1 class="text-lg font-black text-white flex items-center gap-2"><?= Icon::svg('bar-chart-2', 'w-5 h-5 text-amber-400') ?> Asset Reports & Financial Schedules</h1>
                     <p class="text-xs text-zinc-400">Capital Asset Register, Depreciation Schedules, Maintenance Expenditures, and Warranty Expiry Reports</p>
                 </div>
-                <button onclick="window.print()" class="h-10 px-4 rounded-2xl bg-zinc-900 border border-zinc-800 text-zinc-300 font-bold text-xs hover:border-amber-500/40">
-                    🖨️ Print / Export PDF
+                <button onclick="window.print()" class="h-10 px-4 rounded-2xl bg-zinc-900 border border-zinc-800 text-zinc-300 font-bold text-xs hover:border-amber-500/40 inline-flex items-center gap-1.5">
+                    <?= Icon::svg('printer', 'w-3.5 h-3.5') ?> Print / Export PDF
                 </button>
             </div>
         </header>
@@ -26,17 +26,17 @@ include 'includes/sidebar.php';
 
             <!-- REPORT TABS -->
             <div class="flex items-center gap-2 overflow-x-auto pb-2 no-scrollbar border-b border-zinc-800">
-                <button onclick="switchReport('register')" id="tab-register" class="px-4 py-2.5 rounded-2xl font-bold text-xs bg-amber-500 text-zinc-950 shadow-lg shadow-amber-500/20 whitespace-nowrap">
-                    🏗️ Asset Register Report
+                <button onclick="switchReport('register')" id="tab-register" class="px-4 py-2.5 rounded-2xl font-bold text-xs bg-amber-500 text-zinc-950 shadow-lg shadow-amber-500/20 whitespace-nowrap inline-flex items-center gap-1.5">
+                    <?= Icon::svg('building', 'w-3.5 h-3.5') ?> Asset Register Report
                 </button>
-                <button onclick="switchReport('depreciation')" id="tab-depreciation" class="px-4 py-2.5 rounded-2xl font-bold text-xs text-zinc-400 hover:text-white hover:bg-zinc-900 whitespace-nowrap">
-                    📉 Depreciation Schedule
+                <button onclick="switchReport('depreciation')" id="tab-depreciation" class="px-4 py-2.5 rounded-2xl font-bold text-xs text-zinc-400 hover:text-white hover:bg-zinc-900 whitespace-nowrap inline-flex items-center gap-1.5">
+                    <?= Icon::svg('trending-down', 'w-3.5 h-3.5') ?> Depreciation Schedule
                 </button>
-                <button onclick="switchReport('maintenance')" id="tab-maintenance" class="px-4 py-2.5 rounded-2xl font-bold text-xs text-zinc-400 hover:text-white hover:bg-zinc-900 whitespace-nowrap">
-                    🔧 Maintenance Expenditure
+                <button onclick="switchReport('maintenance')" id="tab-maintenance" class="px-4 py-2.5 rounded-2xl font-bold text-xs text-zinc-400 hover:text-white hover:bg-zinc-900 whitespace-nowrap inline-flex items-center gap-1.5">
+                    <?= Icon::svg('wrench', 'w-3.5 h-3.5') ?> Maintenance Expenditure
                 </button>
-                <button onclick="switchReport('warranty')" id="tab-warranty" class="px-4 py-2.5 rounded-2xl font-bold text-xs text-zinc-400 hover:text-white hover:bg-zinc-900 whitespace-nowrap">
-                    🛡️ Warranty Expiry Report
+                <button onclick="switchReport('warranty')" id="tab-warranty" class="px-4 py-2.5 rounded-2xl font-bold text-xs text-zinc-400 hover:text-white hover:bg-zinc-900 whitespace-nowrap inline-flex items-center gap-1.5">
+                    <?= Icon::svg('shield', 'w-3.5 h-3.5') ?> Warranty Expiry Report
                 </button>
             </div>
 
@@ -94,7 +94,7 @@ include 'includes/sidebar.php';
             body.innerHTML = '<tr><td colspan="6" class="text-center py-12 text-zinc-500">Loading asset report...</td></tr>';
 
             if (currentTab === 'register') {
-                title.textContent = '🏗️ Capital Asset Register Report';
+                title.textContent = 'Capital Asset Register Report';
                 desc.textContent = 'Full catalog of registered capital equipment, location, custodian & valuation';
                 const r = await fetch(API + '?action=list_assets');
                 const j = await r.json();
@@ -120,7 +120,7 @@ include 'includes/sidebar.php';
                         <tr class="hover:bg-zinc-950/50">
                             <td class="py-3 px-4 font-mono font-bold text-amber-400">${a.asset_code}</td>
                             <td class="py-3 px-4 font-bold text-white">${a.name}</td>
-                            <td class="py-3 px-4 text-zinc-400">${a.category_icon||'🏗️'} ${a.category_name||'—'}</td>
+                            <td class="py-3 px-4 text-zinc-400"><span class="inline-flex items-center gap-1.5">${RMSIcon.fromLegacy(a.category_icon||'wrench', 'w-3.5 h-3.5 text-amber-400', 'wrench')} ${a.category_name||'—'}</span></td>
                             <td class="py-3 px-4 text-zinc-300">${a.assigned_location||'—'} ${a.assigned_employee?'('+a.assigned_employee+')':''}</td>
                             <td class="py-3 px-4 text-zinc-400">${fmt(cost)}</td>
                             <td class="py-3 px-4 font-black text-amber-400">${fmt(bookVal)}</td>
@@ -131,7 +131,7 @@ include 'includes/sidebar.php';
                 totalVal.textContent = fmt(grandTotal);
 
             } else if (currentTab === 'depreciation') {
-                title.textContent = '📉 Asset Depreciation Schedule Report';
+                title.textContent = 'Asset Depreciation Schedule Report';
                 desc.textContent = 'Written off depreciation amounts and ending book values per asset';
                 const r = await fetch(API + '?action=list_depreciation');
                 const j = await r.json();
@@ -165,7 +165,7 @@ include 'includes/sidebar.php';
                 totalVal.textContent = fmt(grandTotal) + ' (Total Write-Off)';
 
             } else if (currentTab === 'maintenance') {
-                title.textContent = '🔧 Maintenance Expenditure Report';
+                title.textContent = 'Maintenance Expenditure Report';
                 desc.textContent = 'Servicing costs, work orders, technicians, and parts used';
                 const r = await fetch(API + '?action=list_maintenance');
                 const j = await r.json();
@@ -199,7 +199,7 @@ include 'includes/sidebar.php';
                 totalVal.textContent = fmt(grandTotal);
 
             } else if (currentTab === 'warranty') {
-                title.textContent = '🛡️ Warranty Expiry & Policy Report';
+                title.textContent = 'Warranty Expiry & Policy Report';
                 desc.textContent = 'Manufacturer warranties, policy numbers, and expiration dates';
                 const r = await fetch(API + '?action=list_warranties');
                 const j = await r.json();

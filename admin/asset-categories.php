@@ -14,7 +14,7 @@ include 'includes/sidebar.php';
         <header class="sticky top-0 z-40 bg-zinc-950/90 backdrop-blur-xl border-b border-zinc-800/80 px-4 md:px-8 py-3.5">
             <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
                 <div>
-                    <h1 class="text-lg font-black text-white">🏷️ Asset Categories</h1>
+                    <h1 class="text-lg font-black text-white flex items-center gap-2"><?= Icon::svg('tag', 'w-5 h-5 text-amber-400') ?> Asset Categories</h1>
                     <p class="text-xs text-zinc-400">Classify capital equipment (Kitchen, POS Hardware, HVAC, Furniture, Electronics, Vehicles)</p>
                 </div>
                 <button onclick="openCategoryModal()" class="h-10 px-4 rounded-2xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-black text-xs shadow-lg shadow-amber-500/20">
@@ -35,7 +35,7 @@ include 'includes/sidebar.php';
         <div class="bg-zinc-900 border border-zinc-800 rounded-3xl w-full max-w-md shadow-2xl">
             <div class="p-5 border-b border-zinc-800 flex items-center justify-between">
                 <h2 id="modalTitle" class="text-sm font-black text-white">Add Asset Category</h2>
-                <button onclick="closeCategoryModal()" class="text-zinc-400 hover:text-white text-lg">✕</button>
+                <button onclick="closeCategoryModal()" aria-label="Close" class="text-zinc-400 hover:text-white p-1"><?= Icon::svg('x', 'w-4 h-4') ?></button>
             </div>
             <form id="categoryForm" class="p-5 space-y-4" onsubmit="saveCategory(event)">
                 <input type="hidden" name="csrf_token" value="<?php echo $csrfToken; ?>">
@@ -47,8 +47,8 @@ include 'includes/sidebar.php';
                 </div>
                 <div class="grid grid-cols-2 gap-3">
                     <div>
-                        <label class="text-[11px] text-zinc-400 font-bold block mb-1">Icon Emoji</label>
-                        <input type="text" name="icon" id="fIcon" value="🏗️" class="w-full h-10 px-3 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white outline-none text-center">
+                        <label class="text-[11px] text-zinc-400 font-bold block mb-1">Icon Key</label>
+                        <input type="text" name="icon" id="fIcon" value="wrench" placeholder="wrench, building, monitor..." class="w-full h-10 px-3 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white outline-none text-center">
                     </div>
                     <div>
                         <label class="text-[11px] text-zinc-400 font-bold block mb-1">Default Useful Life (Months)</label>
@@ -73,7 +73,7 @@ include 'includes/sidebar.php';
                     <label class="text-[11px] text-zinc-400 font-bold block mb-1">Description</label>
                     <textarea name="description" id="fDesc" rows="2" placeholder="Notes on this asset class" class="w-full px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white outline-none resize-none"></textarea>
                 </div>
-                <button type="submit" class="w-full h-11 rounded-2xl bg-amber-500 text-zinc-950 font-black text-xs shadow-lg shadow-amber-500/20">💾 Save Asset Category</button>
+                <button type="submit" class="w-full h-11 rounded-2xl bg-amber-500 text-zinc-950 font-black text-xs shadow-lg shadow-amber-500/20 inline-flex items-center justify-center gap-2"><?= Icon::svg('check', 'w-4 h-4') ?> Save Asset Category</button>
             </form>
         </div>
     </div>
@@ -81,6 +81,7 @@ include 'includes/sidebar.php';
     <script>
         const API = '../api/assets.php';
         const CSRF = '<?php echo $csrfToken; ?>';
+        const escCat = s => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 
         async function loadCategories() {
             const r = await fetch(API + '?action=list_asset_categories');
@@ -98,18 +99,18 @@ include 'includes/sidebar.php';
             grid.innerHTML = items.map(c => `
                 <div class="bg-zinc-900/90 border border-zinc-800 rounded-3xl p-5 space-y-3 shadow-lg hover:border-amber-500/30 transition-all">
                     <div class="flex items-center justify-between">
-                        <div class="w-12 h-12 rounded-2xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-2xl">
-                            ${c.icon || '🏗️'}
+                        <div class="w-12 h-12 rounded-2xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400">
+                            ${RMSIcon.fromLegacy(c.icon || 'wrench', 'w-5 h-5', 'wrench')}
                         </div>
-                        <button onclick="editCategory(${c.id}, '${c.name.replace(/'/g,"\\'")}', '${c.icon||'🏗️'}', '${(c.description||'').replace(/'/g,"\\'")}', '${c.depreciation_method}', ${c.depreciation_rate||0}, ${c.default_useful_life||60})" class="p-2 text-zinc-400 hover:text-amber-400 text-xs font-bold">✏️ Edit</button>
+                        <button onclick="editCategory(${Number(c.id)}, '${escCat((c.name||'').replace(/'/g,"\\'"))}', '${escCat((c.icon||'wrench').replace(/'/g,"\\'"))}', '${escCat((c.description||'').replace(/'/g,"\\'"))}', '${escCat(c.depreciation_method||'')}', ${Number(c.depreciation_rate||0)}, ${Number(c.default_useful_life||60)})" class="p-2 text-zinc-400 hover:text-amber-400 text-xs font-bold inline-flex items-center gap-1">${RMSIcon.svg('edit', 'w-3.5 h-3.5')} Edit</button>
                     </div>
                     <div>
-                        <h3 class="text-sm font-black text-white">${c.name}</h3>
-                        <p class="text-xs text-zinc-500 mt-1">${c.description || 'No description'}</p>
+                        <h3 class="text-sm font-black text-white">${escCat(c.name)}</h3>
+                        <p class="text-xs text-zinc-500 mt-1">${escCat(c.description) || 'No description'}</p>
                     </div>
-                    <div class="pt-2 border-t border-zinc-800/80 grid grid-cols-2 text-[10px] text-zinc-500">
-                        <span>Depreciation: <strong class="text-amber-400">${(c.depreciation_method||'').replace('_',' ')}</strong></span>
-                        <span class="text-right">Useful Life: <strong class="text-white">${c.default_useful_life||60}m</strong></span>
+                    <div class="pt-2 border-t border-zinc-800/80 grid grid-cols-2 text-[10px] text-zinc-500 tabular-nums">
+                        <span>Depreciation: <strong class="text-amber-400">${escCat((c.depreciation_method||'').replace('_',' '))}</strong></span>
+                        <span class="text-right">Useful Life: <strong class="text-white">${Number(c.default_useful_life||60)}m</strong></span>
                     </div>
                 </div>
             `).join('');

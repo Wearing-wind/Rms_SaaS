@@ -93,7 +93,7 @@ function renderMenuItems(items) {
         return `
             <div class="menu-item">
                 <div class="menu-item-image">
-                    ${item.image ? `<img src="images/${item.image}" alt="${item.name}" onerror="this.parentElement.innerHTML='🍽️'">` : '🍽️'}
+                    ${item.image ? `<img src="images/${item.image}" alt="${item.name}" onerror="this.parentElement.innerHTML=(window.RMSIcon?window.RMSIcon.svg('utensils','w-6 h-6'):'')">` : (window.RMSIcon ? window.RMSIcon.svg('utensils', 'w-6 h-6') : '')}
                 </div>
                 <div class="menu-item-content">
                     <h3 class="menu-item-name">${item.name}</h3>
@@ -157,7 +157,7 @@ function renderCart() {
     
     cartItemsContainer.innerHTML = cart.map(item => `
         <div class="cart-item">
-            <div class="cart-item-image">🍽️</div>
+            <div class="cart-item-image">${window.RMSIcon ? window.RMSIcon.svg('utensils', 'w-5 h-5') : ''}</div>
             <div class="cart-item-details">
                 <div class="cart-item-name">${item.name}</div>
                 <div class="cart-item-price">${formatPrice(item.price)}</div>
@@ -202,7 +202,7 @@ function renderKitchenOrders(orders) {
     if (!ordersGrid) return;
     
     if (orders.length === 0) {
-        ordersGrid.innerHTML = '<div class="empty-state"><div class="empty-state-icon">📋</div><p>No orders yet</p></div>';
+        ordersGrid.innerHTML = `<div class="empty-state"><div class="empty-state-icon">${window.RMSIcon ? window.RMSIcon.svg('clipboard-list', 'w-10 h-10 mx-auto') : ''}</div><p>No orders yet</p></div>`;
         return;
     }
     
@@ -243,12 +243,14 @@ function renderKitchenOrders(orders) {
 }
 
 function updateOrderStatus(orderId, status) {
+    const csrfMeta = document.querySelector('meta[name="csrf-token"]');
+    const csrf = window.RMS_CSRF_TOKEN || (csrfMeta ? csrfMeta.content : '');
+    const headers = { 'Content-Type': 'application/json' };
+    if (csrf) headers['X-CSRF-Token'] = csrf;
     fetch('api/update-order.php', {
         method: 'POST',
-        headers: {
-            'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ order_id: orderId, status: status })
+        headers: headers,
+        body: JSON.stringify({ order_id: orderId, status: status, csrf_token: csrf })
     })
     .then(response => response.json())
     .then(data => {

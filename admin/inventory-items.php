@@ -12,11 +12,14 @@ include 'includes/sidebar.php';
         <header class="sticky top-0 z-40 bg-zinc-950/90 backdrop-blur-xl border-b border-zinc-800/80 px-4 md:px-8 py-3.5">
             <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
                 <div>
-                    <h1 class="text-lg font-black text-white">📋 Stock Items</h1>
+                    <h1 class="text-lg font-bold tracking-tight text-white flex items-center gap-2"><?= Icon::svg('clipboard-list', 'w-5 h-5 text-amber-400') ?> Stock Items</h1>
                     <p class="text-xs text-zinc-400">Manage inventory items, stock levels, and adjustments</p>
                 </div>
                 <div class="flex items-center gap-2">
-                    <input type="text" id="searchBox" placeholder="🔍 Search items..." class="h-10 px-4 w-48 rounded-2xl bg-zinc-900 border border-zinc-800 text-xs text-white placeholder:text-zinc-500 focus:border-amber-500/50 outline-none">
+                    <div class="relative">
+                        <span class="absolute left-3 top-3 text-zinc-500 pointer-events-none"><?= Icon::svg('search', 'w-4 h-4') ?></span>
+                        <input type="text" id="searchBox" placeholder="Search items..." class="h-10 pl-9 pr-4 w-48 rounded-2xl bg-zinc-900 border border-zinc-800 text-xs text-white placeholder:text-zinc-500 focus:border-amber-500/50 outline-none">
+                    </div>
                     <select id="filterCategory" class="h-10 px-3 rounded-2xl bg-zinc-900 border border-zinc-800 text-xs text-white outline-none">
                         <option value="0">All Categories</option>
                     </select>
@@ -37,7 +40,7 @@ include 'includes/sidebar.php';
         <div class="bg-zinc-900 border border-zinc-800 rounded-3xl w-full max-w-lg max-h-[90vh] overflow-y-auto no-scrollbar shadow-2xl">
             <div class="p-5 border-b border-zinc-800 flex items-center justify-between">
                 <h2 id="modalTitle" class="text-sm font-black text-white">Add Stock Item</h2>
-                <button onclick="closeItemModal()" class="text-zinc-400 hover:text-white text-lg">✕</button>
+                <button onclick="closeItemModal()" class="text-zinc-400 hover:text-white" aria-label="Close modal"><?= Icon::svg('x', 'w-4 h-4') ?></button>
             </div>
             <form id="itemForm" class="p-5 space-y-4" onsubmit="saveItem(event)">
                 <input type="hidden" name="csrf_token" value="<?php echo $csrfToken; ?>">
@@ -69,7 +72,7 @@ include 'includes/sidebar.php';
                     <div class="col-span-2"><label class="text-[11px] text-zinc-400 font-bold block mb-1">Notes</label>
                         <textarea name="notes" id="fNotes" rows="2" class="w-full px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white outline-none focus:border-amber-500/50 resize-none"></textarea></div>
                 </div>
-                <button type="submit" class="w-full h-11 rounded-2xl bg-amber-500 text-zinc-950 font-black text-xs shadow-lg shadow-amber-500/20">💾 Save Item</button>
+                <button type="submit" class="w-full h-11 rounded-2xl bg-amber-500 text-zinc-950 font-bold text-xs shadow-lg shadow-amber-500/20 inline-flex items-center justify-center gap-1.5"><?= Icon::svg('check', 'w-4 h-4') ?> Save Item</button>
             </form>
         </div>
     </div>
@@ -78,8 +81,8 @@ include 'includes/sidebar.php';
     <div id="adjustModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
         <div class="bg-zinc-900 border border-zinc-800 rounded-3xl w-full max-w-sm shadow-2xl">
             <div class="p-5 border-b border-zinc-800 flex items-center justify-between">
-                <h2 class="text-sm font-black text-white">📦 Adjust Stock</h2>
-                <button onclick="closeAdjustModal()" class="text-zinc-400 hover:text-white text-lg">✕</button>
+                <h2 class="text-sm font-bold text-white inline-flex items-center gap-2"><?= Icon::svg('box', 'w-4 h-4 text-amber-400') ?> Adjust Stock</h2>
+                <button onclick="closeAdjustModal()" class="text-zinc-400 hover:text-white" aria-label="Close modal"><?= Icon::svg('x', 'w-4 h-4') ?></button>
             </div>
             <form id="adjustForm" class="p-5 space-y-4" onsubmit="submitAdjust(event)">
                 <input type="hidden" name="csrf_token" value="<?php echo $csrfToken; ?>">
@@ -89,14 +92,14 @@ include 'includes/sidebar.php';
                 <div id="adjItemName" class="text-xs font-bold text-amber-400"></div>
                 <div><label class="text-[11px] text-zinc-400 font-bold block mb-1">Direction</label>
                     <select name="direction" class="w-full h-10 px-3 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white outline-none">
-                        <option value="in">📥 Stock In (+)</option>
-                        <option value="out">📤 Stock Out (-)</option>
+                        <option value="in">Stock In (+)</option>
+                        <option value="out">Stock Out (-)</option>
                     </select></div>
                 <div><label class="text-[11px] text-zinc-400 font-bold block mb-1">Quantity</label>
                     <input type="number" step="0.001" name="quantity" required min="0.001" class="w-full h-10 px-3 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white outline-none focus:border-amber-500/50"></div>
                 <div><label class="text-[11px] text-zinc-400 font-bold block mb-1">Reason</label>
                     <input type="text" name="notes" placeholder="e.g. Physical count correction" class="w-full h-10 px-3 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white outline-none focus:border-amber-500/50"></div>
-                <button type="submit" class="w-full h-11 rounded-2xl bg-emerald-500 text-zinc-950 font-black text-xs">✅ Apply Adjustment</button>
+                <button type="submit" class="w-full h-11 rounded-2xl bg-emerald-500 text-zinc-950 font-black text-xs inline-flex items-center justify-center gap-2"><?= Icon::svg('check', 'w-4 h-4') ?> Apply Adjustment</button>
             </form>
         </div>
     </div>
@@ -106,16 +109,16 @@ include 'includes/sidebar.php';
         <div class="bg-zinc-900 border border-zinc-800 rounded-3xl w-full max-w-sm p-6 text-center space-y-4 shadow-2xl">
             <div class="flex items-center justify-between">
                 <h3 id="qrModalTitle" class="text-sm font-black text-white">Item Identification</h3>
-                <button onclick="closeQRModal()" class="text-zinc-400 hover:text-white text-lg">✕</button>
+                <button onclick="closeQRModal()" aria-label="Close" class="text-zinc-400 hover:text-white p-1"><?= Icon::svg('x', 'w-4 h-4') ?></button>
             </div>
             <div class="bg-white p-4 rounded-2xl inline-block shadow-inner">
-                <img id="qrModalImg" src="" alt="QR Code" class="w-44 h-44 mx-auto">
+                <img id="qrModalImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="QR Code" class="w-44 h-44 mx-auto">
             </div>
             <div class="space-y-1">
                 <div id="qrTokenText" class="text-[10px] text-amber-400 font-mono font-bold"></div>
                 <div id="barcodeText" class="text-xs text-zinc-400 font-bold"></div>
             </div>
-            <button onclick="window.print()" class="w-full h-10 rounded-xl bg-zinc-800 text-white font-bold text-xs hover:bg-zinc-700">🖨️ Print Label</button>
+            <button onclick="window.print()" class="w-full h-10 rounded-xl bg-zinc-800 text-white font-bold text-xs hover:bg-zinc-700 inline-flex items-center justify-center gap-2"><?= Icon::svg('printer', 'w-4 h-4') ?> Print Label</button>
         </div>
     </div>
 
@@ -215,10 +218,14 @@ include 'includes/sidebar.php';
             renderItems(j.items || []);
         }
 
+        function escInv(s) {
+            return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+        }
+
         function renderItems(items) {
             const grid = document.getElementById('itemsGrid');
             if (items.length === 0) {
-                grid.innerHTML = '<div class="col-span-full text-center py-12"><div class="text-4xl mb-3">📦</div><div class="text-zinc-500 text-sm">No stock items found</div><button onclick="openItemModal()" class="mt-3 px-4 py-2 rounded-xl bg-amber-500 text-zinc-950 font-bold text-xs">+ Add First Item</button></div>';
+                grid.innerHTML = `<div class="col-span-full text-center py-12 space-y-2"><div class="w-12 h-12 mx-auto rounded-2xl bg-zinc-800/80 text-zinc-400 flex items-center justify-center">${RMSIcon.svg('box', 'w-6 h-6')}</div><div class="text-zinc-400 text-sm font-semibold">No stock items found</div><button onclick="openItemModal()" class="mt-2 px-4 py-2 rounded-xl bg-amber-500 text-zinc-950 font-bold text-xs">+ Add First Item</button></div>`;
                 return;
             }
             grid.innerHTML = items.map(i => {
@@ -227,34 +234,34 @@ include 'includes/sidebar.php';
                 const pct = min > 0 ? Math.min(100, Math.round((stock/min)*100)) : (stock > 0 ? 100 : 0);
                 const isLow = stock <= min && stock > 0;
                 const isOut = stock <= 0;
-                const borderColor = isOut ? 'border-red-500/40' : isLow ? 'border-amber-500/40' : 'border-zinc-800';
-                const barColor = isOut ? 'bg-red-500' : isLow ? 'bg-amber-500' : 'bg-emerald-500';
+                const borderColor = isOut ? 'border-rose-500/40' : isLow ? 'border-amber-500/40' : 'border-zinc-800';
+                const barColor = isOut ? 'bg-rose-500' : isLow ? 'bg-amber-500' : 'bg-emerald-500';
                 const unit = i.unit_abbr || 'pcs';
-                return `<div class="bg-zinc-900/90 border ${borderColor} rounded-2xl p-4 space-y-3 hover:border-amber-500/30 transition-all cursor-pointer" onclick="editItem(${i.id})">
+                return `<div class="bg-zinc-900/90 border ${borderColor} rounded-2xl p-4 space-y-3 hover:border-amber-500/30 transition-colors cursor-pointer" onclick="editItem(${Number(i.id)})">
                     <div class="flex items-start justify-between">
                         <div>
-                            <div class="text-xs font-black text-white leading-tight">${i.name}</div>
-                            <div class="text-[10px] text-zinc-500 mt-0.5">${i.category_icon||'📦'} ${i.category_name||'Uncategorized'} ${i.barcode ? '· '+i.barcode : ''}</div>
+                            <div class="text-xs font-bold text-white leading-tight">${escInv(i.name)}</div>
+                            <div class="text-[10px] text-zinc-400 mt-0.5 inline-flex items-center gap-1">${RMSIcon.fromLegacy(i.category_icon, 'w-3 h-3 text-amber-400', 'box')} ${escInv(i.category_name||'Uncategorized')} ${i.barcode ? '· '+escInv(i.barcode) : ''}</div>
                         </div>
-                        ${isOut ? '<span class="px-2 py-0.5 rounded-full bg-red-500/10 border border-red-500/30 text-red-400 text-[9px] font-black">OUT</span>' :
-                          isLow ? '<span class="px-2 py-0.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-[9px] font-black">LOW</span>' :
-                          '<span class="px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-[9px] font-black">OK</span>'}
+                        ${isOut ? '<span class="px-2 py-0.5 rounded-full bg-rose-500/10 border border-rose-500/30 text-rose-400 text-[9px] font-bold">OUT</span>' :
+                          isLow ? '<span class="px-2 py-0.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-[9px] font-bold">LOW</span>' :
+                          '<span class="px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-[9px] font-bold">OK</span>'}
                     </div>
                     <div>
                         <div class="flex items-end justify-between mb-1">
-                            <span class="text-lg font-black text-white">${stock.toFixed(1)}<span class="text-[10px] text-zinc-500 ml-1">${unit}</span></span>
-                            <span class="text-[10px] text-zinc-500">Min: ${min.toFixed(1)}</span>
+                            <span class="text-lg font-bold text-white font-mono tabular-nums">${stock.toFixed(1)}<span class="text-[10px] text-zinc-500 ml-1 font-sans">${escInv(unit)}</span></span>
+                            <span class="text-[10px] text-zinc-500 font-mono tabular-nums">Min: ${min.toFixed(1)}</span>
                         </div>
                         <div class="h-1.5 rounded-full bg-zinc-800 overflow-hidden"><div class="h-full rounded-full ${barColor} transition-all" style="width:${Math.min(pct,100)}%"></div></div>
                     </div>
                     <div class="flex items-center justify-between text-[10px] text-zinc-500">
-                        <span>Cost: Rs.${parseFloat(i.purchase_cost).toFixed(0)}</span>
-                        <span>${i.supplier_name||'No supplier'}</span>
+                        <span class="font-mono tabular-nums">Cost: Rs.${parseFloat(i.purchase_cost).toFixed(0)}</span>
+                        <span>${escInv(i.supplier_name||'No supplier')}</span>
                     </div>
                     <div class="flex gap-1.5 pt-1">
-                        <button onclick="event.stopPropagation();showQRModal('${i.qr_token||''}','${i.barcode||''}','${i.name.replace(/'/g,"\\'")}')" class="h-8 px-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-[10px] font-bold text-amber-400 hover:border-amber-500/40" title="View QR / Barcode">📱 QR</button>
-                        <button onclick="event.stopPropagation();openAdjust(${i.id},'${i.name.replace(/'/g,"\\'")}')" class="flex-1 h-8 rounded-xl bg-zinc-950 border border-zinc-800 text-[10px] font-bold text-zinc-300 hover:border-amber-500/40">📦 Adjust</button>
-                        <button onclick="event.stopPropagation();deleteItem(${i.id})" class="h-8 px-3 rounded-xl bg-zinc-950 border border-zinc-800 text-[10px] font-bold text-rose-400 hover:border-rose-500/40">🗑️</button>
+                        <button onclick="event.stopPropagation();showQRModal('${escInv(i.qr_token||'')}','${escInv(i.barcode||'')}','${escInv((i.name||'').replace(/'/g,''))}')" class="h-8 px-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-[10px] font-semibold text-amber-400 hover:border-amber-500/40 inline-flex items-center gap-1" title="View QR / Barcode">${RMSIcon.svg('scan', 'w-3 h-3')} QR</button>
+                        <button onclick="event.stopPropagation();openAdjust(${Number(i.id)},'${escInv((i.name||'').replace(/'/g,''))}')" class="flex-1 h-8 rounded-xl bg-zinc-950 border border-zinc-800 text-[10px] font-semibold text-zinc-300 hover:border-amber-500/40 inline-flex items-center justify-center gap-1">${RMSIcon.svg('box', 'w-3 h-3')} Adjust</button>
+                        <button onclick="event.stopPropagation();deleteItem(${Number(i.id)})" class="h-8 px-3 rounded-xl bg-zinc-950 border border-zinc-800 text-[10px] font-semibold text-rose-400 hover:border-rose-500/40 inline-flex items-center justify-center" aria-label="Delete">${RMSIcon.svg('trash', 'w-3.5 h-3.5')}</button>
                     </div>
                 </div>`;
             }).join('');

@@ -64,46 +64,48 @@ if ($conn) {
             <p class="text-xs text-zinc-400 mt-1 font-medium">Real-time metrics, tenant governance, and onboarding pipeline control.</p>
         </div>
         <div class="flex items-center space-x-3">
-            <a href="requests.php" class="px-4 py-2.5 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-amber-400 font-bold text-xs hover:bg-amber-500/20 transition-all flex items-center space-x-2">
-                <span>📬 Review Pending Requests</span>
+            <a href="requests.php" class="px-4 py-2.5 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-amber-400 font-bold text-xs hover:bg-amber-500/20 transition-colors flex items-center space-x-2">
+                <?= Icon::svg('inbox', 'w-4 h-4') ?>
+                <span>Review Pending Requests</span>
                 <?php if ($pendingRequests > 0): ?>
-                    <span class="px-2 py-0.5 rounded-full bg-amber-500 text-zinc-950 font-black text-[10px]"><?= $pendingRequests ?></span>
+                    <span class="px-2 py-0.5 rounded-full bg-amber-500 text-zinc-950 font-bold text-[10px] tabular-nums"><?= $pendingRequests ?></span>
                 <?php endif; ?>
             </a>
-            <a href="create-restaurant.php" class="px-4 py-2.5 rounded-2xl bg-gradient-to-r from-amber-500 to-amber-400 text-zinc-950 font-black text-xs hover:from-amber-400 hover:to-amber-300 transition-all shadow-lg shadow-amber-500/20 flex items-center space-x-1.5">
-                <span>+ Onboard Restaurant</span>
+            <a href="create-restaurant.php" class="px-4 py-2.5 rounded-2xl bg-gradient-to-r from-amber-500 to-amber-400 text-zinc-950 font-bold text-xs hover:from-amber-400 hover:to-amber-300 transition-all shadow-lg shadow-amber-500/20 flex items-center space-x-1.5">
+                <?= Icon::svg('plus', 'w-4 h-4') ?>
+                <span>Onboard Restaurant</span>
             </a>
         </div>
     </div>
 
     <!-- Metrics Cards Grid -->
     <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-        <div class="bg-zinc-900/80 border border-zinc-800 rounded-3xl p-6 shadow-xl relative overflow-hidden group hover:border-zinc-700 transition-all">
-            <div class="text-xs font-bold text-zinc-400 uppercase tracking-wider mb-2">Total Restaurants</div>
-            <div class="text-3xl font-black text-white group-hover:scale-105 transition-transform"><?= number_format($totalRestaurants) ?></div>
-            <div class="text-[11px] text-zinc-500 mt-2 font-semibold">Registered Multi-Tenant Accounts</div>
-            <div class="absolute right-4 bottom-4 text-4xl opacity-10 font-black">🏪</div>
+        <div class="bg-zinc-900/80 border border-zinc-800 rounded-3xl p-6 shadow-xl relative overflow-hidden group hover:border-zinc-700 transition-colors">
+            <div class="text-xs font-semibold text-zinc-400 uppercase tracking-wider mb-2">Total Restaurants</div>
+            <div class="text-3xl font-bold text-white font-mono tabular-nums"><?= number_format($totalRestaurants) ?></div>
+            <div class="text-[11px] text-zinc-500 mt-2 font-medium">Registered Multi-Tenant Accounts</div>
+            <div class="absolute right-5 bottom-5 opacity-15 text-zinc-300"><?= Icon::svg('store', 'w-9 h-9') ?></div>
         </div>
 
-        <div class="bg-zinc-900/80 border border-zinc-800 rounded-3xl p-6 shadow-xl relative overflow-hidden group hover:border-zinc-700 transition-all">
-            <div class="text-xs font-bold text-emerald-400 uppercase tracking-wider mb-2">Active Tenants</div>
-            <div class="text-3xl font-black text-emerald-400 group-hover:scale-105 transition-transform"><?= number_format($activeRestaurants) ?></div>
-            <div class="text-[11px] text-zinc-500 mt-2 font-semibold">Operational RMS Portals</div>
-            <div class="absolute right-4 bottom-4 text-4xl opacity-10 font-black text-emerald-400">🟢</div>
+        <div class="bg-zinc-900/80 border border-zinc-800 rounded-3xl p-6 shadow-xl relative overflow-hidden group hover:border-zinc-700 transition-colors">
+            <div class="text-xs font-semibold text-emerald-400 uppercase tracking-wider mb-2">Active Tenants</div>
+            <div class="text-3xl font-bold text-emerald-400 font-mono tabular-nums"><?= number_format($activeRestaurants) ?></div>
+            <div class="text-[11px] text-zinc-500 mt-2 font-medium">Operational RMS Portals</div>
+            <div class="absolute right-5 bottom-5 opacity-20 text-emerald-400"><?= Icon::svg('check-circle', 'w-9 h-9') ?></div>
         </div>
 
-        <div class="bg-zinc-900/80 border border-zinc-800 rounded-3xl p-6 shadow-xl relative overflow-hidden group hover:border-zinc-700 transition-all">
-            <div class="text-xs font-bold text-amber-400 uppercase tracking-wider mb-2">Pending Requests</div>
-            <div class="text-3xl font-black text-amber-400 group-hover:scale-105 transition-transform"><?= number_format($pendingRequests) ?></div>
-            <div class="text-[11px] text-zinc-500 mt-2 font-semibold">Awaiting Super Admin Approval</div>
-            <div class="absolute right-4 bottom-4 text-4xl opacity-10 font-black text-amber-400">📬</div>
+        <div class="bg-zinc-900/80 border border-zinc-800 rounded-3xl p-6 shadow-xl relative overflow-hidden group hover:border-zinc-700 transition-colors">
+            <div class="text-xs font-semibold text-amber-400 uppercase tracking-wider mb-2">Pending Requests</div>
+            <div class="text-3xl font-bold text-amber-400 font-mono tabular-nums"><?= number_format($pendingRequests) ?></div>
+            <div class="text-[11px] text-zinc-500 mt-2 font-medium">Awaiting Super Admin Approval</div>
+            <div class="absolute right-5 bottom-5 opacity-20 text-amber-400"><?= Icon::svg('inbox', 'w-9 h-9') ?></div>
         </div>
 
-        <div class="bg-zinc-900/80 border border-zinc-800 rounded-3xl p-6 shadow-xl relative overflow-hidden group hover:border-zinc-700 transition-all">
-            <div class="text-xs font-bold text-rose-400 uppercase tracking-wider mb-2">Suspended / Expired</div>
-            <div class="text-3xl font-black text-rose-400 group-hover:scale-105 transition-transform"><?= number_format($suspendedRestaurants + $expiredSubscriptions) ?></div>
-            <div class="text-[11px] text-zinc-500 mt-2 font-semibold">Suspended or Past Due Accounts</div>
-            <div class="absolute right-4 bottom-4 text-4xl opacity-10 font-black text-rose-400">🚫</div>
+        <div class="bg-zinc-900/80 border border-zinc-800 rounded-3xl p-6 shadow-xl relative overflow-hidden group hover:border-zinc-700 transition-colors">
+            <div class="text-xs font-semibold text-rose-400 uppercase tracking-wider mb-2">Suspended / Expired</div>
+            <div class="text-3xl font-bold text-rose-400 font-mono tabular-nums"><?= number_format($suspendedRestaurants + $expiredSubscriptions) ?></div>
+            <div class="text-[11px] text-zinc-500 mt-2 font-medium">Suspended or Past Due Accounts</div>
+            <div class="absolute right-5 bottom-5 opacity-20 text-rose-400"><?= Icon::svg('slash', 'w-9 h-9') ?></div>
         </div>
     </div>
 

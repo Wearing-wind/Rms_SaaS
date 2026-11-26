@@ -436,7 +436,7 @@ switch ($action) {
         $id = intval($_POST['id'] ?? 0);
         $name = $conn->real_escape_string(trim($_POST['name'] ?? ''));
         $desc = $conn->real_escape_string(trim($_POST['description'] ?? ''));
-        $icon = $conn->real_escape_string(trim($_POST['icon'] ?? '📦'));
+        $icon = $conn->real_escape_string(trim($_POST['icon'] ?? 'box'));
         $order = intval($_POST['display_order'] ?? 0);
         $status = $conn->real_escape_string($_POST['cat_status'] ?? 'active');
         if (!$name) { echo json_encode(['success'=>false,'message'=>'Category name required']); break; }

@@ -68,27 +68,27 @@ if ($res) {
                 <h1 class="text-lg md:text-xl font-black text-white">Customer CRM &amp; Loyalty Ledger</h1>
                 <p class="text-xs text-zinc-400">Customer Profiles, Visit History, Total Spending &amp; Loyalty Rewards</p>
             </div>
-            <button onclick="document.getElementById('addCustModal').classList.remove('hidden')" class="px-4 py-2 rounded-xl bg-amber-500 text-zinc-950 font-black text-xs active:scale-95 shadow-lg shadow-amber-500/20">
-                👤 Add Customer
+            <button onclick="document.getElementById('addCustModal').classList.remove('hidden')" class="px-4 py-2 rounded-xl bg-amber-500 text-zinc-950 font-black text-xs active:scale-95 shadow-lg shadow-amber-500/20 inline-flex items-center gap-1.5">
+                <?= Icon::svg('user', 'w-3.5 h-3.5') ?> Add Customer
             </button>
         </header>
 
         <main class="max-w-7xl mx-auto px-4 md:px-8 pt-6 space-y-6">
 
             <?php if ($message): ?>
-                <div class="p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-bold">✅ <?= htmlspecialchars($message) ?></div>
+                <div class="p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-bold flex items-center gap-2"><?= Icon::svg('check-circle', 'w-4 h-4 shrink-0') ?><span><?= htmlspecialchars($message) ?></span></div>
             <?php endif; ?>
             <?php if ($error): ?>
-                <div class="p-3.5 rounded-2xl bg-rose-500/10 border border-rose-500/30 text-rose-400 text-xs font-bold">⚠️ <?= htmlspecialchars($error) ?></div>
+                <div class="p-3.5 rounded-2xl bg-rose-500/10 border border-rose-500/30 text-rose-400 text-xs font-bold flex items-center gap-2"><?= Icon::svg('alert-circle', 'w-4 h-4 shrink-0') ?><span><?= htmlspecialchars($error) ?></span></div>
             <?php endif; ?>
 
             <div class="bg-zinc-900 border border-zinc-800 rounded-3xl p-5 space-y-4">
                 <div class="flex items-center justify-between">
                     <form method="GET" class="relative max-w-sm w-full">
                         <input type="text" name="q" value="<?= htmlspecialchars($search) ?>" placeholder="Search customer name or phone..." class="w-full h-10 bg-zinc-950 border border-zinc-800 rounded-xl pl-9 pr-4 text-xs text-white outline-none focus:border-amber-500">
-                        <span class="absolute left-3 top-2.5 text-xs text-zinc-500">🔍</span>
+                        <span class="absolute left-3 top-3 text-zinc-500 pointer-events-none"><?= Icon::svg('search', 'w-3.5 h-3.5') ?></span>
                     </form>
-                    <span class="text-xs text-zinc-500 font-bold">Total: <?= count($customers) ?> Customers</span>
+                    <span class="text-xs text-zinc-500 font-bold tabular-nums">Total: <?= count($customers) ?> Customers</span>
                 </div>
 
                 <div class="overflow-x-auto">
@@ -104,7 +104,7 @@ if ($res) {
                                 <th class="py-2.5 px-3">Last Visit</th>
                             </tr>
                         </thead>
-                        <tbody class="divide-y divide-zinc-800/60 font-medium text-zinc-300">
+                        <tbody class="divide-y divide-zinc-800/60 font-medium text-zinc-300 tabular-nums">
                             <?php if (empty($customers)): ?>
                                 <tr><td colspan="7" class="py-8 text-center text-zinc-500">No customers found.</td></tr>
                             <?php else: ?>
@@ -119,7 +119,7 @@ if ($res) {
                                         </td>
                                         <td class="py-3 px-3 font-bold text-white"><?= intval($c['total_visits']) ?> visits</td>
                                         <td class="py-3 px-3 font-black text-emerald-400">Rs. <?= number_format($c['total_spent'], 2) ?></td>
-                                        <td class="py-3 px-3 font-bold text-amber-400">⭐ <?= intval($c['loyalty_points']) ?> pts</td>
+                                        <td class="py-3 px-3 font-bold text-amber-400"><span class="inline-flex items-center gap-1"><?= Icon::svg('star', 'w-3.5 h-3.5') ?> <?= intval($c['loyalty_points']) ?> pts</span></td>
                                         <td class="py-3 px-3 text-zinc-400 text-[11px]"><?= $c['last_visit_at'] ? date('M d, Y', strtotime($c['last_visit_at'])) : 'N/A' ?></td>
                                     </tr>
                                 <?php endforeach; ?>
@@ -138,7 +138,7 @@ if ($res) {
             <?= CSRF::getField() ?>
             <div class="flex justify-between items-center border-b border-zinc-800 pb-3">
                 <h3 class="font-black text-white text-base">Add New Customer</h3>
-                <button type="button" onclick="document.getElementById('addCustModal').classList.add('hidden')" class="text-zinc-400 hover:text-white">✕</button>
+                <button type="button" onclick="document.getElementById('addCustModal').classList.add('hidden')" aria-label="Close" class="text-zinc-400 hover:text-white p-1"><?= Icon::svg('x', 'w-4 h-4') ?></button>
             </div>
             <div class="space-y-3 text-xs">
                 <div>

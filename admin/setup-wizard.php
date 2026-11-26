@@ -3,6 +3,11 @@
 require_once __DIR__ . '/../config.php';
 
 Auth::requireRestaurant();
+if (!AuthorizationService::hasPermission('settings.manage') && !AuthorizationService::hasPermission('tables.manage')) {
+    http_response_code(403);
+    header('Location: index.php');
+    exit;
+}
 $tenantId = TenantContext::getTenantId();
 $conn = getDBConnection();
 
@@ -111,29 +116,35 @@ $csrfField = CSRF::getField();
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Restaurant Onboarding Setup Wizard - RMS</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <style> body { font-family: 'Plus Jakarta Sans', sans-serif; } </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ["-apple-system", "BlinkMacSystemFont", "SF Pro Text", "system-ui", "sans-serif"] }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="../css/elevation.css">
 </head>
-<body class="min-h-full bg-zinc-950 text-zinc-100 font-sans antialiased py-8 px-4 sm:px-6 lg:px-8 selection:bg-amber-500 selection:text-zinc-950">
+<body class="min-h-full bg-zinc-950 text-zinc-100 font-sans antialiased py-8 px-4 sm:px-6 lg:px-8">
     <div class="max-w-4xl mx-auto space-y-8">
         <!-- Top Navigation -->
         <div class="flex items-center justify-between border-b border-zinc-800 pb-6">
             <div class="flex items-center space-x-3">
-                <div class="w-10 h-10 rounded-2xl bg-amber-500 text-zinc-950 font-black flex items-center justify-center text-xl">🚀</div>
+                <div class="w-10 h-10 rounded-2xl bg-amber-500 text-zinc-950 font-black flex items-center justify-center"><?= Icon::svg('rocket', 'w-5 h-5') ?></div>
                 <div>
                     <h1 class="text-xl font-black text-white">RMS Setup Wizard</h1>
                     <p class="text-xs text-zinc-400 font-medium">Onboarding setup for <?= htmlspecialchars($rest['restaurant_name'] ?? 'Your Restaurant') ?></p>
                 </div>
             </div>
             <a href="index.php" class="px-4 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-xs font-bold text-zinc-400 hover:text-white transition-colors">
-                Skip to Dashboard →
+                Skip to Dashboard &rarr;
             </a>
         </div>
 
         <!-- Progress Tracker Bar -->
-        <div class="bg-zinc-900 border border-zinc-800 rounded-3xl p-6 space-y-4 shadow-xl">
+        <div class="bg-zinc-900 border border-zinc-800 rounded-3xl p-6 space-y-4 shadow-xl tabular-nums">
             <div class="flex items-center justify-between">
                 <div>
                     <span class="text-xs font-bold text-zinc-400 uppercase tracking-wider">Setup Progress</span>
@@ -150,14 +161,14 @@ $csrfField = CSRF::getField();
         </div>
 
         <?php if ($message): ?>
-            <div class="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-bold">
-                ✅ <?= htmlspecialchars($message) ?>
+            <div class="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-bold flex items-center gap-2">
+                <?= Icon::svg('check-circle', 'w-4 h-4 shrink-0') ?><span><?= htmlspecialchars($message) ?></span>
             </div>
         <?php endif; ?>
 
         <?php if ($error): ?>
-            <div class="p-4 rounded-2xl bg-rose-500/10 border border-rose-500/30 text-rose-400 text-xs font-bold">
-                ⚠️ <?= htmlspecialchars($error) ?>
+            <div class="p-4 rounded-2xl bg-rose-500/10 border border-rose-500/30 text-rose-400 text-xs font-bold flex items-center gap-2">
+                <?= Icon::svg('alert-circle', 'w-4 h-4 shrink-0') ?><span><?= htmlspecialchars($error) ?></span>
             </div>
         <?php endif; ?>
 
@@ -168,7 +179,7 @@ $csrfField = CSRF::getField();
                     <span class="w-8 h-8 rounded-xl bg-amber-500/10 text-amber-400 font-mono font-black flex items-center justify-center text-xs">1</span>
                     <h3 class="text-base font-black text-white">Restaurant Information</h3>
                 </div>
-                <span class="text-xs font-bold text-emerald-400">✅ Configured</span>
+                <span class="text-xs font-bold text-emerald-400 inline-flex items-center gap-1"><?= Icon::svg('check-circle', 'w-3.5 h-3.5') ?> Configured</span>
             </div>
 
             <form method="POST" class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
@@ -242,8 +253,8 @@ $csrfField = CSRF::getField();
             <form method="POST">
                 <?= $csrfField ?>
                 <input type="hidden" name="step_action" value="complete_wizard">
-                <button type="submit" class="px-8 py-3.5 rounded-2xl bg-gradient-to-r from-amber-500 to-amber-400 text-zinc-950 font-black text-sm shadow-xl shadow-amber-500/20 active:scale-95">
-                    Finish Setup & Go Live 🚀
+                <button type="submit" class="px-8 py-3.5 rounded-2xl bg-gradient-to-r from-amber-500 to-amber-400 text-zinc-950 font-black text-sm shadow-xl shadow-amber-500/20 active:scale-95 inline-flex items-center gap-2">
+                    Finish Setup & Go Live <?= Icon::svg('rocket', 'w-4 h-4') ?>
                 </button>
             </form>
         </div>

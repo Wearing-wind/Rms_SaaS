@@ -63,7 +63,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if ($stmt->execute()) {
         $stmt->close();
-        Response::success('🔔 Waiter call sent for Table ' . Security::escape($table_number) . '! Staff on the way.');
+        Response::success('Waiter call sent for Table ' . Security::escape($table_number) . '. Staff is on the way.');
     } else {
         $stmt->close();
         Response::error('Error sending waiter call', 500);

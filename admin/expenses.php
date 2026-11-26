@@ -142,18 +142,18 @@ if ($e_res) {
                 <h1 class="text-lg md:text-xl font-black text-white">Expense Management &amp; P&amp;L</h1>
                 <p class="text-xs text-zinc-400">Track Restaurant Operating Expenses, Supplier Payments &amp; Net Result</p>
             </div>
-            <button onclick="document.getElementById('addExpModal').classList.remove('hidden')" class="px-4 py-2 rounded-xl bg-amber-500 text-zinc-950 font-black text-xs active:scale-95 shadow-lg shadow-amber-500/20">
-                💸 Add Expense
+            <button onclick="document.getElementById('addExpModal').classList.remove('hidden')" class="px-4 py-2 rounded-xl bg-amber-500 text-zinc-950 font-black text-xs active:scale-95 shadow-lg shadow-amber-500/20 inline-flex items-center gap-1.5">
+                <?= Icon::svg('dollar-sign', 'w-3.5 h-3.5') ?> Add Expense
             </button>
         </header>
 
         <main class="max-w-7xl mx-auto px-4 md:px-8 pt-6 space-y-6">
 
             <?php if ($message): ?>
-                <div class="p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-bold">✅ <?= htmlspecialchars($message) ?></div>
+                <div class="p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-bold flex items-center gap-2"><?= Icon::svg('check-circle', 'w-4 h-4 shrink-0') ?><span><?= htmlspecialchars($message) ?></span></div>
             <?php endif; ?>
             <?php if ($error): ?>
-                <div class="p-3.5 rounded-2xl bg-rose-500/10 border border-rose-500/30 text-rose-400 text-xs font-bold">⚠️ <?= htmlspecialchars($error) ?></div>
+                <div class="p-3.5 rounded-2xl bg-rose-500/10 border border-rose-500/30 text-rose-400 text-xs font-bold flex items-center gap-2"><?= Icon::svg('alert-circle', 'w-4 h-4 shrink-0') ?><span><?= htmlspecialchars($error) ?></span></div>
             <?php endif; ?>
 
             <!-- Financial Summary Cards -->
@@ -228,7 +228,7 @@ if ($e_res) {
             <?= CSRF::getField() ?>
             <div class="flex justify-between items-center border-b border-zinc-800 pb-3">
                 <h3 class="font-black text-white text-base">Record New Expense</h3>
-                <button type="button" onclick="document.getElementById('addExpModal').classList.add('hidden')" class="text-zinc-400 hover:text-white">✕</button>
+                <button type="button" onclick="document.getElementById('addExpModal').classList.add('hidden')" aria-label="Close" class="text-zinc-400 hover:text-white p-1"><?= Icon::svg('x', 'w-4 h-4') ?></button>
             </div>
             <div class="space-y-3 text-xs">
                 <div>

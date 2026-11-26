@@ -14,11 +14,14 @@ include 'includes/sidebar.php';
         <header class="sticky top-0 z-40 bg-zinc-950/90 backdrop-blur-xl border-b border-zinc-800/80 px-4 md:px-8 py-3.5">
             <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
                 <div>
-                    <h1 class="text-lg font-black text-white">🏗️ Asset Register</h1>
-                    <p class="text-xs text-zinc-400">Manage capital assets, condition tracking, equipment lifecycle & locations</p>
+                    <h1 class="text-lg font-bold tracking-tight text-white flex items-center gap-2"><?= Icon::svg('building', 'w-5 h-5 text-amber-400') ?> Asset Register</h1>
+                    <p class="text-xs text-zinc-400">Manage capital assets, condition tracking, equipment lifecycle &amp; locations</p>
                 </div>
                 <div class="flex items-center gap-2">
-                    <input type="text" id="searchBox" placeholder="🔍 Search assets..." class="h-10 px-4 w-48 rounded-2xl bg-zinc-900 border border-zinc-800 text-xs text-white placeholder:text-zinc-500 focus:border-amber-500/50 outline-none">
+                    <div class="relative">
+                        <span class="absolute left-3 top-3 text-zinc-500 pointer-events-none"><?= Icon::svg('search', 'w-4 h-4') ?></span>
+                        <input type="text" id="searchBox" placeholder="Search assets..." class="h-10 pl-9 pr-4 w-48 rounded-2xl bg-zinc-900 border border-zinc-800 text-xs text-white placeholder:text-zinc-500 focus:border-amber-500/50 outline-none">
+                    </div>
                     <select id="filterCategory" onchange="loadAssets()" class="h-10 px-3 rounded-2xl bg-zinc-900 border border-zinc-800 text-xs text-white outline-none">
                         <option value="0">All Categories</option>
                     </select>
@@ -49,7 +52,7 @@ include 'includes/sidebar.php';
         <div class="bg-zinc-900 border border-zinc-800 rounded-3xl w-full max-w-2xl max-h-[90vh] overflow-y-auto no-scrollbar shadow-2xl">
             <div class="p-5 border-b border-zinc-800 flex items-center justify-between">
                 <h2 id="modalTitle" class="text-sm font-black text-white">Register New Asset</h2>
-                <button onclick="closeAssetModal()" class="text-zinc-400 hover:text-white text-lg">✕</button>
+                <button onclick="closeAssetModal()" class="text-zinc-400 hover:text-white" aria-label="Close modal"><?= Icon::svg('x', 'w-4 h-4') ?></button>
             </div>
             <form id="assetForm" class="p-5 space-y-4" onsubmit="saveAsset(event)">
                 <input type="hidden" name="csrf_token" value="<?php echo $csrfToken; ?>">
@@ -161,7 +164,7 @@ include 'includes/sidebar.php';
                     <textarea name="notes" id="fNotes" rows="2" class="w-full px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white outline-none resize-none"></textarea>
                 </div>
 
-                <button type="submit" class="w-full h-11 rounded-2xl bg-amber-500 text-zinc-950 font-black text-xs shadow-lg shadow-amber-500/20">💾 Save Asset Record</button>
+                <button type="submit" class="w-full h-11 rounded-2xl bg-amber-500 text-zinc-950 font-black text-xs shadow-lg shadow-amber-500/20 inline-flex items-center justify-center gap-2"><?= Icon::svg('check', 'w-4 h-4') ?> Save Asset Record</button>
             </form>
         </div>
     </div>
@@ -171,16 +174,16 @@ include 'includes/sidebar.php';
         <div class="bg-zinc-900 border border-zinc-800 rounded-3xl w-full max-w-sm p-6 text-center space-y-4 shadow-2xl">
             <div class="flex items-center justify-between">
                 <h3 id="qrModalTitle" class="text-sm font-black text-white">Asset Label & QR Tag</h3>
-                <button onclick="closeQRModal()" class="text-zinc-400 hover:text-white text-lg">✕</button>
+                <button onclick="closeQRModal()" aria-label="Close" class="text-zinc-400 hover:text-white p-1"><?= Icon::svg('x', 'w-4 h-4') ?></button>
             </div>
             <div class="bg-white p-4 rounded-2xl inline-block shadow-inner">
-                <img id="qrModalImg" src="" alt="Asset QR Code" class="w-44 h-44 mx-auto">
+                <img id="qrModalImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Asset QR Code" class="w-44 h-44 mx-auto">
             </div>
             <div class="space-y-1">
                 <div id="qrTokenText" class="text-[11px] text-amber-400 font-mono font-bold"></div>
                 <div id="assetCodeText" class="text-xs text-zinc-300 font-bold"></div>
             </div>
-            <button onclick="window.print()" class="w-full h-10 rounded-xl bg-zinc-800 text-white font-bold text-xs hover:bg-zinc-700">🖨️ Print Asset Tag</button>
+            <button onclick="window.print()" class="w-full h-10 rounded-xl bg-zinc-800 text-white font-bold text-xs hover:bg-zinc-700 inline-flex items-center justify-center gap-2"><?= Icon::svg('printer', 'w-4 h-4') ?> Print Asset Tag</button>
         </div>
     </div>
 
@@ -189,6 +192,10 @@ include 'includes/sidebar.php';
         const INV_API = '../api/inventory.php';
         const CSRF = '<?php echo $csrfToken; ?>';
         let assetCategories = [], suppliers = [];
+
+        function escAsset(s) {
+            return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+        }
 
         async function loadDropdowns() {
             const [cRes, sRes] = await Promise.all([
@@ -202,9 +209,9 @@ include 'includes/sidebar.php';
             const fSup = document.getElementById('fSupplier');
             const filterCat = document.getElementById('filterCategory');
 
-            fCat.innerHTML = '<option value="0">— Select —</option>' + assetCategories.map(c=>`<option value="${c.id}">${c.icon} ${c.name}</option>`).join('');
-            fSup.innerHTML = '<option value="0">— None —</option>' + suppliers.map(s=>`<option value="${s.id}">${s.company_name}</option>`).join('');
-            filterCat.innerHTML = '<option value="0">All Categories</option>' + assetCategories.map(c=>`<option value="${c.id}">${c.icon} ${c.name}</option>`).join('');
+            fCat.innerHTML = '<option value="0">— Select —</option>' + assetCategories.map(c=>`<option value="${c.id}">${escAsset(c.name)}</option>`).join('');
+            fSup.innerHTML = '<option value="0">— None —</option>' + suppliers.map(s=>`<option value="${s.id}">${escAsset(s.company_name)}</option>`).join('');
+            filterCat.innerHTML = '<option value="0">All Categories</option>' + assetCategories.map(c=>`<option value="${c.id}">${escAsset(c.name)}</option>`).join('');
         }
 
         async function loadAssets() {
@@ -220,7 +227,7 @@ include 'includes/sidebar.php';
         function renderAssets(assets) {
             const grid = document.getElementById('assetsGrid');
             if (assets.length === 0) {
-                grid.innerHTML = '<div class="col-span-full text-center py-12"><div class="text-4xl mb-3">🏗️</div><div class="text-zinc-500 text-sm">No assets found</div><button onclick="openAssetModal()" class="mt-3 px-4 py-2 rounded-xl bg-amber-500 text-zinc-950 font-bold text-xs">+ Register First Asset</button></div>';
+                grid.innerHTML = `<div class="col-span-full text-center py-12 space-y-2"><div class="w-12 h-12 mx-auto rounded-2xl bg-zinc-800/80 text-zinc-400 flex items-center justify-center">${RMSIcon.svg('building', 'w-6 h-6')}</div><div class="text-zinc-400 text-sm font-semibold">No assets found</div><button onclick="openAssetModal()" class="mt-2 px-4 py-2 rounded-xl bg-amber-500 text-zinc-950 font-bold text-xs">+ Register First Asset</button></div>`;
                 return;
             }
 
@@ -228,38 +235,38 @@ include 'includes/sidebar.php';
                 const cost = parseFloat(a.purchase_cost||0);
                 const bookVal = parseFloat(a.current_value||cost);
                 const status = a.status || 'available';
-                const statusColors = {available:'emerald', in_use:'blue', maintenance:'amber', repair:'orange', retired:'zinc', disposed:'rose', lost:'red'};
+                const statusColors = {available:'emerald', in_use:'sky', maintenance:'amber', repair:'orange', retired:'zinc', disposed:'rose', lost:'red'};
                 const sc = statusColors[status] || 'zinc';
 
                 return `
-                    <div class="bg-zinc-900/90 border border-zinc-800 rounded-3xl p-4 space-y-3 hover:border-amber-500/30 transition-all cursor-pointer shadow-lg" onclick="editAsset(${a.id})">
+                    <div class="bg-zinc-900/90 border border-zinc-800 rounded-3xl p-4 space-y-3 hover:border-amber-500/30 transition-colors cursor-pointer shadow-lg" onclick="editAsset(${Number(a.id)})">
                         <div class="flex items-start justify-between">
                             <div>
-                                <span class="text-[10px] text-amber-400 font-mono font-bold">${a.asset_code}</span>
-                                <div class="text-sm font-black text-white leading-tight">${a.name}</div>
-                                <div class="text-[10px] text-zinc-500 mt-0.5">${a.category_icon||'🏗️'} ${a.category_name||'Uncategorized'} ${a.serial_number ? '· S/N: '+a.serial_number : ''}</div>
+                                <span class="text-[10px] text-amber-400 font-mono font-bold">${escAsset(a.asset_code)}</span>
+                                <div class="text-sm font-bold text-white leading-tight">${escAsset(a.name)}</div>
+                                <div class="text-[10px] text-zinc-400 mt-0.5 inline-flex items-center gap-1">${RMSIcon.fromLegacy(a.category_icon, 'w-3 h-3 text-amber-400', 'building')} ${escAsset(a.category_name||'Uncategorized')} ${a.serial_number ? '· S/N: '+escAsset(a.serial_number) : ''}</div>
                             </div>
-                            <span class="px-2 py-0.5 rounded-full bg-${sc}-500/10 border border-${sc}-500/30 text-${sc}-400 text-[9px] font-black uppercase">${status.replace('_',' ')}</span>
+                            <span class="px-2 py-0.5 rounded-full bg-${sc}-500/10 border border-${sc}-500/30 text-${sc}-400 text-[9px] font-bold uppercase">${escAsset(status.replace('_',' '))}</span>
                         </div>
 
                         <div class="bg-zinc-950 p-2.5 rounded-2xl border border-zinc-800/80 space-y-1 text-xs">
                             <div class="flex justify-between text-zinc-400">
-                                <span>Purchase Cost:</span>
-                                <span class="font-bold text-white">Rs.${cost.toLocaleString()}</span>
+                                <span>Purchase Cost</span>
+                                <span class="font-bold text-white font-mono tabular-nums">Rs.${cost.toLocaleString()}</span>
                             </div>
                             <div class="flex justify-between text-zinc-400">
-                                <span>Net Book Value:</span>
-                                <span class="font-black text-amber-400">Rs.${bookVal.toLocaleString()}</span>
+                                <span>Net Book Value</span>
+                                <span class="font-bold text-amber-400 font-mono tabular-nums">Rs.${bookVal.toLocaleString()}</span>
                             </div>
                             <div class="flex justify-between text-[10px] text-zinc-500 pt-1 border-t border-zinc-800">
-                                <span>📍 ${a.assigned_location||'Unassigned'}</span>
-                                <span>Condition: <strong class="text-zinc-300">${a.condition||'good'}</strong></span>
+                                <span class="inline-flex items-center gap-1">${RMSIcon.svg('map-pin', 'w-3 h-3')} ${escAsset(a.assigned_location||'Unassigned')}</span>
+                                <span>Condition: <strong class="text-zinc-300">${escAsset(a.condition||'good')}</strong></span>
                             </div>
                         </div>
 
                         <div class="flex gap-1.5 pt-1">
-                            <button onclick="event.stopPropagation();showQRModal('${a.qr_token||''}','${a.asset_code}','${a.name.replace(/'/g,"\\'")}')" class="h-8 px-3 rounded-xl bg-zinc-950 border border-zinc-800 text-[10px] font-bold text-amber-400 hover:border-amber-500/40">📱 Tag QR</button>
-                            <button onclick="event.stopPropagation();deleteAsset(${a.id})" class="h-8 px-3 rounded-xl bg-zinc-950 border border-zinc-800 text-[10px] font-bold text-rose-400 hover:border-rose-500/40">🗑️ Dispose</button>
+                            <button onclick="event.stopPropagation();showQRModal('${escAsset(a.qr_token||'')}','${escAsset(a.asset_code)}','${escAsset((a.name||'').replace(/'/g,''))}')" class="h-8 px-3 rounded-xl bg-zinc-950 border border-zinc-800 text-[10px] font-semibold text-amber-400 hover:border-amber-500/40 inline-flex items-center gap-1">${RMSIcon.svg('scan', 'w-3 h-3')} Tag QR</button>
+                            <button onclick="event.stopPropagation();deleteAsset(${Number(a.id)})" class="h-8 px-3 rounded-xl bg-zinc-950 border border-zinc-800 text-[10px] font-semibold text-rose-400 hover:border-rose-500/40 inline-flex items-center gap-1">${RMSIcon.svg('trash', 'w-3 h-3')} Dispose</button>
                         </div>
                     </div>
                 `;

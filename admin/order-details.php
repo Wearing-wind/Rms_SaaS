@@ -48,6 +48,8 @@ $items_stmt->close();
     <meta name="theme-color" content="#09090b">
     <title>Order #<?php echo $order_id; ?> Details - QR Cafe</title>
     <link rel="manifest" href="../manifest.json">
+    <link rel="stylesheet" href="../css/elevation.css">
+    <script src="../js/icons.js"></script>
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
       tailwind.config = {
@@ -58,13 +60,17 @@ $items_stmt->close();
                 500: '#f59e0b',
                 600: '#d97706',
               }
+            },
+            fontFamily: {
+              sans: ['-apple-system', 'BlinkMacSystemFont', '"SF Pro Text"', 'system-ui', 'sans-serif'],
+              mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace']
             }
           }
         }
       }
     </script>
     <style>
-        body { overscroll-behavior-y: contain; -webkit-tap-highlight-color: transparent; }
+        body { overscroll-behavior-y: contain; -webkit-tap-highlight-color: transparent; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif; }
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     </style>
@@ -78,14 +84,14 @@ $items_stmt->close();
     <div class="md:pl-64 min-h-screen pb-24 md:pb-8">
 
         <!-- Header -->
-        <header class="sticky top-0 z-40 bg-zinc-950/90 backdrop-blur-xl border-b border-zinc-800/80 px-4 md:px-8 py-4">
+        <header class="sticky top-0 z-40 bg-zinc-950/85 backdrop-blur-xl border-b border-zinc-800/80 px-4 md:px-8 py-4">
             <div class="max-w-7xl mx-auto flex items-center justify-between gap-2">
                 <div class="flex items-center gap-3">
-                    <a href="orders.php" class="text-amber-400 font-extrabold text-xs">← Back</a>
-                    <h1 class="text-base md:text-xl font-black text-white">Order #<?php echo $order_id; ?> Details</h1>
+                    <a href="orders.php" class="text-amber-400 font-semibold text-xs inline-flex items-center gap-1 hover:text-amber-300"><?= Icon::svg('arrow-left', 'w-3.5 h-3.5') ?> Back</a>
+                    <h1 class="text-base md:text-xl font-bold text-white font-mono tabular-nums">Order #<?php echo $order_id; ?> Details</h1>
                 </div>
-                <span class="px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 font-black text-xs">
-                    📍 Table <?php echo htmlspecialchars($order['table_number']); ?>
+                <span class="px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 font-bold text-xs inline-flex items-center gap-1.5">
+                    <?= Icon::svg('map-pin', 'w-3.5 h-3.5') ?> Table <?php echo htmlspecialchars($order['table_number']); ?>
                 </span>
             </div>
         </header>
@@ -96,12 +102,12 @@ $items_stmt->close();
             <section class="bg-zinc-900/90 border border-zinc-800 rounded-3xl p-5 shadow-xl space-y-4">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-zinc-800">
                     <div>
-                        <div class="text-xs text-zinc-400 font-bold">Placed Time</div>
-                        <div class="text-sm font-extrabold text-white"><?php echo htmlspecialchars($order['created_at']); ?></div>
+                        <div class="text-xs text-zinc-400 font-semibold">Placed Time</div>
+                        <div class="text-sm font-bold text-white"><?php echo htmlspecialchars($order['created_at']); ?></div>
                     </div>
                     <div>
-                        <div class="text-xs text-zinc-400 font-bold">Current Status</div>
-                        <span id="currentStatusBadge" class="px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 font-black text-xs uppercase inline-block mt-0.5">
+                        <div class="text-xs text-zinc-400 font-semibold">Current Status</div>
+                        <span id="currentStatusBadge" class="px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 font-bold text-xs uppercase inline-block mt-0.5">
                             <?php echo htmlspecialchars($order['status']); ?>
                         </span>
                     </div>
@@ -109,44 +115,44 @@ $items_stmt->close();
 
                 <!-- Update Status Buttons -->
                 <div>
-                    <h4 class="text-xs font-extrabold text-zinc-400 uppercase tracking-wider mb-2">Update Order Status</h4>
+                    <h4 class="text-xs font-bold text-zinc-400 uppercase tracking-wider mb-2">Update Order Status</h4>
                     <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                        <button onclick="changeOrderStatus(<?php echo $order_id; ?>, 'new')" class="h-11 rounded-2xl bg-zinc-950 border border-zinc-800 text-zinc-300 font-bold text-xs hover:border-amber-500 active:scale-95">🆕 New</button>
-                        <button onclick="changeOrderStatus(<?php echo $order_id; ?>, 'preparing')" class="h-11 rounded-2xl bg-amber-500 text-zinc-950 font-black text-xs active:scale-95 shadow-md">🔥 In Prep</button>
-                        <button onclick="changeOrderStatus(<?php echo $order_id; ?>, 'ready')" class="h-11 rounded-2xl bg-emerald-500 text-zinc-950 font-black text-xs active:scale-95 shadow-md">✅ Ready</button>
-                        <button onclick="changeOrderStatus(<?php echo $order_id; ?>, 'completed')" class="h-11 rounded-2xl bg-gradient-to-r from-amber-500 to-amber-600 text-zinc-950 font-black text-xs active:scale-95 shadow-md">✔ Served</button>
+                        <button onclick="changeOrderStatus(<?php echo $order_id; ?>, 'new')" class="h-11 rounded-2xl bg-zinc-950 border border-zinc-800 text-zinc-300 font-semibold text-xs hover:border-amber-500 active:scale-95 inline-flex items-center justify-center gap-1.5"><?= Icon::svg('spark', 'w-3.5 h-3.5 text-sky-400') ?> New</button>
+                        <button onclick="changeOrderStatus(<?php echo $order_id; ?>, 'preparing')" class="h-11 rounded-2xl bg-amber-500 text-zinc-950 font-bold text-xs active:scale-95 shadow-md inline-flex items-center justify-center gap-1.5"><?= Icon::svg('flame', 'w-3.5 h-3.5') ?> In Prep</button>
+                        <button onclick="changeOrderStatus(<?php echo $order_id; ?>, 'ready')" class="h-11 rounded-2xl bg-emerald-500 text-zinc-950 font-bold text-xs active:scale-95 shadow-md inline-flex items-center justify-center gap-1.5"><?= Icon::svg('check-circle', 'w-3.5 h-3.5') ?> Ready</button>
+                        <button onclick="changeOrderStatus(<?php echo $order_id; ?>, 'completed')" class="h-11 rounded-2xl bg-gradient-to-r from-amber-500 to-amber-600 text-zinc-950 font-bold text-xs active:scale-95 shadow-md inline-flex items-center justify-center gap-1.5"><?= Icon::svg('check', 'w-3.5 h-3.5') ?> Served</button>
                     </div>
                 </div>
             </section>
 
             <!-- Order Items Breakdown List -->
             <section class="bg-zinc-900/90 border border-zinc-800 rounded-3xl p-5 shadow-xl space-y-4">
-                <h3 class="text-base font-black text-white flex items-center gap-2">
-                    <span>🍽️</span> Ordered Items Breakdown
+                <h3 class="text-base font-bold text-white flex items-center gap-2">
+                    <span class="text-amber-400 inline-flex items-center"><?= Icon::svg('utensils', 'w-4 h-4') ?></span> Ordered Items Breakdown
                 </h3>
 
                 <div class="space-y-3">
                     <?php foreach ($order_items as $item): ?>
                         <div class="bg-zinc-950/70 border border-zinc-800/60 rounded-2xl p-3.5 flex justify-between items-center">
                             <div class="flex items-center gap-3">
-                                <div class="w-10 h-10 rounded-xl bg-zinc-900 border border-zinc-800 flex items-center justify-center text-lg">
-                                    🍽️
+                                <div class="w-10 h-10 rounded-xl bg-zinc-900 border border-zinc-800 text-amber-400 flex items-center justify-center">
+                                    <?= Icon::svg('utensils', 'w-4 h-4') ?>
                                 </div>
                                 <div>
-                                    <div class="font-black text-sm text-white"><?php echo htmlspecialchars($item['item_name']); ?></div>
-                                    <div class="text-xs text-zinc-400">Rs. <?php echo number_format($item['price'], 0); ?> x <?php echo $item['quantity']; ?></div>
+                                    <div class="font-bold text-sm text-white"><?php echo htmlspecialchars($item['item_name']); ?></div>
+                                    <div class="text-xs text-zinc-400 tabular-nums">Rs. <?php echo number_format($item['price'], 0); ?> x <?php echo $item['quantity']; ?></div>
                                 </div>
                             </div>
-                            <div class="font-black text-sm text-amber-400">
+                            <div class="font-bold text-sm text-amber-400 font-mono tabular-nums">
                                 Rs. <?php echo number_format($item['price'] * $item['quantity'], 0); ?>
                             </div>
                         </div>
                     <?php endforeach; ?>
                 </div>
 
-                <div class="pt-4 border-t border-zinc-800 flex justify-between items-center text-base font-black">
-                    <span class="text-zinc-400">Total Order Amount:</span>
-                    <span class="text-amber-400 text-xl">Rs. <?php echo number_format($calculated_total, 2); ?></span>
+                <div class="pt-4 border-t border-zinc-800 flex justify-between items-center text-base font-bold">
+                    <span class="text-zinc-400">Total Order Amount</span>
+                    <span class="text-amber-400 text-xl font-mono tabular-nums">Rs. <?php echo number_format($calculated_total, 2); ?></span>
                 </div>
             </section>
 
@@ -154,21 +160,21 @@ $items_stmt->close();
     </div>
 
     <!-- Mobile Bottom Navigation Bar (Hidden on md: desktop) -->
-    <nav class="md:hidden fixed bottom-0 left-0 right-0 z-40 max-w-md mx-auto bg-zinc-950/95 backdrop-blur-xl border-t border-zinc-800/80 flex justify-around items-center h-16 rounded-t-2xl px-2">
-        <a href="index.php" class="flex flex-col items-center gap-0.5 text-zinc-400 font-bold text-[10px]">
-            <span class="text-lg">📊</span>
+    <nav class="md:hidden fixed bottom-0 left-0 right-0 z-40 max-w-md mx-auto bg-zinc-950/90 backdrop-blur-xl border-t border-zinc-800/80 flex justify-around items-center h-16 rounded-t-2xl px-2">
+        <a href="index.php" class="flex flex-col items-center gap-1 text-zinc-400 font-semibold text-[10px]">
+            <?= Icon::svg('chart', 'w-5 h-5') ?>
             <span>Summary</span>
         </a>
-        <a href="orders.php" class="flex flex-col items-center gap-0.5 text-amber-500 font-extrabold text-[10px]">
-            <span class="text-lg">📋</span>
+        <a href="orders.php" class="flex flex-col items-center gap-1 text-amber-500 font-bold text-[10px]">
+            <?= Icon::svg('clipboard-list', 'w-5 h-5') ?>
             <span>Orders</span>
         </a>
-        <a href="menu-items.php" class="flex flex-col items-center gap-0.5 text-zinc-400 font-bold text-[10px]">
-            <span class="text-lg">🍔</span>
+        <a href="menu-items.php" class="flex flex-col items-center gap-1 text-zinc-400 font-semibold text-[10px]">
+            <?= Icon::svg('utensils', 'w-5 h-5') ?>
             <span>Items</span>
         </a>
-        <a href="tables.php" class="flex flex-col items-center gap-0.5 text-zinc-400 font-bold text-[10px]">
-            <span class="text-lg">📍</span>
+        <a href="tables.php" class="flex flex-col items-center gap-1 text-zinc-400 font-semibold text-[10px]">
+            <?= Icon::svg('map-pin', 'w-5 h-5') ?>
             <span>Tables</span>
         </a>
     </nav>

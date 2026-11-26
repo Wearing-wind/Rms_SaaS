@@ -109,14 +109,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         exit;
                     }
 
-                    // Check first-time setup status
-                    $tCheck = $conn->query("SELECT COUNT(*) as cnt FROM tables WHERE restaurant_id = " . (int)$_SESSION['restaurant_id']);
-                    $tableCount = 0;
-                    if ($tCheck && $tr = $tCheck->fetch_assoc()) $tableCount = (int)$tr['cnt'];
+                    // Check first-time setup status (only redirect users authorized to run setup)
+                    if (AuthorizationService::hasPermission('settings.manage') || AuthorizationService::hasPermission('tables.manage')) {
+                        $tCheck = $conn->query("SELECT COUNT(*) as cnt FROM tables WHERE restaurant_id = " . (int)$_SESSION['restaurant_id']);
+                        $tableCount = 0;
+                        if ($tCheck && $tr = $tCheck->fetch_assoc()) $tableCount = (int)$tr['cnt'];
 
-                    if ($tableCount == 0) {
-                        header('Location: setup-wizard.php');
-                        exit;
+                        if ($tableCount == 0) {
+                            header('Location: setup-wizard.php');
+                            exit;
+                        }
                     }
 
                     header('Location: index.php');

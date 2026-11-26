@@ -118,37 +118,37 @@ $tx_stmt->close();
                 <h1 class="text-lg md:text-xl font-black text-white">Billing &amp; Sales Dashboard</h1>
                 <p class="text-xs text-zinc-400">Authoritative Financial Metrics, Daily Sales, Payment Gateways &amp; Ledger</p>
             </div>
-            <a href="tables.php" class="px-4 py-2 rounded-xl bg-amber-500 text-zinc-950 font-black text-xs active:scale-95 shadow-lg shadow-amber-500/20">
-                ⚡ Floor &amp; Tables Billing →
+            <a href="tables.php" class="px-4 py-2 rounded-xl bg-amber-500 text-zinc-950 font-black text-xs active:scale-95 shadow-lg shadow-amber-500/20 inline-flex items-center gap-1.5">
+                <?= Icon::svg('zap', 'w-3.5 h-3.5') ?> Floor &amp; Tables Billing &rarr;
             </a>
         </header>
 
         <main class="max-w-7xl mx-auto px-4 md:px-8 pt-6 space-y-6">
             
             <!-- 1. KPI CARDS GRID -->
-            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3">
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3 tabular-nums">
                 <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-3.5 space-y-1">
-                    <span class="text-xs font-bold text-zinc-400">💰 Today Sales</span>
+                    <span class="text-xs font-bold text-zinc-400 flex items-center gap-1.5"><?= Icon::svg('dollar-sign', 'w-3.5 h-3.5 text-emerald-400') ?> Today Sales</span>
                     <div class="text-lg font-black text-emerald-400">Rs. <?= number_format($stats['today_sales'], 2) ?></div>
                 </div>
                 <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-3.5 space-y-1">
-                    <span class="text-xs font-bold text-zinc-400">💵 Cash Sales</span>
+                    <span class="text-xs font-bold text-zinc-400 flex items-center gap-1.5"><?= Icon::svg('banknote', 'w-3.5 h-3.5 text-amber-400') ?> Cash Sales</span>
                     <div class="text-lg font-black text-amber-400">Rs. <?= number_format($stats['cash_sales'], 2) ?></div>
                 </div>
                 <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-3.5 space-y-1">
-                    <span class="text-xs font-bold text-zinc-400">💳 Card Sales</span>
+                    <span class="text-xs font-bold text-zinc-400 flex items-center gap-1.5"><?= Icon::svg('credit-card', 'w-3.5 h-3.5 text-blue-400') ?> Card Sales</span>
                     <div class="text-lg font-black text-blue-400">Rs. <?= number_format($stats['card_sales'], 2) ?></div>
                 </div>
                 <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-3.5 space-y-1">
-                    <span class="text-xs font-bold text-zinc-400">📱 Digital QR</span>
-                    <div class="text-lg font-black text-purple-400">Rs. <?= number_format($stats['digital_sales'], 2) ?></div>
+                    <span class="text-xs font-bold text-zinc-400 flex items-center gap-1.5"><?= Icon::svg('qr-code', 'w-3.5 h-3.5 text-amber-400') ?> Digital QR</span>
+                    <div class="text-lg font-black text-amber-400">Rs. <?= number_format($stats['digital_sales'], 2) ?></div>
                 </div>
                 <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-3.5 space-y-1">
-                    <span class="text-xs font-bold text-zinc-400">⏳ Outstanding</span>
+                    <span class="text-xs font-bold text-zinc-400 flex items-center gap-1.5"><?= Icon::svg('clock', 'w-3.5 h-3.5 text-rose-400') ?> Outstanding</span>
                     <div class="text-lg font-black text-rose-400">Rs. <?= number_format($stats['outstanding'], 2) ?></div>
                 </div>
                 <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-3.5 space-y-1">
-                    <span class="text-xs font-bold text-zinc-400">🎁 NCR Waivers</span>
+                    <span class="text-xs font-bold text-zinc-400 flex items-center gap-1.5"><?= Icon::svg('gift', 'w-3.5 h-3.5 text-amber-400') ?> NCR Waivers</span>
                     <div class="text-lg font-black text-amber-400">Rs. <?= number_format($stats['total_ncr'], 2) ?></div>
                 </div>
             </div>

@@ -148,17 +148,19 @@ $paymentMethodLabel = $methodLabel[strtolower($paymentMethod)] ?? $paymentMethod
     <link rel="apple-touch-icon" href="images/icon-180.png">
     <link rel="icon" type="image/png" href="images/favicon.png">
     <link rel="stylesheet" href="css/modern.css">
+    <link rel="stylesheet" href="css/elevation.css">
     <script src="js/pwa-app.js" defer></script>
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif; }
         @media print {
             .no-print { display: none !important; }
             body { background: white !important; }
             .receipt-container { box-shadow: none !important; border: none !important; max-width: 100% !important; }
             .thermal { width: 80mm; max-width: 80mm; padding: 10px; }
         }
-        .thermal-receipt { width: 80mm; max-width: 320px; margin: 0 auto; font-family: 'Courier New', monospace; font-size: 11px; line-height: 1.4; }
-        .receipt-container { max-width: 400px; margin: 20px auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
+        .thermal-receipt { width: 80mm; max-width: 320px; margin: 0 auto; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; line-height: 1.4; }
+        .receipt-container { max-width: 400px; margin: 20px auto; background: white; padding: 20px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); font-variant-numeric: tabular-nums; }
         .divider { border-top: 1px dashed #ccc; margin: 8px 0; }
         .thick-divider { border-top: 2px solid #333; margin: 8px 0; }
         .text-center { text-align: center; }
@@ -169,14 +171,18 @@ $paymentMethodLabel = $methodLabel[strtolower($paymentMethod)] ?? $paymentMethod
         .logo { width: 60px; height: 60px; margin: 0 auto 10px; object-fit: contain; }
     </style>
 </head>
-<body class="bg-gray-100 min-h-screen py-8 px-4">
+<body class="bg-zinc-950 min-h-screen py-8 px-4 text-zinc-900">
 
     <!-- Print Button (hidden on print) -->
-    <div class="no-print text-center mb-4">
-        <button onclick="window.print()" class="bg-blue-600 text-white px-6 py-3 rounded-lg font-bold hover:bg-blue-700 transition-colors">
-            🖨️ Print Receipt
+    <div class="no-print max-w-[400px] mx-auto flex items-center justify-between gap-3 mb-4">
+        <a href="admin/tables.php" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-zinc-300 hover:text-white text-xs font-semibold transition-colors">
+            <?= Icon::svg('arrow-left', 'w-3.5 h-3.5') ?>
+            <span>Back to Tables</span>
+        </a>
+        <button onclick="window.print()" class="inline-flex items-center gap-2 bg-amber-500 hover:bg-amber-400 text-zinc-950 px-5 py-2.5 rounded-xl font-bold text-xs transition-colors shadow-lg shadow-amber-500/20">
+            <?= Icon::svg('printer', 'w-4 h-4') ?>
+            <span>Print Receipt</span>
         </button>
-        <a href="admin/tables.php" class="no-print ml-4 text-blue-600 hover:underline">← Back to Tables</a>
     </div>
 
     <!-- Standard A4 Receipt -->

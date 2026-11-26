@@ -1,50 +1,81 @@
 /**
  * css/elevation.css
- * RMS SaaS Design Elevation System
- * Inspired by Skiper UI, Motion Primitives, and React Bits.
- * Enterprise-grade micro-interactions, tactile states, and modern data-display primitives.
+ * RMS SaaS Design Elevation & Fluid Interaction System
+ * Apple-calibrated motion curves, translucent chrome, browser surface theming, and accessibility.
  */
 
 :root {
-  /* Design Tokens - Modern Neutral SaaS Slate */
-  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  
+  /* Native System Typography with Optical Sizing & Tabular Telemetry */
+  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace;
+
   --elevation-surface-0: #090a0f;
   --elevation-surface-1: #11131a;
   --elevation-surface-2: #181b24;
   --elevation-surface-3: #222634;
-  
-  --elevation-border-subtle: rgba(255, 255, 255, 0.07);
-  --elevation-border-focus: rgba(245, 158, 11, 0.55);
-  
+
+  --elevation-border-subtle: rgba(255, 255, 255, 0.08);
+  --elevation-border-focus: rgba(245, 158, 11, 0.6);
+
   --elevation-amber-accent: #f59e0b;
-  --elevation-amber-glow: rgba(245, 158, 11, 0.18);
+  --elevation-amber-glow: rgba(245, 158, 11, 0.16);
   --elevation-emerald-accent: #10b981;
   --elevation-rose-accent: #f43f5e;
-  --elevation-indigo-accent: #6366f1;
-  
-  /* Easing curves matching Motion Primitives */
-  --ease-spring: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+
+  /* Critically-damped fluid curves (zero artificial overshoot on static UI) */
+  --ease-fluid: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
 }
 
+/* Browser Surface Theming */
+html {
+  color-scheme: dark;
+  caret-color: var(--elevation-amber-accent);
+}
+
+::selection {
+  background: rgba(245, 158, 11, 0.28);
+  color: #ffffff;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle Native Scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+
 /* ==========================================================================
-   1. Tactile Clicks & Interactive Micro-Interactions (Skiper UI)
+   1. Immediate Tactile Response & Micro-Interactions
    ========================================================================== */
 
-/* Universal tactile press feel */
 .tactile-btn,
 button.btn-primary,
 button.btn-secondary,
 .interactive-card,
 .menu-item-card,
 .action-pill {
-  transition: transform 0.16s var(--ease-out-expo), 
-              box-shadow 0.2s var(--ease-out-expo), 
-              background-color 0.15s ease, 
+  transition: transform 0.16s var(--ease-fluid),
+              box-shadow 0.2s var(--ease-out-expo),
+              background-color 0.15s ease,
               border-color 0.15s ease;
-  will-change: transform;
 }
 
 .tactile-btn:hover,
@@ -56,7 +87,8 @@ button.btn-primary:hover,
 .tactile-btn:active,
 button:active:not(:disabled),
 .active-press:active {
-  transform: scale(0.975) translateY(0) !important;
+  transform: scale(0.97) translateY(0) !important;
+  transition: transform 100ms ease-out !important;
 }
 
 /* Accessible focus ring */
@@ -70,13 +102,13 @@ textarea:focus-visible {
 }
 
 /* ==========================================================================
-   2. Motion Primitives: Fluid Easing Modals, Drawers & Popups
+   2. Fluid Easing Modals, Drawers & Materialization
    ========================================================================== */
 
 @keyframes motionEntranceScale {
   0% {
     opacity: 0;
-    transform: scale(0.94) translateY(8px);
+    transform: scale(0.96) translateY(6px);
   }
   100% {
     opacity: 1;
@@ -87,7 +119,7 @@ textarea:focus-visible {
 @keyframes motionDrawerSlideUp {
   0% {
     opacity: 0;
-    transform: translateY(100%);
+    transform: translateY(24px);
   }
   100% {
     opacity: 1;
@@ -101,35 +133,31 @@ textarea:focus-visible {
 }
 
 .motion-modal-animate {
-  animation: motionEntranceScale 0.28s var(--ease-out-expo) forwards;
+  animation: motionEntranceScale 0.24s var(--ease-out-expo) forwards;
 }
 
 .motion-drawer-animate {
-  animation: motionDrawerSlideUp 0.32s var(--ease-out-expo) forwards;
+  animation: motionDrawerSlideUp 0.26s var(--ease-out-expo) forwards;
 }
 
 .motion-backdrop-animate {
-  animation: motionFadeIn 0.2s ease forwards;
+  animation: motionFadeIn 0.18s ease forwards;
 }
 
 /* ==========================================================================
-   3. React Bits: Shimmer Skeleton Loaders
+   3. Shimmer Skeleton Loaders
    ========================================================================== */
 
 @keyframes shimmerPulse {
-  0% {
-    background-position: -200% 0;
-  }
-  100% {
-    background-position: 200% 0;
-  }
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
 }
 
 .skeleton-shimmer {
   background: linear-gradient(
     90deg,
     rgba(255, 255, 255, 0.03) 25%,
-    rgba(255, 255, 255, 0.08) 50%,
+    rgba(255, 255, 255, 0.07) 50%,
     rgba(255, 255, 255, 0.03) 75%
   );
   background-size: 200% 100%;
@@ -138,7 +166,7 @@ textarea:focus-visible {
 }
 
 /* ==========================================================================
-   4. Data Displays: Enterprise Tables & Sticky Frosted Headers
+   4. Data Displays: Enterprise Tables & Translucent Sticky Headers
    ========================================================================== */
 
 .table-saas-container {
@@ -153,20 +181,21 @@ textarea:focus-visible {
   border-collapse: separate;
   border-spacing: 0;
   text-align: left;
+  font-variant-numeric: tabular-nums;
 }
 
 .table-saas thead th {
   position: sticky;
   top: 0;
   z-index: 10;
-  background: rgba(17, 19, 26, 0.92);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background: rgba(17, 19, 26, 0.88);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
   font-size: 0.72rem;
   font-weight: 700;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: #94a3b8;
+  color: #a1a1aa;
   padding: 0.875rem 1.25rem;
   border-bottom: 1px solid var(--elevation-border-subtle);
 }
@@ -184,10 +213,10 @@ textarea:focus-visible {
 }
 
 .table-saas td {
-  padding: 1rem 1.25rem;
+  padding: 0.95rem 1.25rem;
   font-size: 0.84rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
-  color: #e2e8f0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  color: #e4e4e7;
 }
 
 .table-saas tbody tr:last-child td {
@@ -195,7 +224,7 @@ textarea:focus-visible {
 }
 
 /* ==========================================================================
-   5. Modern Status Badges & Metric Sparkline Cards
+   5. Status Badges & Translucent Chrome
    ========================================================================== */
 
 .badge-tag {
@@ -206,88 +235,73 @@ textarea:focus-visible {
   border-radius: 9999px;
   font-size: 0.7rem;
   font-weight: 700;
-  letter-spacing: 0.025em;
+  letter-spacing: 0.02em;
   line-height: 1;
 }
 
 .badge-tag-success {
-  background: rgba(16, 185, 129, 0.12);
+  background: rgba(16, 185, 129, 0.14);
   color: #34d399;
   border: 1px solid rgba(16, 185, 129, 0.28);
 }
 
 .badge-tag-warning {
-  background: rgba(245, 158, 11, 0.12);
+  background: rgba(245, 158, 11, 0.14);
   color: #fbbf24;
   border: 1px solid rgba(245, 158, 11, 0.28);
 }
 
 .badge-tag-danger {
-  background: rgba(244, 63, 94, 0.12);
+  background: rgba(244, 63, 94, 0.14);
   color: #fb7185;
   border: 1px solid rgba(244, 63, 94, 0.28);
 }
 
 .badge-tag-info {
-  background: rgba(99, 102, 241, 0.12);
-  color: #818cf8;
-  border: 1px solid rgba(99, 102, 241, 0.28);
+  background: rgba(56, 189, 248, 0.14);
+  color: #38bdf8;
+  border: 1px solid rgba(56, 189, 248, 0.28);
 }
 
 .metric-card-elevated {
   position: relative;
   background: var(--elevation-surface-1);
   border: 1px solid var(--elevation-border-subtle);
-  border-radius: 1.25rem;
+  border-radius: 1rem;
   padding: 1.5rem;
   overflow: hidden;
-  transition: transform 0.2s var(--ease-out-expo), border-color 0.2s ease, box-shadow 0.2s ease;
+  transition: transform 0.2s var(--ease-fluid), border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .metric-card-elevated:hover {
   transform: translateY(-2px);
-  border-color: rgba(255, 255, 255, 0.12);
-  box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.5);
-}
-
-.metric-card-elevated::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 2px;
-  background: linear-gradient(90deg, transparent, var(--elevation-amber-accent), transparent);
-  opacity: 0;
-  transition: opacity 0.3s ease;
-}
-
-.metric-card-elevated:hover::after {
-  opacity: 1;
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow: 0 12px 28px -10px rgba(0, 0, 0, 0.55);
 }
 
 /* Subtle Frosted Navigation Header */
 .frosted-header {
-  background: rgba(9, 10, 15, 0.88);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: rgba(9, 10, 15, 0.78);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
   border-bottom: 1px solid var(--elevation-border-subtle);
+  box-shadow: inset 0 -1px 0 0 rgba(255, 255, 255, 0.04);
 }
 
 /* ==========================================================================
-   6. React Bits & Skiper UI: Spotlight Cards & Interactive Bento Grids
+   6. Spotlight Cards & Media Containers
    ========================================================================== */
 
 .spotlight-card {
   position: relative;
-  background: rgba(17, 19, 26, 0.85);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 1.5rem;
+  background: rgba(17, 19, 26, 0.88);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 1rem;
   overflow: hidden;
-  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.08), 0 10px 30px -10px rgba(0, 0, 0, 0.5);
-  transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.25s var(--ease-out-expo);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.07), 0 12px 30px -10px rgba(0, 0, 0, 0.55);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.22s var(--ease-fluid);
 }
 
 .spotlight-card::before {
@@ -295,12 +309,12 @@ textarea:focus-visible {
   position: absolute;
   inset: 0;
   background: radial-gradient(
-    650px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
-    rgba(245, 158, 11, 0.14),
+    600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(245, 158, 11, 0.11),
     transparent 45%
   );
   opacity: 0;
-  transition: opacity 0.4s ease;
+  transition: opacity 0.35s ease;
   pointer-events: none;
   z-index: 1;
 }
@@ -310,16 +324,15 @@ textarea:focus-visible {
 }
 
 .spotlight-card:hover {
-  border-color: rgba(245, 158, 11, 0.35);
-  transform: translateY(-3px);
-  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.15), 0 24px 48px -12px rgba(0, 0, 0, 0.7);
+  border-color: rgba(245, 158, 11, 0.32);
+  transform: translateY(-2px);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.12), 0 20px 44px -12px rgba(0, 0, 0, 0.72);
 }
 
-/* Photography container with Motion Primitives zoom reveal */
 .bento-image-wrap {
   position: relative;
   overflow: hidden;
-  border-radius: 1.25rem;
+  border-radius: 0.875rem;
   background-color: #0c0d12;
 }
 
@@ -327,11 +340,11 @@ textarea:focus-visible {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), filter 0.6s ease;
+  transition: transform 0.5s var(--ease-fluid);
 }
 
 .spotlight-card:hover .bento-image-wrap img {
-  transform: scale(1.05);
+  transform: scale(1.04);
 }
 
 .bento-overlay {
@@ -339,4 +352,45 @@ textarea:focus-visible {
   inset: 0;
   background: linear-gradient(180deg, rgba(9, 10, 15, 0.1) 0%, rgba(9, 10, 15, 0.88) 100%);
   pointer-events: none;
+}
+
+/* ==========================================================================
+   7. Accessibility Media Queries (Reduced Motion, Transparency & Contrast)
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .tactile-btn,
+  button,
+  .spotlight-card,
+  .metric-card-elevated,
+  .bento-image-wrap img {
+    transition-duration: 0.12s !important;
+    transform: none !important;
+  }
+  .motion-modal-animate,
+  .motion-drawer-animate,
+  .motion-backdrop-animate {
+    animation: motionFadeIn 0.18s ease forwards !important;
+  }
+  .skeleton-shimmer {
+    animation: none !important;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .frosted-header,
+  .spotlight-card,
+  .table-saas thead th {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background: #11131a !important;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .spotlight-card,
+  .metric-card-elevated,
+  .table-saas-container {
+    border-color: rgba(255, 255, 255, 0.28) !important;
+  }
 }

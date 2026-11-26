@@ -15,7 +15,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     CSRF::requireValidToken();
 
     $brand_name = Security::sanitize($_POST['brand_name'] ?? 'QR Cafe & Dining');
-    $brand_logo = Security::sanitize($_POST['brand_logo'] ?? '☕');
+    $brand_logo = Security::sanitize($_POST['brand_logo'] ?? 'coffee');
     $hero_badge = Security::sanitize($_POST['hero_badge'] ?? '');
     $hero_title = Security::sanitize($_POST['hero_title'] ?? '');
     $hero_subtitle = Security::sanitize($_POST['hero_subtitle'] ?? '');
@@ -82,14 +82,14 @@ $settings = ($res && $res->num_rows > 0) ? $res->fetch_assoc() : [];
 
 $defaults = [
     'brand_name' => 'QR Cafe & Dining',
-    'brand_logo' => '☕',
+    'brand_logo' => 'coffee',
     'brand_logo_image' => '',
-    'hero_badge' => '⭐ Gourmet Culinary Experience',
+    'hero_badge' => 'Gourmet Culinary Experience',
     'hero_title' => 'Artisanal Flavors & Modern Dining',
     'hero_subtitle' => 'Experience handcrafted gourmet meals, freshly brewed espresso, and seamless digital table ordering.',
     'hero_cta_primary' => 'Explore Full Menu',
     'hero_cta_secondary' => 'Order via QR',
-    'qr_notice_text' => '📱 Scan QR code on your dining table to order instantly',
+    'qr_notice_text' => 'Scan QR code on your dining table to order instantly',
     'about_badge' => 'OUR HERITAGE & PASSION',
     'about_title' => 'Crafting Unforgettable Culinary Memories',
     'about_text' => 'Founded with a passion for exceptional taste, our kitchen combines locally sourced organic ingredients with master culinary craftsmanship.',
@@ -120,11 +120,13 @@ $data = array_merge($defaults, $settings);
     <meta name="theme-color" content="#09090b">
     <title>Enterprise Visual Website Builder & CMS - QR Cafe</title>
     <link rel="manifest" href="../manifest.json">
+    <link rel="stylesheet" href="../css/elevation.css">
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
       tailwind.config = {
         theme: {
           extend: {
+            fontFamily: { sans: ["-apple-system", "BlinkMacSystemFont", "SF Pro Text", "system-ui", "sans-serif"] },
             colors: {
               amber: { 500: '#f59e0b', 600: '#d97706' }
             }
@@ -147,12 +149,12 @@ $data = array_merge($defaults, $settings);
     <!-- TOP BUILDER TOOLBAR -->
     <header class="h-14 bg-zinc-950 border-b border-zinc-800/80 px-4 flex items-center justify-between z-50 shrink-0">
         <div class="flex items-center gap-4">
-            <a href="index.php" class="w-9 h-9 rounded-xl bg-zinc-900 border border-zinc-800 flex items-center justify-center text-zinc-400 hover:text-white font-bold">←</a>
-            <div class="flex items-center gap-2">
-                <span class="text-xl">🌐</span>
+            <a href="index.php" class="w-9 h-9 rounded-xl bg-zinc-900 border border-zinc-800 flex items-center justify-center text-zinc-400 hover:text-white font-bold">&larr;</a>
+            <div class="flex items-center gap-2.5">
+                <span class="w-9 h-9 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-400 flex items-center justify-center"><?= Icon::svg('globe', 'w-4 h-4') ?></span>
                 <div>
                     <h2 class="font-black text-white text-sm leading-tight">Visual Website Studio</h2>
-                    <p class="text-[10px] text-zinc-400 font-medium">Enterprise Webflow / Framer Class Engine</p>
+                    <p class="text-[10px] text-zinc-400 font-medium">Live Theme &amp; Content Editor</p>
                 </div>
             </div>
         </div>
@@ -162,19 +164,19 @@ $data = array_merge($defaults, $settings);
             
             <!-- Undo / Redo Buttons -->
             <div class="flex items-center gap-1 bg-zinc-900 p-1 rounded-2xl border border-zinc-800">
-                <button onclick="undoState()" class="w-8 h-8 rounded-xl flex items-center justify-center text-zinc-400 hover:text-white font-bold" title="Undo (Ctrl+Z)">↩️</button>
-                <button onclick="redoState()" class="w-8 h-8 rounded-xl flex items-center justify-center text-zinc-400 hover:text-white font-bold" title="Redo (Ctrl+Y)">↪️</button>
+                <button onclick="undoState()" class="w-8 h-8 rounded-xl flex items-center justify-center text-zinc-400 hover:text-white font-bold" title="Undo (Ctrl+Z)" aria-label="Undo"><?= Icon::svg('arrow-left', 'w-3.5 h-3.5') ?></button>
+                <button onclick="redoState()" class="w-8 h-8 rounded-xl flex items-center justify-center text-zinc-400 hover:text-white font-bold" title="Redo (Ctrl+Y)" aria-label="Redo"><?= Icon::svg('arrow-right', 'w-3.5 h-3.5') ?></button>
             </div>
 
             <!-- Viewport Devices Switcher -->
             <div class="flex items-center gap-1 bg-zinc-900 p-1 rounded-2xl border border-zinc-800">
-                <button onclick="setViewport('desktop')" id="vpDesktop" class="px-3 py-1 rounded-xl text-xs font-black bg-amber-500 text-zinc-950">💻 Desktop</button>
-                <button onclick="setViewport('tablet')" id="vpTablet" class="px-3 py-1 rounded-xl text-xs font-bold text-zinc-400 hover:text-white">📱 Tablet</button>
-                <button onclick="setViewport('mobile')" id="vpMobile" class="px-3 py-1 rounded-xl text-xs font-bold text-zinc-400 hover:text-white">📱 Mobile</button>
+                <button onclick="setViewport('desktop')" id="vpDesktop" class="px-3 py-1 rounded-xl text-xs font-black bg-amber-500 text-zinc-950 inline-flex items-center gap-1.5"><?= Icon::svg('monitor', 'w-3.5 h-3.5') ?> Desktop</button>
+                <button onclick="setViewport('tablet')" id="vpTablet" class="px-3 py-1 rounded-xl text-xs font-bold text-zinc-400 hover:text-white inline-flex items-center gap-1.5"><?= Icon::svg('smartphone', 'w-3.5 h-3.5') ?> Tablet</button>
+                <button onclick="setViewport('mobile')" id="vpMobile" class="px-3 py-1 rounded-xl text-xs font-bold text-zinc-400 hover:text-white inline-flex items-center gap-1.5"><?= Icon::svg('smartphone', 'w-3.5 h-3.5') ?> Mobile</button>
             </div>
 
             <button type="button" onclick="document.getElementById('cmsForm').submit()" class="h-10 px-5 rounded-2xl bg-emerald-500 text-zinc-950 font-black text-xs flex items-center gap-1.5 shadow-lg shadow-emerald-500/20 active:scale-95">
-                🚀 Publish Changes
+                <?= Icon::svg('rocket', 'w-3.5 h-3.5') ?> Publish Changes
             </button>
         </div>
     </header>
@@ -189,7 +191,7 @@ $data = array_merge($defaults, $settings);
             <div class="flex border-b border-zinc-800 gap-1 p-2 bg-zinc-900/60">
                 <button type="button" onclick="switchLeftTab('sections')" id="tabLeftSections" class="flex-1 py-1.5 rounded-xl bg-amber-500 text-zinc-950 font-black text-[11px]">Sections</button>
                 <button type="button" onclick="switchLeftTab('layers')" id="tabLeftLayers" class="flex-1 py-1.5 rounded-xl text-zinc-400 hover:text-white font-bold text-[11px]">Layers</button>
-                <button type="button" onclick="switchLeftTab('ai')" id="tabLeftAI" class="flex-1 py-1.5 rounded-xl text-zinc-400 hover:text-white font-bold text-[11px]">🤖 AI Copy</button>
+                <button type="button" onclick="switchLeftTab('ai')" id="tabLeftAI" class="flex-1 py-1.5 rounded-xl text-zinc-400 hover:text-white font-bold text-[11px] inline-flex items-center justify-center gap-1"><?= Icon::svg('sparkles', 'w-3 h-3') ?> Copy Helper</button>
             </div>
 
             <form id="cmsForm" method="POST" action="landing-page.php" enctype="multipart/form-data" class="p-4 space-y-4">
@@ -203,7 +205,7 @@ $data = array_merge($defaults, $settings);
                     <!-- BRANDING -->
                     <details open class="bg-zinc-900/90 border border-zinc-800 rounded-3xl p-4 space-y-3 group">
                         <summary class="font-black text-xs text-white uppercase tracking-wider cursor-pointer flex justify-between items-center">
-                            <span>🎨 Branding & Logo</span>
+                            <span class="inline-flex items-center gap-1.5"><?= Icon::svg('tag', 'w-3.5 h-3.5 text-amber-400') ?> Branding &amp; Logo</span>
                             <span class="text-zinc-500 text-xs">▼</span>
                         </summary>
                         <div class="space-y-3 pt-2 border-t border-zinc-800/80">
@@ -213,12 +215,12 @@ $data = array_merge($defaults, $settings);
                             </div>
                             <div class="grid grid-cols-2 gap-2">
                                 <div>
-                                    <label class="block text-[11px] font-bold text-zinc-400 mb-1">Brand Logo Emoji</label>
-                                    <input type="text" name="brand_logo" id="inputBrandLogo" value="<?php echo htmlspecialchars($data['brand_logo']); ?>" oninput="updateLivePreview()" class="w-full h-10 bg-zinc-950 border border-zinc-800 rounded-2xl text-center text-base outline-none focus:border-amber-500">
+                                    <label class="block text-[11px] font-bold text-zinc-400 mb-1">Brand Logo Icon Key</label>
+                                    <input type="text" name="brand_logo" id="inputBrandLogo" value="<?php echo htmlspecialchars($data['brand_logo']); ?>" oninput="updateLivePreview()" placeholder="coffee, utensils..." class="w-full h-10 bg-zinc-950 border border-zinc-800 rounded-2xl text-center text-xs text-white font-bold outline-none focus:border-amber-500">
                                 </div>
                                 <div>
                                     <label class="block text-[11px] font-bold text-zinc-400 mb-1">Logo Image File</label>
-                                    <input type="file" name="brand_logo_image" accept="image/*" class="w-full h-10 bg-zinc-950 border border-zinc-800 rounded-2xl px-2 py-1 text-[10px] text-zinc-400 file:mr-2 file:py-0.5 file:px-2 file:rounded-lg file:border-0 file:text-[10px] file:font-bold file:bg-amber-500 file:text-zinc-950">
+                                    <input type="file" name="brand_logo_image" accept="image/*" class="w-full h-10 bg-zinc-950 border border-zinc-800 rounded-2xl px-2 py-1 text-[10px] text-zinc-200 file:mr-2 file:py-0.5 file:px-2 file:rounded-lg file:border-0 file:text-[10px] file:font-bold file:bg-zinc-800 file:text-amber-400">
                                 </div>
                             </div>
                         </div>
@@ -227,7 +229,7 @@ $data = array_merge($defaults, $settings);
                     <!-- HERO BANNER -->
                     <details open class="bg-zinc-900/90 border border-zinc-800 rounded-3xl p-4 space-y-3 group">
                         <summary class="font-black text-xs text-white uppercase tracking-wider cursor-pointer flex justify-between items-center">
-                            <span>🚀 Hero Banner Section</span>
+                            <span class="inline-flex items-center gap-1.5"><?= Icon::svg('rocket', 'w-3.5 h-3.5 text-amber-400') ?> Hero Banner Section</span>
                             <span class="text-zinc-500 text-xs">▼</span>
                         </summary>
                         <div class="space-y-3 pt-2 border-t border-zinc-800/80">
@@ -255,7 +257,7 @@ $data = array_merge($defaults, $settings);
                             </div>
                             <div>
                                 <label class="block text-[11px] font-bold text-zinc-400 mb-1">Hero Photo File</label>
-                                <input type="file" name="hero_image" accept="image/*" class="w-full h-10 bg-zinc-950 border border-zinc-800 rounded-2xl px-2 py-1 text-[10px] text-zinc-400 file:mr-2 file:py-0.5 file:px-2 file:rounded-lg file:border-0 file:text-[10px] file:font-bold file:bg-amber-500 file:text-zinc-950">
+                                <input type="file" name="hero_image" accept="image/*" class="w-full h-10 bg-zinc-950 border border-zinc-800 rounded-2xl px-2 py-1 text-[10px] text-zinc-200 file:mr-2 file:py-0.5 file:px-2 file:rounded-lg file:border-0 file:text-[10px] file:font-bold file:bg-zinc-800 file:text-amber-400">
                             </div>
                         </div>
                     </details>
@@ -263,7 +265,7 @@ $data = array_merge($defaults, $settings);
                     <!-- ABOUT STORY -->
                     <details class="bg-zinc-900/90 border border-zinc-800 rounded-3xl p-4 space-y-3 group">
                         <summary class="font-black text-xs text-white uppercase tracking-wider cursor-pointer flex justify-between items-center">
-                            <span>📖 About & Culinary Story</span>
+                            <span class="inline-flex items-center gap-1.5"><?= Icon::svg('file-text', 'w-3.5 h-3.5 text-amber-400') ?> About &amp; Culinary Story</span>
                             <span class="text-zinc-500 text-xs">▼</span>
                         </summary>
                         <div class="space-y-3 pt-2 border-t border-zinc-800/80">
@@ -281,7 +283,7 @@ $data = array_merge($defaults, $settings);
                     <!-- LOCATION & HOURS -->
                     <details class="bg-zinc-900/90 border border-zinc-800 rounded-3xl p-4 space-y-3 group">
                         <summary class="font-black text-xs text-white uppercase tracking-wider cursor-pointer flex justify-between items-center">
-                            <span>🕒 Location & Opening Hours</span>
+                            <span class="inline-flex items-center gap-1.5"><?= Icon::svg('clock', 'w-3.5 h-3.5 text-amber-400') ?> Location &amp; Opening Hours</span>
                             <span class="text-zinc-500 text-xs">▼</span>
                         </summary>
                         <div class="space-y-3 pt-2 border-t border-zinc-800/80">
@@ -311,23 +313,23 @@ $data = array_merge($defaults, $settings);
                 <div id="contentLeftLayers" class="space-y-2 hidden">
                     <div class="p-3 bg-zinc-900 border border-zinc-800 rounded-2xl text-xs space-y-2">
                         <div class="flex items-center justify-between font-bold text-white">
-                            <span>📌 Header Navigation</span>
+                            <span class="inline-flex items-center gap-1.5"><?= Icon::svg('layers', 'w-3.5 h-3.5 text-amber-400') ?> Header Navigation</span>
                             <span class="text-zinc-500">Visible</span>
                         </div>
                         <div class="flex items-center justify-between font-bold text-white">
-                            <span>🚀 Hero Banner</span>
+                            <span class="inline-flex items-center gap-1.5"><?= Icon::svg('rocket', 'w-3.5 h-3.5 text-amber-400') ?> Hero Banner</span>
                             <span class="text-zinc-500">Visible</span>
                         </div>
                         <div class="flex items-center justify-between font-bold text-white">
-                            <span>📖 About Story</span>
+                            <span class="inline-flex items-center gap-1.5"><?= Icon::svg('file-text', 'w-3.5 h-3.5 text-amber-400') ?> About Story</span>
                             <span class="text-zinc-500">Visible</span>
                         </div>
                         <div class="flex items-center justify-between font-bold text-white">
-                            <span>🍽 Featured Dishes</span>
+                            <span class="inline-flex items-center gap-1.5"><?= Icon::svg('utensils', 'w-3.5 h-3.5 text-amber-400') ?> Featured Dishes</span>
                             <span class="text-zinc-500">Visible</span>
                         </div>
                         <div class="flex items-center justify-between font-bold text-white">
-                            <span>🕒 Footer & Contact</span>
+                            <span class="inline-flex items-center gap-1.5"><?= Icon::svg('clock', 'w-3.5 h-3.5 text-amber-400') ?> Footer &amp; Contact</span>
                             <span class="text-zinc-500">Visible</span>
                         </div>
                     </div>
@@ -337,10 +339,10 @@ $data = array_merge($defaults, $settings);
                 <div id="contentLeftAI" class="space-y-3 hidden">
                     <div class="bg-amber-500/10 border border-amber-500/30 p-4 rounded-3xl space-y-3">
                         <h4 class="font-black text-amber-400 text-xs flex items-center gap-1.5">
-                            <span>🤖</span> AI Copy Generator
+                            <?= Icon::svg('sparkles', 'w-3.5 h-3.5') ?> Copy Preset Generator
                         </h4>
-                        <p class="text-[11px] text-zinc-300 font-medium">Generate high-converting headlines and culinary story paragraphs with 1 click.</p>
-                        <button type="button" onclick="generateAICopy()" class="w-full h-10 rounded-2xl bg-amber-500 text-zinc-950 font-black text-xs shadow-md">✨ Generate Headlines</button>
+                        <p class="text-[11px] text-zinc-300 font-medium">Generate headline and culinary story presets with 1 click.</p>
+                        <button type="button" onclick="generateAICopy()" class="w-full h-10 rounded-2xl bg-amber-500 text-zinc-950 font-black text-xs shadow-md inline-flex items-center justify-center gap-1.5"><?= Icon::svg('sparkles', 'w-3.5 h-3.5') ?> Generate Headlines</button>
                     </div>
                 </div>
 
@@ -367,7 +369,7 @@ $data = array_merge($defaults, $settings);
                 <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-3 space-y-2 text-xs">
                     <span class="text-[10px] font-bold text-zinc-500 uppercase block">Inline Visual Sync Engine</span>
                     <div class="flex items-center gap-1.5 text-emerald-400 font-bold text-[11px]">
-                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span> Direct Click Edit Enabled
+                        <span class="w-2 h-2 rounded-full bg-emerald-400"></span> Direct Click Edit Enabled
                     </div>
                 </div>
             </div>
@@ -441,11 +443,11 @@ $data = array_merge($defaults, $settings);
         }
 
         function generateAICopy() {
-            document.getElementById('inputHeroBadge').value = '⭐ Award-Winning Gastronomy 2026';
+            document.getElementById('inputHeroBadge').value = 'Chef Tasting Selection 2026';
             document.getElementById('inputHeroTitle').value = 'Exquisite Culinary Passions & Fine Dining';
             document.getElementById('inputHeroSubtitle').value = 'Immerse your senses in handcrafted artisanal cuisine, organic ingredients, and instant QR table ordering.';
             updateLivePreview();
-            alert('AI Copy Generated Successfully!');
+            alert('Headline preset applied.');
         }
 
         // Listen for bi-directional inline edits from live iframe canvas

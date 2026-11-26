@@ -99,9 +99,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
             <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
                 <div>
                     <div class="flex items-center gap-2">
-                        <h1 class="text-lg md:text-xl font-black text-white">🇳🇵 Nepal Payment Gateway Suite</h1>
+                        <h1 class="text-lg md:text-xl font-black text-white flex items-center gap-2"><?= Icon::svg('credit-card', 'w-5 h-5 text-amber-400') ?> Nepal Payment Gateway Suite</h1>
                         <span class="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-[10px] font-black uppercase tracking-wider">
-                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span> 5 Official APIs
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> 5 Official APIs
                         </span>
                     </div>
                     <p class="text-xs text-zinc-400 hidden sm:block">Configure Official Merchant APIs for eSewa, Khalti, Fonepay, ConnectIPS & IME Pay</p>
@@ -109,8 +109,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
 
                 <!-- Action Controls -->
                 <div class="flex items-center gap-2 shrink-0">
-                    <button onclick="refreshPaymentStream()" class="h-10 px-3 rounded-2xl bg-zinc-900 border border-zinc-800 text-zinc-300 font-bold text-xs hover:border-amber-500/40">
-                        🔄 Refresh Logs
+                    <button onclick="refreshPaymentStream()" class="h-10 px-3 rounded-2xl bg-zinc-900 border border-zinc-800 text-zinc-300 font-bold text-xs hover:border-amber-500/40 inline-flex items-center gap-1.5">
+                        <?= Icon::svg('refresh-cw', 'w-3.5 h-3.5') ?> Refresh Logs
                     </button>
                 </div>
             </div>
@@ -121,43 +121,43 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
             <!-- NOTIFICATION ALERTS -->
             <?php if (isset($_SESSION['success'])): ?>
                 <div class="p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-bold flex items-center justify-between">
-                    <span>✅ <?php echo $_SESSION['success']; unset($_SESSION['success']); ?></span>
-                    <button onclick="this.parentElement.remove()" class="text-zinc-400 hover:text-white">✕</button>
+                    <span class="flex items-center gap-2"><?= Icon::svg('check-circle', 'w-4 h-4 shrink-0') ?><span><?php echo htmlspecialchars((string)$_SESSION['success']); unset($_SESSION['success']); ?></span></span>
+                    <button onclick="this.parentElement.remove()" aria-label="Dismiss" class="text-zinc-400 hover:text-white p-1"><?= Icon::svg('x', 'w-4 h-4') ?></button>
                 </div>
             <?php endif; ?>
 
             <!-- 1. TOP KPI METRICS SECTION (8 METRICS) -->
-            <section class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-8 gap-3">
+            <section class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-8 gap-3 tabular-nums">
                 <div class="bg-zinc-900/90 border border-zinc-800/80 rounded-2xl p-3 text-center space-y-1">
-                    <span class="text-xs text-zinc-400 font-bold">💰 Revenue Today</span>
+                    <span class="text-xs text-zinc-400 font-bold inline-flex items-center justify-center gap-1"><?= Icon::svg('dollar-sign', 'w-3 h-3 text-emerald-400') ?> Revenue Today</span>
                     <div id="kpiTodayRevenue" class="text-sm font-black text-emerald-400 truncate">Rs.0</div>
                 </div>
                 <div class="bg-zinc-900/90 border border-zinc-800/80 rounded-2xl p-3 text-center space-y-1">
-                    <span class="text-xs text-zinc-400 font-bold">💳 Transactions</span>
+                    <span class="text-xs text-zinc-400 font-bold inline-flex items-center justify-center gap-1"><?= Icon::svg('credit-card', 'w-3 h-3 text-zinc-400') ?> Transactions</span>
                     <div id="kpiTodayTxns" class="text-lg font-black text-white">0</div>
                 </div>
                 <div class="bg-zinc-900/90 border border-zinc-800/80 rounded-2xl p-3 text-center space-y-1">
-                    <span class="text-xs text-zinc-400 font-bold">🟣 Pending</span>
-                    <div id="kpiPending" class="text-lg font-black text-purple-400">0</div>
+                    <span class="text-xs text-zinc-400 font-bold inline-flex items-center justify-center gap-1"><span class="w-2 h-2 rounded-full bg-amber-400"></span> Pending</span>
+                    <div id="kpiPending" class="text-lg font-black text-amber-400">0</div>
                 </div>
                 <div class="bg-zinc-900/90 border border-zinc-800/80 rounded-2xl p-3 text-center space-y-1">
-                    <span class="text-xs text-zinc-400 font-bold">❌ Failed</span>
+                    <span class="text-xs text-zinc-400 font-bold inline-flex items-center justify-center gap-1"><?= Icon::svg('x-circle', 'w-3 h-3 text-rose-400') ?> Failed</span>
                     <div id="kpiFailed" class="text-lg font-black text-rose-400">0</div>
                 </div>
                 <div class="bg-zinc-900/90 border border-zinc-800/80 rounded-2xl p-3 text-center space-y-1">
-                    <span class="text-xs text-zinc-400 font-bold">💸 Refunds</span>
+                    <span class="text-xs text-zinc-400 font-bold inline-flex items-center justify-center gap-1"><?= Icon::svg('arrow-down-left', 'w-3 h-3 text-rose-400') ?> Refunds</span>
                     <div id="kpiRefunds" class="text-sm font-black text-rose-400 truncate">Rs.0</div>
                 </div>
                 <div class="bg-zinc-900/90 border border-zinc-800/80 rounded-2xl p-3 text-center space-y-1">
-                    <span class="text-xs text-zinc-400 font-bold">📊 Avg Txn</span>
+                    <span class="text-xs text-zinc-400 font-bold inline-flex items-center justify-center gap-1"><?= Icon::svg('bar-chart-2', 'w-3 h-3 text-amber-400') ?> Avg Txn</span>
                     <div id="kpiAvgTxn" class="text-sm font-black text-amber-400 truncate">Rs.0</div>
                 </div>
                 <div class="bg-zinc-900/90 border border-zinc-800/80 rounded-2xl p-3 text-center space-y-1">
-                    <span class="text-xs text-zinc-400 font-bold">🏆 Top Gateway</span>
+                    <span class="text-xs text-zinc-400 font-bold inline-flex items-center justify-center gap-1"><?= Icon::svg('star', 'w-3 h-3 text-emerald-400') ?> Top Gateway</span>
                     <div id="kpiTopGateway" class="text-xs font-black text-emerald-400 truncate">eSewa</div>
                 </div>
                 <div class="bg-zinc-900/90 border border-zinc-800/80 rounded-2xl p-3 text-center space-y-1">
-                    <span class="text-xs text-zinc-400 font-bold">⚡ Success Rate</span>
+                    <span class="text-xs text-zinc-400 font-bold inline-flex items-center justify-center gap-1"><?= Icon::svg('zap', 'w-3 h-3 text-emerald-400') ?> Success Rate</span>
                     <div id="kpiSuccessRate" class="text-lg font-black text-emerald-400">100%</div>
                 </div>
             </section>
@@ -168,8 +168,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
                 <!-- A. eSewa -->
                 <div class="bg-zinc-900/90 border border-zinc-800 rounded-3xl p-5 shadow-xl space-y-4">
                     <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
-                        <div class="flex items-center gap-2">
-                            <span class="text-2xl">🟢</span>
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 font-black text-xs flex items-center justify-center">eS</span>
                             <div>
                                 <h3 class="font-black text-white text-base">eSewa ePay</h3>
                                 <p class="text-[10px] text-zinc-400 font-medium">Nepal #1 Digital Wallet</p>
@@ -217,8 +217,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
                 <!-- B. Khalti -->
                 <div class="bg-zinc-900/90 border border-zinc-800 rounded-3xl p-5 shadow-xl space-y-4">
                     <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
-                        <div class="flex items-center gap-2">
-                            <span class="text-2xl">🟣</span>
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-9 h-9 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-400 font-black text-xs flex items-center justify-center">KH</span>
                             <div>
                                 <h3 class="font-black text-white text-base">Khalti e-Payment</h3>
                                 <p class="text-[10px] text-zinc-400 font-medium">Digital Merchant Checkout</p>
@@ -266,8 +266,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
                 <!-- C. Fonepay -->
                 <div class="bg-zinc-900/90 border border-zinc-800 rounded-3xl p-5 shadow-xl space-y-4">
                     <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
-                        <div class="flex items-center gap-2">
-                            <span class="text-2xl">🔴</span>
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-9 h-9 rounded-xl bg-rose-500/15 border border-rose-500/30 text-rose-400 font-black text-xs flex items-center justify-center">FP</span>
                             <div>
                                 <h3 class="font-black text-white text-base">Fonepay QR Network</h3>
                                 <p class="text-[10px] text-zinc-400 font-medium">Interoperable QR Network</p>
@@ -315,8 +315,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
                 <!-- D. ConnectIPS -->
                 <div class="bg-zinc-900/90 border border-zinc-800 rounded-3xl p-5 shadow-xl space-y-4">
                     <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
-                        <div class="flex items-center gap-2">
-                            <span class="text-2xl">🏛️</span>
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-9 h-9 rounded-xl bg-blue-500/15 border border-blue-500/30 text-blue-400 flex items-center justify-center"><?= Icon::svg('landmark', 'w-4 h-4') ?></span>
                             <div>
                                 <h3 class="font-black text-white text-base">ConnectIPS NCHL</h3>
                                 <p class="text-[10px] text-zinc-400 font-medium">Direct Bank Transfer Network</p>
@@ -364,8 +364,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
                 <!-- E. IME Pay -->
                 <div class="bg-zinc-900/90 border border-zinc-800 rounded-3xl p-5 shadow-xl space-y-4">
                     <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
-                        <div class="flex items-center gap-2">
-                            <span class="text-2xl">🟡</span>
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-9 h-9 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-400 font-black text-xs flex items-center justify-center">IME</span>
                             <div>
                                 <h3 class="font-black text-white text-base">IME Pay Digital</h3>
                                 <p class="text-[10px] text-zinc-400 font-medium">Merchant Wallet API</p>
@@ -416,7 +416,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
             <section class="bg-zinc-900/90 border border-zinc-800 rounded-3xl p-5 shadow-xl space-y-4">
                 <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
                     <h3 class="text-xs font-black text-white uppercase tracking-wider flex items-center gap-2">
-                        <span>📋</span> Nepal FinTech Settlement Logs
+                        <?= Icon::svg('clipboard', 'w-4 h-4 text-amber-400') ?> Nepal FinTech Settlement Logs
                     </h3>
                     <span class="text-xs text-zinc-500 font-bold">Auto-verified via Webhooks</span>
                 </div>
@@ -512,7 +512,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
 
             tbody.innerHTML = txns.map(t => {
                 let badge = '<span class="px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 font-extrabold text-[10px]">PAID</span>';
-                if (t.status === 'pending') badge = '<span class="px-2 py-0.5 rounded-full bg-purple-500/10 border border-purple-500/30 text-purple-400 font-extrabold text-[10px]">PENDING</span>';
+                if (t.status === 'pending') badge = '<span class="px-2 py-0.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 font-extrabold text-[10px]">PENDING</span>';
                 if (t.status === 'failed') badge = '<span class="px-2 py-0.5 rounded-full bg-rose-500/10 border border-rose-500/30 text-rose-400 font-extrabold text-[10px]">FAILED</span>';
 
                 return `

@@ -13,15 +13,16 @@ Auth::startSession();
     <meta name="description" content="Terms of service for RMS SaaS, the multi-restaurant restaurant management platform for Nepal.">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f59e0b'/%3E%3Cpath d='M17.5 4 8 18h6.5L13 28l9.5-14H16l1.5-10z' fill='%2309090b'/%3E%3C/svg%3E">
     <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/elevation.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
-        body { font-family: 'Inter', system-ui, sans-serif; }
+        body { font-family: 'Manrope', -apple-system, BlinkMacSystemFont, system-ui, sans-serif; }
         a:focus-visible, button:focus-visible { outline: 2px solid #f59e0b; outline-offset: 2px; border-radius: 6px; }
     </style>
 </head>
-<body class="min-h-screen bg-zinc-950 text-zinc-100 antialiased font-sans">
+<body class="min-h-screen bg-zinc-950 text-zinc-100 antialiased">
     <header class="sticky top-0 z-50 bg-zinc-950/85 backdrop-blur-xl border-b border-zinc-800/80">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 h-[68px] flex items-center justify-between">
             <a href="index.php" class="flex items-center gap-3">
@@ -34,20 +35,20 @@ Auth::startSession();
                 </div>
             </a>
             <a href="index.php" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-zinc-800 bg-zinc-900 text-[13px] font-bold text-zinc-200 hover:text-white hover:border-zinc-700 transition-all">
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
                 Back to Home
             </a>
         </div>
     </header>
 
     <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div class="mb-10">
+        <div class="mb-10 max-w-2xl">
             <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-[11px] font-extrabold uppercase tracking-[0.16em] mb-4">Legal</div>
-            <h1 class="text-3xl sm:text-4xl font-black text-white tracking-tight mb-3">Terms of Service</h1>
-            <p class="text-sm text-zinc-500 font-medium">Last updated: August 2026</p>
+            <h1 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mb-3">Terms of Service</h1>
+            <p class="text-sm text-zinc-400 font-medium">Last updated: August 2026</p>
         </div>
 
-        <div class="space-y-10 text-[15px] text-zinc-300 leading-relaxed">
+        <div class="space-y-10 text-[15px] text-zinc-300 leading-relaxed max-w-[68ch]">
             <section class="space-y-3">
                 <h2 class="text-xl font-extrabold text-white">1. Acceptance of Terms</h2>
                 <p>By accessing the RMS SaaS website or using the platform, you agree to these Terms of Service. If you use the platform on behalf of a restaurant, you represent that you are authorized to bind that restaurant.</p>

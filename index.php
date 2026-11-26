@@ -17,51 +17,7 @@ function rmsCanonicalUrl() {
     return $scheme . '://' . $host . $uri;
 }
 
-// Inline SVG icon system (stroke-based, inherits currentColor)
-function svg_icon($name, $class = 'w-5 h-5') {
-    $icons = [
-        'bolt'          => '<path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/>',
-        'scan'          => '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3z"/><path d="M21 14v.01M14 21h.01M17 21h4"/>',
-        'terminal'      => '<path d="m4 8 4 4-4 4"/><path d="M12 16h8"/>',
-        'monitor'       => '<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/>',
-        'chef'          => '<path d="M17 21a1 1 0 0 0 1-1v-5.35c0-.46.32-.84.73-1.04a4 4 0 0 0-2.14-7.59 5 5 0 0 0-9.18 0 4 4 0 0 0-2.14 7.59c.41.2.73.58.73 1.04V20a1 1 0 0 0 1 1Z"/><path d="M6 17h12"/>',
-        'grid'          => '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
-        'box'           => '<path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/>',
-        'wrench'        => '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>',
-        'card'          => '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/>',
-        'users'         => '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
-        'chart'         => '<path d="M3 3v18h18"/><path d="M8 17v-4"/><path d="M13 17V7"/><path d="M18 17v-7"/>',
-        'shield'        => '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>',
-        'lock'          => '<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
-        'check'         => '<path d="M20 6 9 17l-5-5"/>',
-        'x'             => '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
-        'arrow'         => '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
-        'menu'          => '<path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/>',
-        'phone'         => '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>',
-        'mail'          => '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>',
-        'clock'         => '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
-        'plus'          => '<path d="M5 12h14"/><path d="M12 5v14"/>',
-        'activity'      => '<path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/>',
-        'login'         => '<path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="m10 17 5-5-5-5"/><path d="M15 12H3"/>',
-        'utensils'      => '<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>',
-        'receipt'       => '<path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 17.5v-11"/>',
-        'spark'         => '<path d="m12 3 1.912 5.813a2 2 0 0 0 1.275 1.275L21 12l-5.813 1.912a2 2 0 0 0-1.275 1.275L12 21l-1.912-5.813a2 2 0 0 0-1.275-1.275L3 12l5.813-1.912a2 2 0 0 0 1.275-1.275L12 3z"/>',
-        'split'         => '<path d="M16 3h5v5"/><path d="M8 3H3v5"/><path d="M12 22v-8.3a4 4 0 0 0-1.17-2.83L4 4"/><path d="m20 4-6.83 6.87A4 4 0 0 0 12 13.7"/>',
-        'calendar'      => '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/>',
-        'badge-percent' => '<circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="M9 9h.01"/><path d="M15 15h.01"/>',
-        'rocket'        => '<path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-3.05 11a22.35 22.35 0 0 1-3.95 2z"/><path d="M9 20a22 22 0 0 1 2-3.95"/>',
-        'user-check'    => '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m16 11 2 2 4-4"/>',
-        'chevron-down'  => '<path d="m6 9 6 6 6-6"/>',
-        'arrow-right'   => '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
-        'star'          => '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>',
-        'heart'         => '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>',
-        'alert-triangle'=> '<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/>',
-    ];
-    if (!isset($icons[$name])) {
-        return '';
-    }
-    return '<svg class="' . $class . '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' . $icons[$name] . '</svg>';
-}
+// Inline SVG icon helper (svg_icon / Icon::svg) is loaded via config.php -> helpers/Icon.php
 
 // Handle Public Restaurant Onboarding Request Form Submission
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['action'] === 'submit_restaurant_request') {
@@ -121,7 +77,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['
                                     $lastRequestCode = $requestCode;
 
                                     // Trigger In-Dashboard Super Admin Notification
-                                    $notifTitle = "🔔 New Restaurant Demo Request: {$restName}";
+                                    $notifTitle = "New Restaurant Demo Request: {$restName}";
                                     $notifMsg = "Owner: {$ownerName} | Phone: {$phone} | Email: {$email} | Plan: {$preferredPlan}";
                                     $linkStr = 'requests.php?id=' . (int)$reqId;
                                     $typeStr = 'onboarding_request';
@@ -261,8 +217,8 @@ $csrfField = CSRF::getField();
     <!-- Non-blocking font loading -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-    <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"></noscript>
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
 
     <!-- IMPORTANT: tailwind.config must be defined BEFORE the CDN script so the
          JIT engine picks up custom theme extensions (max-w-8xl, font family etc.) -->
@@ -271,7 +227,7 @@ $csrfField = CSRF::getField();
         tailwind.config = {
             theme: {
                 extend: {
-                    fontFamily: { sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'] },
+                    fontFamily: { sans: ['Manrope', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'] },
                     maxWidth: { '8xl': '1320px' }
                 }
             }
@@ -293,7 +249,7 @@ $csrfField = CSRF::getField();
         }
 
         html { scroll-behavior: smooth; }
-        body { font-family: 'Inter', system-ui, sans-serif; background: var(--bg); color: var(--text); }
+        body { font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif; background: var(--bg); color: var(--text); }
         ::selection { background: var(--accent); color: var(--bg); }
         [id] { scroll-margin-top: 80px; }
 
@@ -492,9 +448,9 @@ $csrfField = CSRF::getField();
                                         <div class="text-[11px] font-mono text-zinc-400 font-bold mt-0.5">NPR 920</div>
                                     </div>
                                     <div class="p-3 rounded-lg bg-amber-500/20 border-2 border-amber-500 text-center ring-2 ring-amber-500/30">
-                                        <div class="font-black text-amber-400 text-sm">Table 04 ★</div>
+                                        <div class="font-bold text-amber-400 text-sm inline-flex items-center justify-center gap-1">Table 04 <?php echo svg_icon('star', 'w-3.5 h-3.5'); ?></div>
                                         <div class="text-[11px] text-amber-200 font-bold mt-1">Waiting Bill</div>
-                                        <div class="text-[11px] font-mono text-amber-400 font-bold mt-0.5">NPR 1,441.60</div>
+                                        <div class="text-[11px] font-mono text-amber-400 font-bold mt-0.5 tabular-nums">NPR 1,441.60</div>
                                     </div>
                                     <div class="p-3 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-center">
                                         <div class="font-black text-emerald-400 text-sm">Table 05</div>
@@ -545,11 +501,13 @@ $csrfField = CSRF::getField();
                                 </div>
 
                                 <div class="pt-1 flex gap-2">
-                                    <button type="button" class="flex-1 py-2 bg-amber-500 text-[var(--bg)] font-extrabold rounded text-[12px] text-center shadow">
-                                        💵 MARK AS PAID (CASH)
+                                    <button type="button" class="flex-1 py-2 bg-amber-500 text-[var(--bg)] font-extrabold rounded text-[12px] inline-flex items-center justify-center gap-1.5 shadow">
+                                        <?php echo svg_icon('banknote', 'w-3.5 h-3.5'); ?>
+                                        <span>MARK AS PAID (CASH)</span>
                                     </button>
-                                    <button type="button" class="px-3 py-2 bg-[var(--bg)] border border-[var(--border)] text-zinc-300 font-semibold rounded text-[12px]">
-                                        🧾 Receipt
+                                    <button type="button" class="px-3 py-2 bg-[var(--bg)] border border-[var(--border)] text-zinc-300 font-semibold rounded text-[12px] inline-flex items-center gap-1.5">
+                                        <?php echo svg_icon('receipt', 'w-3.5 h-3.5'); ?>
+                                        <span>Receipt</span>
                                     </button>
                                 </div>
                             </div>
@@ -565,7 +523,8 @@ $csrfField = CSRF::getField();
         <div class="max-w-8xl mx-auto px-5 sm:px-8">
             <div class="max-w-[760px] mx-auto text-center mb-14">
                 <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-400 text-xs font-bold uppercase tracking-wider mb-4">
-                    <span>✨ Real-World Restaurant Visuals</span>
+                    <?php echo svg_icon('spark', 'w-3.5 h-3.5'); ?>
+                    <span>Real-World Restaurant Visuals</span>
                 </div>
                 <h2 class="text-[clamp(1.85rem,4vw,2.75rem)] font-extrabold text-white tracking-tight leading-tight">
                     Crafted for High-Volume Dining & Precision Service
@@ -583,7 +542,7 @@ $csrfField = CSRF::getField();
                         <img src="assets/images/landing/restaurant-ambience.png" alt="Dining Room Operations" class="w-full h-full object-cover">
                         <div class="bento-overlay"></div>
                         <div class="absolute top-4 left-4 flex items-center gap-2">
-                            <span class="badge-tag badge-tag-warning">📍 Floor Layout Active</span>
+                            <span class="badge-tag badge-tag-warning inline-flex items-center gap-1"><?php echo svg_icon('map-pin', 'w-3 h-3'); ?> Floor Layout Active</span>
                             <span class="badge-tag badge-tag-success">8 Tables Seated</span>
                         </div>
                         <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between text-xs text-zinc-200">
@@ -605,7 +564,7 @@ $csrfField = CSRF::getField();
                         <img src="assets/images/landing/pos-terminal.png" alt="Cloud POS Terminal" class="w-full h-full object-cover">
                         <div class="bento-overlay"></div>
                         <div class="absolute top-4 left-4">
-                            <span class="badge-tag badge-tag-info">⚡ Hardware-Agnostic POS</span>
+                            <span class="badge-tag badge-tag-info inline-flex items-center gap-1"><?php echo svg_icon('bolt', 'w-3 h-3'); ?> Hardware-Agnostic POS</span>
                         </div>
                         <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between text-xs text-zinc-200">
                             <span class="font-bold">Thermal Print & Fonepay</span>
@@ -626,7 +585,7 @@ $csrfField = CSRF::getField();
                         <img src="assets/images/landing/kitchen-chef.png" alt="Kitchen Expediter & KDS" class="w-full h-full object-cover">
                         <div class="bento-overlay"></div>
                         <div class="absolute top-4 left-4">
-                            <span class="badge-tag badge-tag-danger">🔥 Live Station Routing</span>
+                            <span class="badge-tag badge-tag-danger inline-flex items-center gap-1"><?php echo svg_icon('flame', 'w-3 h-3'); ?> Live Station Routing</span>
                         </div>
                         <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between text-xs text-zinc-200">
                             <span class="font-bold">Station Routing & Timers</span>
@@ -660,7 +619,7 @@ $csrfField = CSRF::getField();
                     <div>
                         <div class="flex items-center justify-between mb-2">
                             <h3 class="text-xl font-black text-white group-hover:text-amber-400 transition-colors">Visual Digital Menu & Recipe Inventory</h3>
-                            <a href="menu.php" class="text-xs font-bold text-amber-400 hover:underline flex items-center gap-1">Open Live Menu ↗</a>
+                            <a href="menu.php" class="text-xs font-bold text-amber-400 hover:underline inline-flex items-center gap-1">Open Live Menu <?php echo svg_icon('arrow-up-right', 'w-3.5 h-3.5'); ?></a>
                         </div>
                         <p class="text-sm text-zinc-400 leading-relaxed">
                             High-resolution food presentation increases average guest spend by 22%. Integrated recipe bill-of-materials automatically tracks ingredients with every order.
@@ -917,17 +876,23 @@ $csrfField = CSRF::getField();
                                 <span>KITCHEN DISPLAY (KDS)</span>
                                 <span class="text-amber-400 font-mono">4 TICKETS QUEUED</span>
                             </div>
-                            <div class="p-2.5 rounded bg-[var(--surface)] border-l-4 border-l-amber-500 flex justify-between items-center">
-                                <div>
-                                    <div class="font-bold text-white">Ticket #1085 &middot; Table 04</div>
-                                    <div class="text-zinc-400 text-[11px]">2× Chicken Biryani, 2× Cold Coffee</div>
+                            <div class="p-2.5 rounded-lg bg-[var(--surface)] border border-amber-500/35 flex justify-between items-center">
+                                <div class="flex items-center gap-2.5">
+                                    <span class="w-2 h-2 rounded-full bg-amber-400 shrink-0"></span>
+                                    <div>
+                                        <div class="font-bold text-white">Ticket #1085 &middot; Table 04</div>
+                                        <div class="text-zinc-400 text-[11px]">2× Chicken Biryani, 2× Cold Coffee</div>
+                                    </div>
                                 </div>
-                                <span class="px-2 py-1 rounded bg-amber-500/20 text-amber-400 font-bold text-[11px]">PREPARING (08m)</span>
+                                <span class="px-2 py-1 rounded bg-amber-500/20 text-amber-400 font-bold text-[11px] tabular-nums">PREPARING (08m)</span>
                             </div>
-                            <div class="p-2.5 rounded bg-[var(--surface)] border-l-4 border-l-emerald-500 flex justify-between items-center">
-                                <div>
-                                    <div class="font-bold text-white">Ticket #1084 &middot; Table 09</div>
-                                    <div class="text-zinc-400 text-[11px]">1× Paneer Masala, 4× Butter Naan</div>
+                            <div class="p-2.5 rounded-lg bg-[var(--surface)] border border-emerald-500/35 flex justify-between items-center">
+                                <div class="flex items-center gap-2.5">
+                                    <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
+                                    <div>
+                                        <div class="font-bold text-white">Ticket #1084 &middot; Table 09</div>
+                                        <div class="text-zinc-400 text-[11px]">1× Paneer Masala, 4× Butter Naan</div>
+                                    </div>
                                 </div>
                                 <span class="px-2 py-1 rounded bg-emerald-500/20 text-emerald-400 font-bold text-[11px]">READY</span>
                             </div>
@@ -1130,9 +1095,9 @@ $csrfField = CSRF::getField();
                             <div class="space-y-3">
                                 <div class="font-bold text-white text-sm">Payment Methods</div>
                                 <div class="grid grid-cols-3 gap-2">
-                                    <div class="p-2.5 rounded bg-amber-500 text-[var(--bg)] font-bold text-center">💵 Cash</div>
-                                    <div class="p-2.5 rounded bg-[var(--surface)] border border-[var(--border)] text-zinc-300 font-semibold text-center">💳 Card</div>
-                                    <div class="p-2.5 rounded bg-[var(--surface)] border border-[var(--border)] text-zinc-300 font-semibold text-center">📱 Digital QR</div>
+                                    <div class="p-2.5 rounded bg-amber-500 text-[var(--bg)] font-bold inline-flex items-center justify-center gap-1.5"><?php echo svg_icon('banknote', 'w-3.5 h-3.5'); ?> Cash</div>
+                                    <div class="p-2.5 rounded bg-[var(--surface)] border border-[var(--border)] text-zinc-300 font-semibold inline-flex items-center justify-center gap-1.5"><?php echo svg_icon('card', 'w-3.5 h-3.5'); ?> Card</div>
+                                    <div class="p-2.5 rounded bg-[var(--surface)] border border-[var(--border)] text-zinc-300 font-semibold inline-flex items-center justify-center gap-1.5"><?php echo svg_icon('smartphone', 'w-3.5 h-3.5'); ?> Digital QR</div>
                                 </div>
                                 <div class="p-3 rounded bg-[var(--surface)] border border-[var(--border)] space-y-1">
                                     <div class="flex justify-between text-zinc-400"><span>Cash Received:</span><span class="text-white font-bold">NPR 2,000.00</span></div>
@@ -1152,13 +1117,13 @@ $csrfField = CSRF::getField();
                             <span class="text-xs text-amber-400 font-bold bg-amber-500/10 px-3 py-1 rounded border border-amber-500/20">REAL-TIME KITCHEN TICKETS</span>
                         </div>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
-                            <div class="p-4 rounded-lg bg-[var(--surface)] border-l-4 border-l-amber-500 space-y-2">
-                                <div class="flex justify-between font-bold"><span class="text-amber-400">Ticket #1085 &middot; Table 04</span><span class="text-zinc-400 font-mono">08m 14s</span></div>
+                            <div class="p-4 rounded-xl bg-[var(--surface)] border border-amber-500/35 space-y-2">
+                                <div class="flex justify-between font-bold"><span class="text-amber-400 inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-amber-400"></span> Ticket #1085 &middot; Table 04</span><span class="text-zinc-400 font-mono tabular-nums">08m 14s</span></div>
                                 <div class="text-white space-y-0.5"><div>2× Chicken Biryani</div><div>2× Cold Coffee</div></div>
                                 <button type="button" class="w-full py-1.5 bg-amber-500 text-[var(--bg)] font-bold rounded">MARK PREPARING</button>
                             </div>
-                            <div class="p-4 rounded-lg bg-[var(--surface)] border-l-4 border-l-emerald-500 space-y-2">
-                                <div class="flex justify-between font-bold"><span class="text-emerald-400">Ticket #1084 &middot; Table 09</span><span class="text-zinc-400 font-mono">14m 02s</span></div>
+                            <div class="p-4 rounded-xl bg-[var(--surface)] border border-emerald-500/35 space-y-2">
+                                <div class="flex justify-between font-bold"><span class="text-emerald-400 inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-400"></span> Ticket #1084 &middot; Table 09</span><span class="text-zinc-400 font-mono tabular-nums">14m 02s</span></div>
                                 <div class="text-white space-y-0.5"><div>1× Paneer Masala</div><div>4× Butter Naan</div></div>
                                 <button type="button" class="w-full py-1.5 bg-emerald-500 text-[var(--bg)] font-bold rounded">MARK READY</button>
                             </div>

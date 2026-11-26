@@ -32,9 +32,7 @@ if ($tStmt) {
     <title>Operations Center • <?= htmlspecialchars($tenantName) ?> • RMS SaaS</title>
     <link rel="manifest" href="../manifest.json">
     <link rel="stylesheet" href="../css/elevation.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <script src="../js/icons.js"></script>
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
       tailwind.config = {
@@ -58,18 +56,18 @@ if ($tStmt) {
               }
             },
             fontFamily: {
-              sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
-              mono: ['"JetBrains Mono"', 'monospace']
+              sans: ['-apple-system', 'BlinkMacSystemFont', '"SF Pro Text"', 'system-ui', 'sans-serif'],
+              mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace']
             }
           }
         }
       }
     </script>
     <style>
-        body { 
-            overscroll-behavior-y: contain; 
+        body {
+            overscroll-behavior-y: contain;
             -webkit-tap-highlight-color: transparent;
-            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif;
             background-color: #090A0F;
         }
         .no-scrollbar::-webkit-scrollbar { display: none; }
@@ -79,7 +77,7 @@ if ($tStmt) {
             position: relative;
             background: linear-gradient(180deg, rgba(255,255,255,0.03) 0%, rgba(255,255,255,0.01) 100%), #0D0F17;
             border: 1px solid rgba(255,255,255,0.08);
-            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+            transition: border-color 0.2s cubic-bezier(0.22, 1, 0.36, 1), transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s cubic-bezier(0.22, 1, 0.36, 1);
         }
         .kpi-card-glow:hover {
             border-color: rgba(249, 115, 22, 0.35);
@@ -114,7 +112,7 @@ if ($tStmt) {
                                 #<?= $tenantId ?> • <?= htmlspecialchars($tenantName) ?>
                             </span>
                             <span id="connStatusBadge" class="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-[10px] font-black uppercase tracking-wider">
-                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span> Live Stream
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Live Stream
                             </span>
                         </div>
                         <p class="text-xs text-zinc-400 hidden sm:block mt-0.5 font-medium">Real-time point-of-sale telemetry, kitchen queues, table billing & inventory ledger</p>
@@ -144,12 +142,14 @@ if ($tStmt) {
                         <span id="shiftStaffCount" class="font-mono text-zinc-400">6 Active</span>
                     </div>
 
-                    <button onclick="refreshDashboardStream()" title="Refresh Telemetry" class="h-9 px-3 rounded-xl bg-white/[0.04] border border-white/10 text-zinc-300 font-bold text-xs hover:text-white hover:border-brand-500/40 active:scale-95 transition-all shrink-0">
-                        🔄 Sync
+                    <button onclick="refreshDashboardStream()" title="Refresh Telemetry" class="h-9 px-3 rounded-xl bg-white/[0.04] border border-white/10 text-zinc-300 font-semibold text-xs hover:text-white hover:border-amber-500/40 active:scale-95 transition-colors inline-flex items-center gap-1.5 shrink-0">
+                        <?= Icon::svg('refresh', 'w-3.5 h-3.5') ?>
+                        <span>Sync</span>
                     </button>
                     
-                    <a href="../kitchen-dashboard.php" class="h-9 px-3.5 rounded-xl bg-gradient-to-r from-brand-500 to-amber-500 hover:from-brand-600 hover:to-amber-600 text-zinc-950 font-black text-xs flex items-center gap-1.5 shadow-lg shadow-brand-500/20 active:scale-95 transition-all shrink-0">
-                        <span>👨‍🍳</span> KDS Terminal
+                    <a href="../kitchen-dashboard.php" class="h-9 px-3.5 rounded-xl bg-gradient-to-r from-brand-500 to-amber-500 hover:from-brand-600 hover:to-amber-600 text-zinc-950 font-bold text-xs flex items-center gap-1.5 shadow-lg shadow-brand-500/20 active:scale-95 transition-all shrink-0">
+                        <?= Icon::svg('chef', 'w-4 h-4') ?>
+                        <span>KDS Terminal</span>
                     </a>
                 </div>
             </div>
@@ -158,27 +158,27 @@ if ($tStmt) {
         <main class="max-w-7xl mx-auto px-4 md:px-8 pt-5 space-y-6">
 
             <!-- QUICK ACTIONS TOOLBAR -->
-            <section class="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar text-xs font-bold">
-                <a href="tables.php" class="h-9 px-3.5 rounded-xl bg-brand-500 hover:bg-brand-600 text-zinc-950 font-black flex items-center gap-1.5 shadow-md shadow-brand-500/20 active:scale-95 transition-all shrink-0">
-                    <span class="text-sm font-black">+</span> New POS Order
+            <section class="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar text-xs font-semibold">
+                <a href="tables.php" class="h-9 px-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold flex items-center gap-1.5 shadow-md shadow-amber-500/20 active:scale-95 transition-colors shrink-0">
+                    <?= Icon::svg('plus', 'w-3.5 h-3.5') ?> New POS Order
                 </a>
-                <a href="tables.php" class="h-9 px-3.5 rounded-xl bg-[#0D0F17] border border-white/10 text-zinc-300 hover:text-white hover:border-brand-500/40 flex items-center gap-1.5 active:scale-95 transition-all shrink-0">
-                    <span>📍</span> Table Floor Map
+                <a href="tables.php" class="h-9 px-3.5 rounded-xl bg-[#0D0F17] border border-white/10 text-zinc-300 hover:text-white hover:border-amber-500/40 flex items-center gap-1.5 active:scale-95 transition-colors shrink-0">
+                    <?= Icon::svg('map-pin', 'w-3.5 h-3.5 text-amber-400') ?> Table Floor Map
                 </a>
-                <a href="purchase-orders.php" class="h-9 px-3.5 rounded-xl bg-[#0D0F17] border border-white/10 text-zinc-300 hover:text-white hover:border-brand-500/40 flex items-center gap-1.5 active:scale-95 transition-all shrink-0">
-                    <span>🛒</span> + Purchase Order
+                <a href="purchase-orders.php" class="h-9 px-3.5 rounded-xl bg-[#0D0F17] border border-white/10 text-zinc-300 hover:text-white hover:border-amber-500/40 flex items-center gap-1.5 active:scale-95 transition-colors shrink-0">
+                    <?= Icon::svg('shopping-cart', 'w-3.5 h-3.5 text-amber-400') ?> + Purchase Order
                 </a>
-                <a href="goods-receiving.php" class="h-9 px-3.5 rounded-xl bg-[#0D0F17] border border-white/10 text-zinc-300 hover:text-white hover:border-brand-500/40 flex items-center gap-1.5 active:scale-95 transition-all shrink-0">
-                    <span>📥</span> Receive Stock
+                <a href="goods-receiving.php" class="h-9 px-3.5 rounded-xl bg-[#0D0F17] border border-white/10 text-zinc-300 hover:text-white hover:border-amber-500/40 flex items-center gap-1.5 active:scale-95 transition-colors shrink-0">
+                    <?= Icon::svg('truck', 'w-3.5 h-3.5 text-emerald-400') ?> Receive Stock
                 </a>
-                <a href="inventory-items.php" class="h-9 px-3.5 rounded-xl bg-[#0D0F17] border border-white/10 text-zinc-300 hover:text-white hover:border-brand-500/40 flex items-center gap-1.5 active:scale-95 transition-all shrink-0">
-                    <span>📦</span> Stock Items
+                <a href="inventory-items.php" class="h-9 px-3.5 rounded-xl bg-[#0D0F17] border border-white/10 text-zinc-300 hover:text-white hover:border-amber-500/40 flex items-center gap-1.5 active:scale-95 transition-colors shrink-0">
+                    <?= Icon::svg('box', 'w-3.5 h-3.5 text-zinc-400') ?> Stock Items
                 </a>
-                <a href="assets.php" class="h-9 px-3.5 rounded-xl bg-[#0D0F17] border border-white/10 text-zinc-300 hover:text-white hover:border-brand-500/40 flex items-center gap-1.5 active:scale-95 transition-all shrink-0">
-                    <span>🏗️</span> Asset Register
+                <a href="assets.php" class="h-9 px-3.5 rounded-xl bg-[#0D0F17] border border-white/10 text-zinc-300 hover:text-white hover:border-amber-500/40 flex items-center gap-1.5 active:scale-95 transition-colors shrink-0">
+                    <?= Icon::svg('building', 'w-3.5 h-3.5 text-zinc-400') ?> Asset Register
                 </a>
-                <a href="waste.php" class="h-9 px-3.5 rounded-xl bg-[#0D0F17] border border-white/10 text-zinc-300 hover:text-white hover:border-brand-500/40 flex items-center gap-1.5 active:scale-95 transition-all shrink-0">
-                    <span>🗑️</span> Log Waste
+                <a href="waste.php" class="h-9 px-3.5 rounded-xl bg-[#0D0F17] border border-white/10 text-zinc-300 hover:text-white hover:border-rose-500/40 flex items-center gap-1.5 active:scale-95 transition-colors shrink-0">
+                    <?= Icon::svg('trash', 'w-3.5 h-3.5 text-rose-400') ?> Log Waste
                 </a>
             </section>
 
@@ -259,9 +259,9 @@ if ($tStmt) {
                 </div>
 
                 <!-- Payment Pending / Due -->
-                <div class="kpi-card-glow rounded-2xl p-4 space-y-1 border-purple-500/30">
-                    <span class="text-xs text-purple-400 font-semibold block">Payment Due</span>
-                    <div id="kpiPaymentPending" class="text-xl font-black text-purple-400 font-mono">Rs.0</div>
+                <div class="kpi-card-glow rounded-2xl p-4 space-y-1 border-amber-500/30">
+                    <span class="text-xs text-amber-400 font-semibold block">Payment Due</span>
+                    <div id="kpiPaymentPending" class="text-xl font-bold text-amber-400 font-mono tabular-nums">Rs.0</div>
                     <span class="text-[10px] text-zinc-500">Unsettled checks</span>
                 </div>
 
@@ -319,8 +319,8 @@ if ($tStmt) {
 
                     <!-- Stream Cards Container -->
                     <div id="liveOrderCardsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <div class="col-span-full bg-[#0D0F17] border border-white/10 rounded-2xl p-12 text-center text-zinc-500">
-                            <div class="text-3xl mb-2 animate-pulse">⚡</div>
+                        <div class="col-span-full bg-[#0D0F17] border border-white/10 rounded-2xl p-12 text-center text-zinc-500 space-y-2">
+                            <div class="w-10 h-10 mx-auto rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center"><?= Icon::svg('bolt', 'w-5 h-5') ?></div>
                             <p class="font-semibold text-xs">Connecting to Operations Stream...</p>
                         </div>
                     </div>
@@ -333,7 +333,7 @@ if ($tStmt) {
                     <div class="bg-[#0D0F17] border border-white/10 rounded-2xl p-5 shadow-xl space-y-4">
                         <div class="flex items-center justify-between border-b border-white/[0.06] pb-3">
                             <h3 class="text-xs font-bold text-white flex items-center gap-2 uppercase tracking-wider font-mono">
-                                <span>👨‍🍳</span> Kitchen Station Capacity
+                                <span class="text-amber-400 inline-flex items-center"><?= Icon::svg('chef', 'w-4 h-4') ?></span> Kitchen Station Capacity
                             </h3>
                             <span id="kitchenCapacityMeter" class="px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 font-mono font-bold text-[10px]">0% Capacity</span>
                         </div>
@@ -376,25 +376,25 @@ if ($tStmt) {
                     <!-- B. PAYMENT METHODS & CASH FLOW MONITOR -->
                     <div class="bg-[#0D0F17] border border-white/10 rounded-2xl p-5 shadow-xl space-y-4">
                         <h3 class="text-xs font-bold text-white flex items-center gap-2 border-b border-white/[0.06] pb-3 uppercase tracking-wider font-mono">
-                            <span>💳</span> Settlements & Payment Split
+                            <span class="text-amber-400 inline-flex items-center"><?= Icon::svg('card', 'w-4 h-4') ?></span> Settlements &amp; Payment Split
                         </h3>
 
                         <div class="grid grid-cols-2 gap-2 text-xs">
                             <div class="bg-[#121520] p-3 rounded-xl border border-white/5">
-                                <span class="text-[10px] font-mono text-zinc-400 block">💵 Cash Drawer</span>
-                                <span id="payCash" class="font-mono font-bold text-white">Rs.0</span>
+                                <span class="text-[10px] font-mono text-zinc-400 flex items-center gap-1.5 mb-1"><?= Icon::svg('banknote', 'w-3 h-3 text-emerald-400') ?> Cash Drawer</span>
+                                <span id="payCash" class="font-mono font-bold text-white tabular-nums">Rs.0</span>
                             </div>
                             <div class="bg-[#121520] p-3 rounded-xl border border-white/5">
-                                <span class="text-[10px] font-mono text-zinc-400 block">📱 eSewa / QR</span>
-                                <span id="payEsewa" class="font-mono font-bold text-emerald-400">Rs.0</span>
+                                <span class="text-[10px] font-mono text-zinc-400 flex items-center gap-1.5 mb-1"><?= Icon::svg('smartphone', 'w-3 h-3 text-emerald-400') ?> eSewa / QR</span>
+                                <span id="payEsewa" class="font-mono font-bold text-emerald-400 tabular-nums">Rs.0</span>
                             </div>
                             <div class="bg-[#121520] p-3 rounded-xl border border-white/5">
-                                <span class="text-[10px] font-mono text-zinc-400 block">🟣 Khalti / Fonepay</span>
-                                <span id="payKhalti" class="font-mono font-bold text-purple-400">Rs.0</span>
+                                <span class="text-[10px] font-mono text-zinc-400 flex items-center gap-1.5 mb-1"><?= Icon::svg('scan', 'w-3 h-3 text-amber-400') ?> Khalti / Fonepay</span>
+                                <span id="payKhalti" class="font-mono font-bold text-amber-400 tabular-nums">Rs.0</span>
                             </div>
                             <div class="bg-[#121520] p-3 rounded-xl border border-white/5">
-                                <span class="text-[10px] font-mono text-zinc-400 block">💳 Credit / Debit Card</span>
-                                <span id="payCard" class="font-mono font-bold text-blue-400">Rs.0</span>
+                                <span class="text-[10px] font-mono text-zinc-400 flex items-center gap-1.5 mb-1"><?= Icon::svg('card', 'w-3 h-3 text-sky-400') ?> Credit / Debit Card</span>
+                                <span id="payCard" class="font-mono font-bold text-sky-400 tabular-nums">Rs.0</span>
                             </div>
                         </div>
                     </div>
@@ -403,9 +403,9 @@ if ($tStmt) {
                     <div class="bg-[#0D0F17] border border-white/10 rounded-2xl p-5 shadow-xl space-y-4">
                         <div class="flex items-center justify-between border-b border-white/[0.06] pb-3">
                             <h3 class="text-xs font-bold text-white flex items-center gap-2 uppercase tracking-wider font-mono">
-                                <span>⚠️</span> Critical Stock Triggers
+                                <span class="text-rose-400 inline-flex items-center"><?= Icon::svg('alert-triangle', 'w-4 h-4') ?></span> Critical Stock Triggers
                             </h3>
-                            <a href="inventory-items.php" class="text-[11px] text-brand-400 font-semibold hover:underline">Stock Ledger →</a>
+                            <a href="inventory-items.php" class="text-[11px] text-amber-400 font-semibold hover:underline">Stock Ledger →</a>
                         </div>
 
                         <div id="lowStockContainer" class="space-y-2">
@@ -419,27 +419,27 @@ if ($tStmt) {
                     <div class="bg-[#0D0F17] border border-white/10 rounded-2xl p-5 shadow-xl space-y-3">
                         <div class="flex items-center justify-between border-b border-white/[0.06] pb-3">
                             <h3 class="text-xs font-bold text-white flex items-center gap-2 uppercase tracking-wider font-mono">
-                                <span>🏗️</span> Capital Asset Health
+                                <span class="text-amber-400 inline-flex items-center"><?= Icon::svg('building', 'w-4 h-4') ?></span> Capital Asset Health
                             </h3>
-                            <a href="assets.php" class="text-[11px] text-brand-400 font-semibold hover:underline">Assets →</a>
+                            <a href="assets.php" class="text-[11px] text-amber-400 font-semibold hover:underline">Assets →</a>
                         </div>
 
                         <div class="grid grid-cols-2 gap-2 text-xs">
                             <div class="bg-[#121520] p-2.5 rounded-xl border border-white/5">
                                 <span class="text-[10px] font-mono text-zinc-400 block">Total Assets</span>
-                                <span id="assetTotalCnt" class="font-mono font-bold text-white">0</span>
+                                <span id="assetTotalCnt" class="font-mono font-bold text-white tabular-nums">0</span>
                             </div>
                             <div class="bg-[#121520] p-2.5 rounded-xl border border-white/5">
                                 <span class="text-[10px] font-mono text-zinc-400 block">In Maintenance</span>
-                                <span id="assetMaintCnt" class="font-mono font-bold text-amber-400">0</span>
+                                <span id="assetMaintCnt" class="font-mono font-bold text-amber-400 tabular-nums">0</span>
                             </div>
                             <div class="bg-[#121520] p-2.5 rounded-xl border border-white/5">
                                 <span class="text-[10px] font-mono text-zinc-400 block">Expiring Warranty</span>
-                                <span id="assetWarrCnt" class="font-mono font-bold text-rose-400">0</span>
+                                <span id="assetWarrCnt" class="font-mono font-bold text-rose-400 tabular-nums">0</span>
                             </div>
                             <div class="bg-[#121520] p-2.5 rounded-xl border border-white/5">
                                 <span class="text-[10px] font-mono text-zinc-400 block">Net Book Value</span>
-                                <span id="assetBookVal" class="font-mono font-bold text-emerald-400">Rs.0</span>
+                                <span id="assetBookVal" class="font-mono font-bold text-emerald-400 tabular-nums">Rs.0</span>
                             </div>
                         </div>
                     </div>
@@ -447,7 +447,7 @@ if ($tStmt) {
                     <!-- E. LIVE RECENT ACTIVITY FEED -->
                     <div class="bg-[#0D0F17] border border-white/10 rounded-2xl p-5 shadow-xl space-y-4">
                         <h3 class="text-xs font-bold text-white flex items-center gap-2 border-b border-white/[0.06] pb-3 uppercase tracking-wider font-mono">
-                            <span>⚡</span> Realtime Operations Stream
+                            <span class="text-amber-400 inline-flex items-center"><?= Icon::svg('bolt', 'w-4 h-4') ?></span> Realtime Operations Stream
                         </h3>
 
                         <div id="activityFeedContainer" class="space-y-2">
@@ -507,7 +507,7 @@ if ($tStmt) {
             };
             const m = map[state] || map.offline;
             badge.className = 'flex items-center gap-1.5 px-2.5 py-0.5 rounded-full ' + m.cls + ' text-[10px] font-mono font-bold uppercase tracking-wider';
-            badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full ' + m.dot + (m.ping ? ' animate-ping' : '') + '"></span> ' + m.label;
+            badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full ' + m.dot + '"></span> ' + m.label;
         }
 
         function backoffDelay() {
@@ -596,18 +596,18 @@ if ($tStmt) {
         }
 
         function loadingHtml() {
-            return `<div class="col-span-full bg-[#0D0F17] border border-white/10 rounded-2xl p-12 text-center text-zinc-500">
-                        <div class="text-3xl mb-2 animate-pulse">⚡</div>
+            return `<div class="col-span-full bg-[#0D0F17] border border-white/10 rounded-2xl p-12 text-center text-zinc-500 space-y-2">
+                        <div class="w-10 h-10 mx-auto rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center">${RMSIcon.svg('bolt', 'w-5 h-5')}</div>
                         <p class="font-semibold text-xs">Loading Live Orders Stream...</p>
                     </div>`;
         }
 
         function errorHtml(message) {
-            return `<div class="col-span-full bg-[#0D0F17] border border-rose-500/30 rounded-2xl p-12 text-center">
-                        <div class="text-3xl mb-2">📡</div>
+            return `<div class="col-span-full bg-[#0D0F17] border border-rose-500/30 rounded-2xl p-12 text-center space-y-2">
+                        <div class="w-10 h-10 mx-auto rounded-xl bg-rose-500/10 text-rose-400 flex items-center justify-center">${RMSIcon.svg('activity', 'w-5 h-5')}</div>
                         <h4 class="font-bold text-sm text-zinc-200">Unable to connect to live order service.</h4>
-                        <p class="text-xs text-zinc-500 mt-1">${esc(message || 'The live service is temporarily unavailable.')}</p>
-                        <button onclick="refreshDashboardStream()" class="mt-4 px-4 py-2 rounded-xl bg-brand-500 text-zinc-950 font-black text-xs shadow-lg shadow-brand-500/20 active:scale-95 transition-all">↻ Retry Live Stream</button>
+                        <p class="text-xs text-zinc-500">${esc(message || 'The live service is temporarily unavailable.')}</p>
+                        <button onclick="refreshDashboardStream()" class="mt-2 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-amber-500 text-zinc-950 font-bold text-xs shadow-lg shadow-amber-500/20 active:scale-95 transition-colors">${RMSIcon.svg('refresh', 'w-3.5 h-3.5')} Retry Live Stream</button>
                     </div>`;
         }
 
@@ -622,8 +622,8 @@ if ($tStmt) {
             if (!container) return;
             if (container.querySelector('.stream-stale-banner')) return;
             const banner = document.createElement('div');
-            banner.className = 'stream-stale-banner col-span-full flex items-center justify-between px-4 py-2 rounded-xl bg-orange-500/10 border border-orange-500/30 text-orange-400 text-[11px] font-bold';
-            banner.innerHTML = '<span>🟠 Reconnecting to live order service — showing latest cached data...</span><button onclick="refreshDashboardStream()" class="px-2.5 py-1 rounded-lg bg-zinc-800 text-brand-400 font-bold text-[10px]">Retry</button>';
+            banner.className = 'stream-stale-banner col-span-full flex items-center justify-between px-4 py-2 rounded-xl bg-orange-500/10 border border-orange-500/30 text-orange-400 text-[11px] font-semibold';
+            banner.innerHTML = '<span class="inline-flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-orange-400"></span> Reconnecting to live order service &mdash; showing latest cached data...</span><button onclick="refreshDashboardStream()" class="px-2.5 py-1 rounded-lg bg-zinc-800 text-amber-400 font-bold text-[10px]">Retry</button>';
             container.prepend(banner);
         }
 
@@ -710,10 +710,10 @@ if ($tStmt) {
             if (list.length === 0) {
                 setText('streamCountBadge', '0 Active');
                 container.innerHTML = `
-                    <div class="col-span-full bg-[#0D0F17] border border-white/10 rounded-2xl p-12 text-center text-zinc-500">
-                        <div class="text-3xl mb-2">🍽️</div>
+                    <div class="col-span-full bg-[#0D0F17] border border-white/10 rounded-2xl p-12 text-center text-zinc-500 space-y-2">
+                        <div class="w-10 h-10 mx-auto rounded-xl bg-zinc-800/80 text-zinc-400 flex items-center justify-center">${RMSIcon.svg('utensils', 'w-5 h-5')}</div>
                         <h4 class="font-bold text-sm text-zinc-300">No Active Kitchen Orders</h4>
-                        <p class="text-xs text-zinc-500 mt-1">All table tickets fulfilled and settled</p>
+                        <p class="text-xs text-zinc-500">All table tickets fulfilled and settled</p>
                     </div>
                 `;
                 return;
@@ -728,16 +728,16 @@ if ($tStmt) {
                 const customer = esc(o.customer_name || '');
                 const status = o.status || 'new';
 
-                let statusBadge = '<span class="px-2.5 py-0.5 rounded-full bg-brand-500/10 border border-brand-500/30 text-brand-400 font-mono font-bold text-[10px]">NEW</span>';
-                if (status === 'preparing') statusBadge = '<span class="px-2.5 py-0.5 rounded-full bg-blue-500/10 border border-blue-500/30 text-blue-400 font-mono font-bold text-[10px]">COOKING</span>';
-                if (status === 'ready') statusBadge = '<span class="px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 font-mono font-bold text-[10px]">READY</span>';
+                let statusBadge = '<span class="px-2.5 py-0.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 font-mono font-semibold text-[10px]">NEW</span>';
+                if (status === 'preparing') statusBadge = '<span class="px-2.5 py-0.5 rounded-full bg-sky-500/10 border border-sky-500/30 text-sky-400 font-mono font-semibold text-[10px]">COOKING</span>';
+                if (status === 'ready') statusBadge = '<span class="px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 font-mono font-semibold text-[10px]">READY</span>';
 
                 return `
-                    <div class="bg-[#0D0F17] border border-white/10 rounded-2xl p-4 space-y-3 shadow-lg hover:border-brand-500/40 transition-all duration-150">
+                    <div class="bg-[#0D0F17] border border-white/10 rounded-2xl p-4 space-y-3 shadow-lg hover:border-amber-500/40 transition-colors duration-150">
                         <div class="flex items-center justify-between border-b border-white/[0.06] pb-2.5">
                             <div>
                                 <div class="font-bold text-sm text-white tracking-tight">Order #${esc(o.id)} • Table ${table}</div>
-                                <div class="text-[10px] text-zinc-400 mt-0.5 font-mono">⏱ ${mins}m in queue${customer ? ' • ' + customer : ''}</div>
+                                <div class="text-[10px] text-zinc-400 mt-0.5 font-mono inline-flex items-center gap-1 tabular-nums">${RMSIcon.svg('clock', 'w-3 h-3')} ${mins}m in queue${customer ? ' • ' + customer : ''}</div>
                             </div>
                             ${statusBadge}
                         </div>
@@ -776,13 +776,13 @@ if ($tStmt) {
             container.innerHTML = list.map(a => `
                 <div class="flex items-center justify-between bg-[#121520] p-2.5 rounded-xl border border-rose-500/20 text-xs">
                     <div class="flex items-center gap-2">
-                        <span class="text-base">${a.alert_type === 'out_of_stock' ? '🚫' : '⚠️'}</span>
+                        <span class="w-7 h-7 rounded-lg bg-rose-500/15 text-rose-400 flex items-center justify-center shrink-0">${RMSIcon.svg(a.alert_type === 'out_of_stock' ? 'slash' : 'alert-triangle', 'w-3.5 h-3.5')}</span>
                         <div>
                             <span class="font-bold text-white">${esc(a.name)}</span>
                             <div class="text-[10px] text-rose-400 font-mono font-semibold">${String(a.alert_type || 'low').replace(/_/g, ' ').toUpperCase()} (${parseFloat(a.current_stock).toFixed(1)} left)</div>
                         </div>
                     </div>
-                    <a href="inventory-items.php" class="px-2.5 py-1 rounded-lg bg-white/[0.05] border border-white/10 text-brand-400 font-bold text-[11px] hover:bg-brand-500 hover:text-zinc-950 transition-colors">Order →</a>
+                    <a href="inventory-items.php" class="px-2.5 py-1 rounded-lg bg-white/[0.05] border border-white/10 text-amber-400 font-semibold text-[11px] hover:bg-amber-500 hover:text-zinc-950 transition-colors">Order →</a>
                 </div>
             `).join('');
         }

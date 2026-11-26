@@ -7,7 +7,7 @@ class CSRF {
      * Generate or return existing CSRF token for the session
      */
     public static function generateToken() {
-        if (session_status() === PHP_SESSION_NONE) {
+        if (session_status() === PHP_SESSION_NONE && !headers_sent()) {
             session_start();
         }
         if (empty($_SESSION['csrf_token'])) {
@@ -28,7 +28,7 @@ class CSRF {
      * Verify CSRF token from request
      */
     public static function verifyToken($token = null) {
-        if (session_status() === PHP_SESSION_NONE) {
+        if (session_status() === PHP_SESSION_NONE && !headers_sent()) {
             session_start();
         }
         
@@ -62,7 +62,8 @@ class CSRF {
                     exit;
                 }
 
-                die('<!DOCTYPE html><html lang="en" class="h-full bg-zinc-950 text-white"><head><meta charset="UTF-8"><title>403 CSRF Error</title><script src="https://cdn.tailwindcss.com"></script></head><body class="h-full flex items-center justify-center p-4 text-center"><div class="max-w-md bg-zinc-900 border border-zinc-800 p-8 rounded-3xl space-y-4"><div class="text-5xl">🛑</div><h1 class="text-xl font-black text-white">403 Security Check Failed</h1><p class="text-xs text-zinc-400">Invalid or missing CSRF token. Please refresh the page and try again.</p></div></body></html>');
+                $shieldIcon = Icon::svg('shield', 'w-7 h-7 text-rose-400');
+                die('<!DOCTYPE html><html lang="en" class="h-full bg-zinc-950 text-white"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>403 Security Check Failed</title><script src="https://cdn.tailwindcss.com"></script></head><body class="h-full flex items-center justify-center p-4 text-center font-sans antialiased"><div class="max-w-md w-full bg-zinc-900 border border-zinc-800 p-8 rounded-2xl space-y-4"><div class="w-14 h-14 rounded-2xl bg-rose-500/10 border border-rose-500/20 flex items-center justify-center mx-auto">' . $shieldIcon . '</div><h1 class="text-xl font-bold text-white tracking-tight">403 Security Check Failed</h1><p class="text-xs text-zinc-400 leading-relaxed">Invalid or missing CSRF token. Please refresh the page and try again.</p></div></body></html>');
             }
         }
     }

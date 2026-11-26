@@ -64,7 +64,7 @@ foreach ($data['tables'] as $table => $rows) {
     }
 
     // Verify table exists in destination database
-    $checkTbl = $conn->query("SHOW TABLES LIKE " . $conn->real_escape_string("'$table'"));
+    $checkTbl = $conn->query("SHOW TABLES LIKE '" . $conn->real_escape_string($table) . "'");
     if (!$checkTbl || $checkTbl->num_rows === 0) {
         echo "  ⚠️ Skipping unknown table: {$table}\n";
         continue;

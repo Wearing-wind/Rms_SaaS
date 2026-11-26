@@ -177,37 +177,41 @@ function updateCartPanel() {
         else desktopCheckoutBtn.classList.remove('opacity-50', 'pointer-events-none');
     }
 
+    const iconHtml = (name, cls) => (window.RMSIcon ? window.RMSIcon.svg(name, cls || 'w-4 h-4') : '');
     const htmlContent = isCartEmpty ? `
         <div class="text-center py-10 text-zinc-500">
-            <div class="text-4xl mb-2">🛒</div>
-            <p class="font-bold text-sm">Your cart is empty</p>
+            <div class="w-12 h-12 rounded-2xl bg-zinc-800/80 border border-zinc-700/60 flex items-center justify-center mx-auto mb-3 text-zinc-400">${iconHtml('shopping-cart', 'w-6 h-6')}</div>
+            <p class="font-bold text-sm text-zinc-300">Your cart is empty</p>
         </div>
     ` : cart.map((item, idx) => {
         let customText = '';
         if (item.customizations) {
-            if (item.customizations.spice_level) customText += `🌶️ ${item.customizations.spice_level}`;
+            if (item.customizations.spice_level) customText += `${item.customizations.spice_level}`;
             if (item.customizations.extras && item.customizations.extras.length > 0) {
-                const extraNames = item.customizations.extras.map(e => e.name).join(', ');
-                customText += ` | + ${extraNames}`;
+                const extraNames = item.customizations.extras.map(e => e.name || e).join(', ');
+                customText += (customText ? ' | ' : '') + `+ ${extraNames}`;
+            }
+            if (item.customizations.notes) {
+                customText += (customText ? ' | ' : '') + item.customizations.notes;
             }
         }
         return `
             <div class="bg-zinc-950/80 border border-zinc-800/60 rounded-2xl p-3 flex items-center justify-between gap-3">
                 <div class="flex items-center gap-2.5 min-w-0 flex-1">
-                    <div class="w-9 h-9 rounded-xl bg-zinc-900 border border-zinc-800 flex items-center justify-center text-base shrink-0">🍽️</div>
+                    <div class="w-9 h-9 rounded-xl bg-zinc-900 border border-zinc-800 flex items-center justify-center text-amber-400 shrink-0">${iconHtml('utensils', 'w-4 h-4')}</div>
                     <div class="min-w-0 flex-1">
-                        <div class="font-black text-xs text-white truncate">${item.name}</div>
+                        <div class="font-bold text-xs text-white truncate">${item.name}</div>
                         ${customText ? `<div class="text-[10px] text-zinc-400 truncate">${customText}</div>` : ''}
-                        <div class="text-xs font-black text-amber-400 mt-0.5">${formatPrice(item.price * item.quantity)}</div>
+                        <div class="text-xs font-bold text-amber-400 mt-0.5 tabular-nums">${formatPrice(item.price * item.quantity)}</div>
                     </div>
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
                     <div class="flex items-center gap-1.5 bg-zinc-900 border border-zinc-800 rounded-xl p-1">
-                        <button class="w-6 h-6 rounded-lg bg-zinc-800 text-white font-black text-xs flex items-center justify-center active:bg-amber-500 active:text-zinc-950" onclick="updateQuantityByIndex(${idx}, -1)">−</button>
-                        <span class="text-xs font-black text-white w-4 text-center">${item.quantity}</span>
-                        <button class="w-6 h-6 rounded-lg bg-zinc-800 text-white font-black text-xs flex items-center justify-center active:bg-amber-500 active:text-zinc-950" onclick="updateQuantityByIndex(${idx}, 1)">+</button>
+                        <button type="button" aria-label="Decrease quantity" class="w-6 h-6 rounded-lg bg-zinc-800 text-white font-bold text-xs flex items-center justify-center active:bg-amber-500 active:text-zinc-950" onclick="updateQuantityByIndex(${idx}, -1)">−</button>
+                        <span class="text-xs font-bold text-white w-4 text-center tabular-nums">${item.quantity}</span>
+                        <button type="button" aria-label="Increase quantity" class="w-6 h-6 rounded-lg bg-zinc-800 text-white font-bold text-xs flex items-center justify-center active:bg-amber-500 active:text-zinc-950" onclick="updateQuantityByIndex(${idx}, 1)">+</button>
                     </div>
-                    <button class="text-xs text-rose-400 font-bold px-1" onclick="removeFromCartByIndex(${idx})">✕</button>
+                    <button type="button" aria-label="Remove item" class="text-xs text-rose-400 hover:text-rose-300 font-bold p-1" onclick="removeFromCartByIndex(${idx})">${iconHtml('x', 'w-3.5 h-3.5')}</button>
                 </div>
             </div>
         `;
@@ -370,7 +374,7 @@ function addCustomToCart() {
 
 // Call Waiter API
 function callWaiter() {
-    const tableNum = new URLSearchParams(window.location.search).get('table') || '1';
+    const tableNum = new URLSearchParams(window.location.search).get('table') || '';
     fetch('api/call-waiter.php', {
         method: 'POST',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
@@ -379,7 +383,7 @@ function callWaiter() {
     .then(r => r.json())
     .then(data => {
         if (data.success) {
-            showToast(data.message || `🔔 Waiter call sent for Table ${tableNum}! Staff on the way.`, 'success');
+            showToast(data.message || 'Waiter call sent! Staff on the way.', 'success');
             if (navigator.vibrate) navigator.vibrate(80);
         } else {
             showToast(data.message || 'Failed to call waiter', 'warning');
@@ -390,12 +394,13 @@ function callWaiter() {
 
 // Animated Tick Modal Popup
 function showOrderPlacedTickModal(order, redirectUrl) {
+    const checkSvg = window.RMSIcon ? window.RMSIcon.svg('check', 'w-8 h-8 text-emerald-400', '2.5') : '✓';
     const modal = document.createElement('div');
     modal.className = 'fixed inset-0 z-50 flex items-center justify-center bg-zinc-950/90 backdrop-blur-md p-4';
     modal.innerHTML = `
-        <div class="bg-zinc-900 border border-zinc-800 rounded-3xl p-6 text-center max-w-xs w-full shadow-2xl scale-95 transition-transform duration-300">
-            <div class="w-16 h-16 rounded-full bg-emerald-500/20 border-2 border-emerald-500 flex items-center justify-center text-emerald-400 font-black text-3xl mx-auto mb-3">✓</div>
-            <h3 class="font-black text-white text-lg mb-1">Order Confirmed!</h3>
+        <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-6 text-center max-w-xs w-full shadow-2xl motion-modal-animate">
+            <div class="w-16 h-16 rounded-full bg-emerald-500/15 border-2 border-emerald-500 flex items-center justify-center mx-auto mb-3">${checkSvg}</div>
+            <h3 class="font-bold text-white text-lg mb-1">Order Confirmed</h3>
             <p class="text-xs text-zinc-400 mb-4">Order #${order.id} for Table ${order.table_number} has been sent to the kitchen.</p>
             <div class="w-full bg-zinc-950 rounded-full h-1.5 overflow-hidden">
                 <div class="bg-amber-500 h-full w-full animate-pulse"></div>
@@ -421,14 +426,18 @@ function showToast(message, type = 'info') {
     if (existing) existing.remove();
 
     const toast = document.createElement('div');
-    toast.className = 'spatial-toast fixed top-4 left-1/2 -translate-x-1/2 z-50 bg-zinc-900 border border-zinc-800 text-zinc-100 px-4 py-2.5 rounded-full shadow-2xl flex items-center gap-2 text-xs font-bold whitespace-nowrap';
+    toast.className = 'spatial-toast fixed top-4 left-1/2 -translate-x-1/2 z-50 bg-zinc-900/95 backdrop-blur-xl border border-zinc-800 text-zinc-100 px-4 py-2.5 rounded-full shadow-2xl flex items-center gap-2 text-xs font-semibold whitespace-nowrap';
 
-    let icon = 'ℹ️';
-    if (type === 'success') icon = '✅';
-    if (type === 'warning') icon = '⚠️';
-    if (type === 'error') icon = '❌';
+    const iconMap = {
+        success: ['check-circle', 'w-4 h-4 text-emerald-400'],
+        warning: ['alert-triangle', 'w-4 h-4 text-amber-400'],
+        error: ['alert-circle', 'w-4 h-4 text-rose-400'],
+        info: ['info', 'w-4 h-4 text-sky-400']
+    };
+    const [iconName, iconCls] = iconMap[type] || iconMap.info;
+    const iconHtml = window.RMSIcon ? window.RMSIcon.svg(iconName, iconCls) : '';
 
-    toast.innerHTML = `<span>${icon}</span> <span>${message}</span>`;
+    toast.innerHTML = `${iconHtml}<span>${message}</span>`;
     document.body.appendChild(toast);
 
     setTimeout(() => toast.remove(), 3500);
@@ -444,14 +453,14 @@ function callWaiterToTable(tableNum) {
     .then(r => r.json())
     .then(data => {
         if (data.success) {
-            showSpatialToast(`🔔 Waiter call sent for Table ${tableNum}! Staff on the way.`, 'success');
+            showToast(data.message || `Waiter call sent for Table ${tableNum}. Staff on the way.`, 'success');
             if (typeof playSuccessChime === 'function') playSuccessChime();
         } else {
-            showSpatialToast(data.message || 'Error sending waiter call.', 'warning');
+            showToast(data.message || 'Error sending waiter call.', 'warning');
         }
     })
-    .catch(err => {
-        showSpatialToast('Error calling waiter.', 'error');
+    .catch(() => {
+        showToast('Error calling waiter.', 'error');
     });
 }
 

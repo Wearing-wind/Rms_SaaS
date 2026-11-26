@@ -14,7 +14,7 @@ include 'includes/sidebar.php';
         <header class="sticky top-0 z-40 bg-zinc-950/90 backdrop-blur-xl border-b border-zinc-800/80 px-4 md:px-8 py-3.5">
             <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
                 <div>
-                    <h1 class="text-lg font-black text-white">🚚 Asset Transfers & Custody</h1>
+                    <h1 class="text-lg font-black text-white flex items-center gap-2"><?= Icon::svg('truck', 'w-5 h-5 text-amber-400') ?> Asset Transfers & Custody</h1>
                     <p class="text-xs text-zinc-400">Track equipment location movements & employee assignment changes</p>
                 </div>
                 <button onclick="openTransferModal()" class="h-10 px-4 rounded-2xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-black text-xs shadow-lg shadow-amber-500/20">
@@ -26,7 +26,7 @@ include 'includes/sidebar.php';
         <main class="max-w-7xl mx-auto px-4 md:px-8 pt-6 pb-12">
             <div class="bg-zinc-900/90 border border-zinc-800 rounded-3xl p-5 shadow-xl space-y-4">
                 <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
-                    <h2 class="text-sm font-black text-white">📜 Transfer Audit History</h2>
+                    <h2 class="text-sm font-black text-white flex items-center gap-2"><?= Icon::svg('clipboard', 'w-4 h-4 text-amber-400') ?> Transfer Audit History</h2>
                     <span class="text-xs text-zinc-500">Location & Employee Assignment Logs</span>
                 </div>
                 <div id="transferList" class="space-y-2">
@@ -40,8 +40,8 @@ include 'includes/sidebar.php';
     <div id="transferModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
         <div class="bg-zinc-900 border border-zinc-800 rounded-3xl w-full max-w-md shadow-2xl">
             <div class="p-5 border-b border-zinc-800 flex items-center justify-between">
-                <h2 class="text-sm font-black text-white">🚚 Record Asset Transfer</h2>
-                <button onclick="closeTransferModal()" class="text-zinc-400 hover:text-white text-lg">✕</button>
+                <h2 class="text-sm font-black text-white flex items-center gap-2"><?= Icon::svg('truck', 'w-4 h-4 text-amber-400') ?> Record Asset Transfer</h2>
+                <button onclick="closeTransferModal()" aria-label="Close" class="text-zinc-400 hover:text-white p-1"><?= Icon::svg('x', 'w-4 h-4') ?></button>
             </div>
             <form id="transferForm" class="p-5 space-y-4" onsubmit="saveTransfer(event)">
                 <input type="hidden" name="csrf_token" value="<?php echo $csrfToken; ?>">
@@ -84,7 +84,7 @@ include 'includes/sidebar.php';
                     <textarea name="reason" placeholder="e.g. Relocated for kitchen expansion" rows="2" class="w-full px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white outline-none resize-none focus:border-amber-500/50"></textarea>
                 </div>
 
-                <button type="submit" class="w-full h-11 rounded-2xl bg-amber-500 text-zinc-950 font-black text-xs shadow-lg shadow-amber-500/20">💾 Post Asset Transfer</button>
+                <button type="submit" class="w-full h-11 rounded-2xl bg-amber-500 text-zinc-950 font-black text-xs shadow-lg shadow-amber-500/20 inline-flex items-center justify-center gap-2"><?= Icon::svg('check', 'w-4 h-4') ?> Post Asset Transfer</button>
             </form>
         </div>
     </div>
@@ -125,19 +125,19 @@ include 'includes/sidebar.php';
             }
 
             list.innerHTML = items.map(t => `
-                <div class="bg-zinc-950 border border-zinc-800/80 rounded-2xl p-3 flex items-center justify-between hover:border-amber-500/30 transition-all">
+                <div class="bg-zinc-950 border border-zinc-800/80 rounded-2xl p-3 flex items-center justify-between hover:border-amber-500/30 transition-all tabular-nums">
                     <div class="flex items-center gap-3">
-                        <span class="text-xl">🚚</span>
+                        <span class="w-9 h-9 rounded-xl bg-zinc-900 border border-zinc-800 flex items-center justify-center text-amber-400">${RMSIcon.svg('truck', 'w-4 h-4')}</span>
                         <div>
                             <div class="text-xs font-bold text-white">${t.asset_name} <span class="text-amber-400 font-mono">(${t.asset_code})</span></div>
                             <div class="text-[10px] text-zinc-400 mt-0.5">
-                                Location: <span class="text-zinc-500">${t.from_location||'?'}</span> → <strong class="text-amber-400">${t.to_location||'?'}</strong>
+                                Location: <span class="text-zinc-500">${t.from_location||'?'}</span> &rarr; <strong class="text-amber-400">${t.to_location||'?'}</strong>
                                 ${t.to_employee ? `· Custodian: <strong class="text-zinc-300">${t.to_employee}</strong>` : ''}
                             </div>
                         </div>
                     </div>
                     <div class="text-right">
-                        <div class="text-xs font-bold text-zinc-300">📅 ${t.transfer_date}</div>
+                        <div class="text-xs font-bold text-zinc-300 inline-flex items-center gap-1 justify-end">${RMSIcon.svg('calendar', 'w-3 h-3 text-zinc-400')} ${t.transfer_date}</div>
                         <div class="text-[10px] text-zinc-500">By: ${t.transferred_by||'admin'}</div>
                     </div>
                 </div>

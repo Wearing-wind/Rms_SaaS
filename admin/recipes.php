@@ -10,7 +10,7 @@ include 'includes/sidebar.php';
     <div class="md:pl-64 min-h-screen">
         <header class="sticky top-0 z-40 bg-zinc-950/90 backdrop-blur-xl border-b border-zinc-800/80 px-4 md:px-8 py-3.5">
             <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
-                <div><h1 class="text-lg font-black text-white">🍳 Recipe Management</h1><p class="text-xs text-zinc-400">Bill of Materials — link menu items to inventory ingredients</p></div>
+                <div><h1 class="text-lg font-black text-white flex items-center gap-2"><?= Icon::svg('chef-hat', 'w-5 h-5 text-amber-400') ?> Recipe Management</h1><p class="text-xs text-zinc-400">Bill of Materials — link menu items to inventory ingredients</p></div>
                 <button onclick="openModal()" class="h-10 px-4 rounded-2xl bg-amber-500 text-zinc-950 font-black text-xs shadow-lg shadow-amber-500/20">+ New Recipe</button>
             </div>
         </header>
@@ -26,7 +26,7 @@ include 'includes/sidebar.php';
         <div class="bg-zinc-900 border border-zinc-800 rounded-3xl w-full max-w-2xl max-h-[90vh] overflow-y-auto no-scrollbar shadow-2xl">
             <div class="p-5 border-b border-zinc-800 flex items-center justify-between">
                 <h2 id="mTitle" class="text-sm font-black text-white">New Recipe</h2>
-                <button onclick="closeModal()" class="text-zinc-400 hover:text-white text-lg">✕</button>
+                <button onclick="closeModal()" aria-label="Close" class="text-zinc-400 hover:text-white p-1"><?= Icon::svg('x', 'w-4 h-4') ?></button>
             </div>
             <form id="rForm" class="p-5 space-y-4" onsubmit="save(event)">
                 <input type="hidden" name="csrf_token" value="<?php echo $csrfToken; ?>">
@@ -46,13 +46,13 @@ include 'includes/sidebar.php';
                 </div>
                 <div>
                     <div class="flex items-center justify-between mb-2">
-                        <label class="text-[11px] text-zinc-400 font-bold">🥬 Ingredients</label>
+                        <label class="text-[11px] text-zinc-400 font-bold flex items-center gap-1.5"><?= Icon::svg('utensils', 'w-3.5 h-3.5 text-amber-400') ?> Ingredients</label>
                         <button type="button" onclick="addIngredient()" class="text-[10px] text-amber-400 font-bold">+ Add Ingredient</button>
                     </div>
                     <div id="ingredients" class="space-y-2"></div>
-                    <div id="recipeCost" class="mt-2 text-right text-xs font-black text-amber-400">Estimated Cost: Rs.0</div>
+                    <div id="recipeCost" class="mt-2 text-right text-xs font-black text-amber-400 tabular-nums">Estimated Cost: Rs.0</div>
                 </div>
-                <button type="submit" class="w-full h-11 rounded-2xl bg-amber-500 text-zinc-950 font-black text-xs shadow-lg shadow-amber-500/20">💾 Save Recipe</button>
+                <button type="submit" class="w-full h-11 rounded-2xl bg-amber-500 text-zinc-950 font-black text-xs shadow-lg shadow-amber-500/20 inline-flex items-center justify-center gap-2"><?= Icon::svg('check', 'w-4 h-4') ?> Save Recipe</button>
             </form>
         </div>
     </div>
@@ -80,7 +80,7 @@ include 'includes/sidebar.php';
             const j = await r.json();
             const el = document.getElementById('recipeList');
             const items = j.recipes||[];
-            if (items.length===0) { el.innerHTML='<div class="col-span-full text-center py-12"><div class="text-4xl mb-3">🍳</div><div class="text-zinc-500 text-sm">No recipes yet</div></div>'; return; }
+            if (items.length===0) { el.innerHTML=`<div class="col-span-full text-center py-12"><div class="w-12 h-12 mx-auto mb-3 rounded-2xl bg-zinc-900 border border-zinc-800 flex items-center justify-center text-zinc-500">${RMSIcon.svg('chef-hat', 'w-6 h-6')}</div><div class="text-zinc-500 text-sm">No recipes yet</div></div>`; return; }
             el.innerHTML = items.map(r => {
                 const cost = parseFloat(r.recipe_cost||0);
                 const price = parseFloat(r.menu_price||0);
@@ -117,7 +117,7 @@ include 'includes/sidebar.php';
                     <option value="">Unit</option>
                     ${units.map(u=>`<option value="${u.id}" ${data.unit_id==u.id?'selected':''}>${u.abbreviation}</option>`).join('')}
                 </select>
-                <button type="button" onclick="this.closest('.ing-row').remove();calcCost()" class="col-span-1 h-9 rounded-lg bg-zinc-950 border border-zinc-800 text-rose-400 text-xs">✕</button>
+                <button type="button" onclick="this.closest('.ing-row').remove();calcCost()" aria-label="Remove ingredient" class="col-span-1 h-9 rounded-lg bg-zinc-950 border border-zinc-800 text-rose-400 flex items-center justify-center">${RMSIcon.svg('x', 'w-3.5 h-3.5')}</button>
             `;
             div.querySelector('.ing-item').addEventListener('change', calcCost);
             div.querySelector('.ing-qty').addEventListener('input', calcCost);

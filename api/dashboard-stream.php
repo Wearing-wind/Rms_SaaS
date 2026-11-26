@@ -437,15 +437,15 @@ try {
     // 12. LIVE ACTIVITY STREAM FEED (tenant scoped)
     $activity_feed = [];
     $feedStmt = $conn->prepare("
-        (SELECT 'order' AS type, CONCAT('🍽 Order #', o.id, ' placed for Table ', o.table_number, ' (Rs. ', o.total_amount, ')') AS event_text, o.created_at, 'Customer' AS actor, CONCAT('order:', o.id) AS reference_id FROM orders o WHERE o.restaurant_id = ? AND o.created_at >= ?)
+        (SELECT 'order' AS type, CONCAT('Order #', o.id, ' placed for Table ', o.table_number, ' (Rs. ', o.total_amount, ')') AS event_text, o.created_at, 'Customer' AS actor, CONCAT('order:', o.id) AS reference_id FROM orders o WHERE o.restaurant_id = ? AND o.created_at >= ?)
         UNION ALL
-        (SELECT 'payment' AS type, CONCAT('💳 Payment received for Table ', o.table_number, ' (Rs. ', o.total_amount, ')'), o.updated_at, 'Staff', CONCAT('order:', o.id) FROM orders o WHERE o.restaurant_id = ? AND o.payment_status = 'paid' AND o.updated_at >= ?)
+        (SELECT 'payment' AS type, CONCAT('Payment received for Table ', o.table_number, ' (Rs. ', o.total_amount, ')'), o.updated_at, 'Staff', CONCAT('order:', o.id) FROM orders o WHERE o.restaurant_id = ? AND o.payment_status = 'paid' AND o.updated_at >= ?)
         UNION ALL
-        (SELECT 'waiter' AS type, CONCAT('🔔 Table ', wc.table_number, ' requested waiter assistance'), wc.created_at, 'Customer', CONCAT('waiter:', wc.id) FROM waiter_calls wc WHERE wc.restaurant_id = ? AND wc.status = 'pending')
+        (SELECT 'waiter' AS type, CONCAT('Table ', wc.table_number, ' requested waiter assistance'), wc.created_at, 'Customer', CONCAT('waiter:', wc.id) FROM waiter_calls wc WHERE wc.restaurant_id = ? AND wc.status = 'pending')
         UNION ALL
-        (SELECT 'inventory' AS type, CONCAT('🗑 Waste logged: ', w.quantity, ' units (Rs. ', w.total_cost, ')'), w.created_at, 'Staff', CONCAT('waste:', w.id) FROM inventory_waste w WHERE w.restaurant_id = ? AND w.created_at >= ?)
+        (SELECT 'inventory' AS type, CONCAT('Waste logged: ', w.quantity, ' units (Rs. ', w.total_cost, ')'), w.created_at, 'Staff', CONCAT('waste:', w.id) FROM inventory_waste w WHERE w.restaurant_id = ? AND w.created_at >= ?)
         UNION ALL
-        (SELECT 'asset' AS type, CONCAT('🔧 Maintenance scheduled for ', COALESCE(am.technician, 'Staff'), ' (Cost: Rs. ', am.cost, ')'), am.created_at, 'System', CONCAT('maintenance:', am.id) FROM asset_maintenance am WHERE am.restaurant_id = ? AND am.created_at >= ?)
+        (SELECT 'asset' AS type, CONCAT('Maintenance scheduled for ', COALESCE(am.technician, 'Staff'), ' (Cost: Rs. ', am.cost, ')'), am.created_at, 'System', CONCAT('maintenance:', am.id) FROM asset_maintenance am WHERE am.restaurant_id = ? AND am.created_at >= ?)
         ORDER BY created_at DESC LIMIT 12
     ");
     if ($feedStmt) {

@@ -40,8 +40,10 @@ if (!empty($sett['logo'])) {
     <title>Restaurant Settings — RMS SaaS</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
-        tailwind.config = { theme: { extend: { colors: { amber: { 500: '#f59e0b', 600: '#d97706' } } } } }
+        tailwind.config = { theme: { extend: { fontFamily: { sans: ["-apple-system", "BlinkMacSystemFont", "SF Pro Text", "system-ui", "sans-serif"] }, colors: { amber: { 500: '#f59e0b', 600: '#d97706' } } } } }
     </script>
+    <link rel="stylesheet" href="../css/elevation.css">
+    <script src="../js/icons.js"></script>
 </head>
 <body class="min-h-full pb-12 font-sans antialiased">
     <?php include 'includes/sidebar.php'; ?>
@@ -53,20 +55,20 @@ if (!empty($sett['logo'])) {
                 <p class="text-xs text-zinc-400">Configure Restaurant Info, Tax (VAT), Service Charge, Receipts, Loyalty & POS Behavior</p>
             </div>
             <button type="button" id="stickySaveBtn" onclick="saveSettings()"
-                    class="px-4 py-2 rounded-xl bg-amber-500 text-zinc-950 font-black text-xs active:scale-95 shadow-lg shadow-amber-500/20 disabled:opacity-50 disabled:cursor-not-allowed">
-                💾 Save Settings
+                    class="px-4 py-2 rounded-xl bg-amber-500 text-zinc-950 font-black text-xs active:scale-95 shadow-lg shadow-amber-500/20 disabled:opacity-50 disabled:cursor-not-allowed inline-flex items-center gap-1.5">
+                <?= Icon::svg('check', 'w-3.5 h-3.5') ?> Save Settings
             </button>
         </header>
 
         <main class="max-w-4xl mx-auto px-4 md:px-8 pt-6 space-y-6">
 
             <?php if ($success): ?>
-                <div class="p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-bold">✅ <?= htmlspecialchars($success) ?></div>
+                <div class="p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-bold flex items-center gap-2"><?= Icon::svg('check-circle', 'w-4 h-4 shrink-0') ?><span><?= htmlspecialchars($success) ?></span></div>
             <?php endif; ?>
 
             <?php if (!empty($errors)): ?>
                 <div class="p-3.5 rounded-2xl bg-red-500/10 border border-red-500/30 text-red-400 text-xs font-bold space-y-1">
-                    <div>❌ Settings could not be saved:</div>
+                    <div class="flex items-center gap-1.5"><?= Icon::svg('alert-circle', 'w-4 h-4 shrink-0') ?> Settings could not be saved:</div>
                     <ul class="list-disc list-inside font-semibold">
                         <?php foreach ($errors as $err): ?>
                             <li><?= htmlspecialchars($err) ?></li>
@@ -89,7 +91,7 @@ if (!empty($sett['logo'])) {
                         <div>
                             <label class="block font-bold text-zinc-300 mb-1">Logo</label>
                             <input type="file" name="logo" id="logoInput" accept="image/jpeg,image/png,image/webp"
-                                   class="w-full h-10 bg-zinc-950 border border-zinc-800 rounded-xl px-2 text-[11px] text-zinc-400 file:mr-2 file:rounded-lg file:border-0 file:bg-amber-500 file:px-3 file:py-2 file:text-zinc-950 file:font-bold file:text-[11px] file:cursor-pointer">
+                                   class="w-full h-10 bg-zinc-950 border border-zinc-800 rounded-xl px-2 text-[11px] text-zinc-200 file:mr-2 file:rounded-lg file:border-0 file:bg-zinc-800 file:px-3 file:py-2 file:text-amber-400 file:font-bold file:text-[11px] file:cursor-pointer">
                             <?php if ($logoUrl): ?>
                                 <div class="mt-2 flex items-center gap-2">
                                     <img src="<?= htmlspecialchars($logoUrl) ?>" alt="Logo" class="w-10 h-10 rounded-lg object-cover border border-zinc-700" id="logoPreview">
@@ -97,7 +99,7 @@ if (!empty($sett['logo'])) {
                                 </div>
                             <?php else: ?>
                                 <div class="mt-2 hidden" id="logoPreviewWrap">
-                                    <img id="logoPreview" alt="Logo preview" class="w-10 h-10 rounded-lg object-cover border border-zinc-700">
+                                    <img id="logoPreview" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Logo preview" class="w-10 h-10 rounded-lg object-cover border border-zinc-700">
                                 </div>
                             <?php endif; ?>
                         </div>
@@ -224,7 +226,7 @@ if (!empty($sett['logo'])) {
                 </div>
 
                 <div class="space-y-4" data-section="4">
-                    <h2 class="text-sm font-black text-white border-b border-zinc-800 pb-2">4. 🎁 Loyalty Program Settings</h2>
+                    <h2 class="text-sm font-black text-white border-b border-zinc-800 pb-2 flex items-center gap-2"><?= Icon::svg('gift', 'w-4 h-4 text-amber-400') ?> 4. Loyalty Program Settings</h2>
 
                     <div class="p-4 rounded-2xl bg-zinc-950 border border-zinc-800 space-y-4">
                         <div class="flex items-center justify-between">
@@ -332,8 +334,8 @@ if (!empty($sett['logo'])) {
 
                 <div class="pt-2">
                     <button type="submit" id="bottomSaveBtn"
-                            class="w-full py-3 rounded-xl bg-amber-500 text-zinc-950 font-black text-xs active:scale-95 shadow-lg shadow-amber-500/20 disabled:opacity-50 disabled:cursor-not-allowed">
-                        💾 Save Restaurant Settings
+                            class="w-full py-3 rounded-xl bg-amber-500 text-zinc-950 font-black text-xs active:scale-95 shadow-lg shadow-amber-500/20 disabled:opacity-50 disabled:cursor-not-allowed inline-flex items-center justify-center gap-1.5">
+                        <?= Icon::svg('check', 'w-4 h-4') ?> Save Restaurant Settings
                     </button>
                 </div>
             </form>
@@ -354,8 +356,8 @@ if (!empty($sett['logo'])) {
                 }
                 stickyBtn.disabled = true;
                 bottomBtn.disabled = true;
-                stickyBtn.textContent = '💾 Saving…';
-                bottomBtn.textContent = '💾 Saving…';
+                stickyBtn.textContent = 'Saving…';
+                bottomBtn.textContent = 'Saving…';
                 form.submit();
             };
 

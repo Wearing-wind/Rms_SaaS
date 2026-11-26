@@ -14,7 +14,7 @@ include 'includes/sidebar.php';
         <header class="sticky top-0 z-40 bg-zinc-950/90 backdrop-blur-xl border-b border-zinc-800/80 px-4 md:px-8 py-3.5">
             <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
                 <div>
-                    <h1 class="text-lg font-black text-white">🏷️ Inventory Categories</h1>
+                    <h1 class="text-lg font-black text-white flex items-center gap-2"><?= Icon::svg('tag', 'w-5 h-5 text-amber-400') ?> Inventory Categories</h1>
                     <p class="text-xs text-zinc-400">Classify stock items (Vegetables, Meat, Seafood, Dairy, Spices, Packaging, etc.)</p>
                 </div>
                 <button onclick="openCategoryModal()" class="h-10 px-4 rounded-2xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-black text-xs shadow-lg shadow-amber-500/20">
@@ -35,7 +35,7 @@ include 'includes/sidebar.php';
         <div class="bg-zinc-900 border border-zinc-800 rounded-3xl w-full max-w-md shadow-2xl">
             <div class="p-5 border-b border-zinc-800 flex items-center justify-between">
                 <h2 id="modalTitle" class="text-sm font-black text-white">Add Inventory Category</h2>
-                <button onclick="closeCategoryModal()" class="text-zinc-400 hover:text-white text-lg">✕</button>
+                <button onclick="closeCategoryModal()" aria-label="Close" class="text-zinc-400 hover:text-white p-1"><?= Icon::svg('x', 'w-4 h-4') ?></button>
             </div>
             <form id="categoryForm" class="p-5 space-y-4" onsubmit="saveCategory(event)">
                 <input type="hidden" name="csrf_token" value="<?php echo $csrfToken; ?>">
@@ -47,8 +47,8 @@ include 'includes/sidebar.php';
                 </div>
                 <div class="grid grid-cols-2 gap-3">
                     <div>
-                        <label class="text-[11px] text-zinc-400 font-bold block mb-1">Icon Emoji</label>
-                        <input type="text" name="icon" id="fIcon" value="📦" class="w-full h-10 px-3 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white outline-none text-center">
+                        <label class="text-[11px] text-zinc-400 font-bold block mb-1">Icon Key</label>
+                        <input type="text" name="icon" id="fIcon" value="box" placeholder="box, coffee, utensils..." class="w-full h-10 px-3 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white outline-none text-center">
                     </div>
                     <div>
                         <label class="text-[11px] text-zinc-400 font-bold block mb-1">Display Order</label>
@@ -59,7 +59,7 @@ include 'includes/sidebar.php';
                     <label class="text-[11px] text-zinc-400 font-bold block mb-1">Description</label>
                     <textarea name="description" id="fDesc" rows="2" placeholder="Brief notes about this category" class="w-full px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white outline-none resize-none"></textarea>
                 </div>
-                <button type="submit" class="w-full h-11 rounded-2xl bg-amber-500 text-zinc-950 font-black text-xs shadow-lg shadow-amber-500/20">💾 Save Category</button>
+                <button type="submit" class="w-full h-11 rounded-2xl bg-amber-500 text-zinc-950 font-black text-xs shadow-lg shadow-amber-500/20 inline-flex items-center justify-center gap-2"><?= Icon::svg('check', 'w-4 h-4') ?> Save Category</button>
             </form>
         </div>
     </div>
@@ -67,6 +67,7 @@ include 'includes/sidebar.php';
     <script>
         const API = '../api/inventory.php';
         const CSRF = '<?php echo $csrfToken; ?>';
+        const escInvCat = s => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 
         async function loadCategories() {
             const r = await fetch(API + '?action=list_categories');
@@ -83,17 +84,17 @@ include 'includes/sidebar.php';
             grid.innerHTML = items.map(c => `
                 <div class="bg-zinc-900/90 border border-zinc-800 rounded-3xl p-5 space-y-3 shadow-lg hover:border-amber-500/30 transition-all">
                     <div class="flex items-center justify-between">
-                        <div class="w-12 h-12 rounded-2xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-2xl">
-                            ${c.icon || '📦'}
+                        <div class="w-12 h-12 rounded-2xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400">
+                            ${RMSIcon.fromLegacy(c.icon || 'box', 'w-5 h-5', 'box')}
                         </div>
                         <div class="flex items-center gap-1">
-                            <button onclick="editCategory(${c.id}, '${c.name.replace(/'/g,"\\'")}', '${c.icon||'📦'}', '${(c.description||'').replace(/'/g,"\\'")}', ${c.display_order||0})" class="p-2 text-zinc-400 hover:text-amber-400 text-xs font-bold">✏️ Edit</button>
-                            <button onclick="deleteCategory(${c.id})" class="p-2 text-rose-400 hover:text-rose-300 text-xs font-bold">🗑️</button>
+                            <button onclick="editCategory(${Number(c.id)}, '${escInvCat((c.name||'').replace(/'/g,"\\'"))}', '${escInvCat((c.icon||'box').replace(/'/g,"\\'"))}', '${escInvCat((c.description||'').replace(/'/g,"\\'"))}', ${Number(c.display_order||0)})" class="p-2 text-zinc-400 hover:text-amber-400 text-xs font-bold inline-flex items-center gap-1">${RMSIcon.svg('edit', 'w-3.5 h-3.5')} Edit</button>
+                            <button onclick="deleteCategory(${Number(c.id)})" aria-label="Delete category" class="p-2 text-rose-400 hover:text-rose-300 text-xs font-bold">${RMSIcon.svg('trash', 'w-3.5 h-3.5')}</button>
                         </div>
                     </div>
                     <div>
-                        <h3 class="text-sm font-black text-white">${c.name}</h3>
-                        <p class="text-xs text-zinc-500 mt-1">${c.description || 'No description provided'}</p>
+                        <h3 class="text-sm font-black text-white">${escInvCat(c.name)}</h3>
+                        <p class="text-xs text-zinc-500 mt-1">${escInvCat(c.description) || 'No description provided'}</p>
                     </div>
                     <div class="pt-2 border-t border-zinc-800/80 flex justify-between text-[10px] text-zinc-500">
                         <span>Order: ${c.display_order||0}</span>

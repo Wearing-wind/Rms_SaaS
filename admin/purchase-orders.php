@@ -10,7 +10,7 @@ include 'includes/sidebar.php';
     <div class="md:pl-64 min-h-screen">
         <header class="sticky top-0 z-40 bg-zinc-950/90 backdrop-blur-xl border-b border-zinc-800/80 px-4 md:px-8 py-3.5">
             <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
-                <div><h1 class="text-lg font-black text-white">🛒 Purchase Orders</h1><p class="text-xs text-zinc-400">Manage procurement & vendor orders</p></div>
+                <div><h1 class="text-lg font-black text-white flex items-center gap-2"><?= Icon::svg('shopping-cart', 'w-5 h-5 text-amber-400') ?> Purchase Orders</h1><p class="text-xs text-zinc-400">Manage procurement & vendor orders</p></div>
                 <div class="flex items-center gap-2">
                     <select id="filterStatus" onchange="loadPOs()" class="h-10 px-3 rounded-2xl bg-zinc-900 border border-zinc-800 text-xs text-white outline-none">
                         <option value="">All Status</option>
@@ -34,7 +34,7 @@ include 'includes/sidebar.php';
         <div class="bg-zinc-900 border border-zinc-800 rounded-3xl w-full max-w-2xl max-h-[90vh] overflow-y-auto no-scrollbar shadow-2xl">
             <div class="p-5 border-b border-zinc-800 flex items-center justify-between">
                 <h2 id="poTitle" class="text-sm font-black text-white">New Purchase Order</h2>
-                <button onclick="closePOModal()" class="text-zinc-400 hover:text-white text-lg">✕</button>
+                <button onclick="closePOModal()" aria-label="Close" class="text-zinc-400 hover:text-white p-1"><?= Icon::svg('x', 'w-4 h-4') ?></button>
             </div>
             <form id="poForm" class="p-5 space-y-4" onsubmit="savePO(event)">
                 <input type="hidden" name="csrf_token" value="<?php echo $csrfToken; ?>">
@@ -66,7 +66,7 @@ include 'includes/sidebar.php';
                     <div><label class="text-[11px] text-zinc-400 font-bold block mb-1">Total</label>
                         <div id="poTotal" class="h-10 px-3 rounded-xl bg-zinc-950 border border-amber-500/30 flex items-center text-sm font-black text-amber-400">Rs.0</div></div>
                 </div>
-                <button type="submit" class="w-full h-11 rounded-2xl bg-amber-500 text-zinc-950 font-black text-xs shadow-lg shadow-amber-500/20">💾 Save Purchase Order</button>
+                <button type="submit" class="w-full h-11 rounded-2xl bg-amber-500 text-zinc-950 font-black text-xs shadow-lg shadow-amber-500/20 inline-flex items-center justify-center gap-2"><?= Icon::svg('check', 'w-4 h-4') ?> Save Purchase Order</button>
             </form>
         </div>
     </div>
@@ -95,16 +95,16 @@ include 'includes/sidebar.php';
         }
 
         function statusBadge(s) {
-            const colors = {draft:'zinc',approved:'blue',ordered:'purple',partial:'amber',received:'emerald',payment_pending:'orange',completed:'emerald',cancelled:'rose'};
+            const colors = {draft:'zinc',approved:'blue',ordered:'amber',partial:'amber',received:'emerald',payment_pending:'orange',completed:'emerald',cancelled:'rose'};
             const c = colors[s]||'zinc';
             return `<span class="px-2 py-0.5 rounded-full bg-${c}-500/10 border border-${c}-500/30 text-${c}-400 text-[9px] font-black uppercase">${s.replace('_',' ')}</span>`;
         }
 
         function renderPOs(orders) {
             const el = document.getElementById('poList');
-            if (orders.length===0) { el.innerHTML='<div class="text-center py-12"><div class="text-4xl mb-3">🛒</div><div class="text-zinc-500 text-sm">No purchase orders</div></div>'; return; }
+            if (orders.length===0) { el.innerHTML=`<div class="text-center py-12"><div class="w-12 h-12 mx-auto mb-3 rounded-2xl bg-zinc-900 border border-zinc-800 flex items-center justify-center text-zinc-500">${RMSIcon.svg('shopping-cart', 'w-6 h-6')}</div><div class="text-zinc-500 text-sm">No purchase orders</div></div>`; return; }
             el.innerHTML = orders.map(o => `
-                <div class="bg-zinc-900/90 border border-zinc-800 rounded-2xl p-4 hover:border-amber-500/30 transition-all">
+                <div class="bg-zinc-900/90 border border-zinc-800 rounded-2xl p-4 hover:border-amber-500/30 transition-all tabular-nums">
                     <div class="flex items-center justify-between mb-2">
                         <div class="flex items-center gap-3">
                             <span class="text-xs font-black text-amber-400">${o.po_number}</span>
@@ -112,19 +112,19 @@ include 'includes/sidebar.php';
                         </div>
                         <span class="text-lg font-black text-white">Rs.${parseFloat(o.total_amount).toLocaleString()}</span>
                     </div>
-                    <div class="grid grid-cols-4 gap-4 text-[10px] text-zinc-400 mb-3">
-                        <div>🏭 ${o.supplier_name||'—'}</div>
-                        <div>📦 ${o.item_count} items</div>
-                        <div>📅 ${o.order_date||'—'}</div>
-                        <div>⏰ ETA: ${o.expected_date||'—'}</div>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 text-[10px] text-zinc-400 mb-3">
+                        <div class="inline-flex items-center gap-1">${RMSIcon.svg('building', 'w-3 h-3 text-zinc-500')} ${o.supplier_name||'—'}</div>
+                        <div class="inline-flex items-center gap-1">${RMSIcon.svg('box', 'w-3 h-3 text-zinc-500')} ${o.item_count} items</div>
+                        <div class="inline-flex items-center gap-1">${RMSIcon.svg('calendar', 'w-3 h-3 text-zinc-500')} ${o.order_date||'—'}</div>
+                        <div class="inline-flex items-center gap-1">${RMSIcon.svg('clock', 'w-3 h-3 text-zinc-500')} ETA: ${o.expected_date||'—'}</div>
                     </div>
-                    <div class="flex gap-1.5">
-                        ${o.status==='draft' ? `<button onclick="updatePOStatus(${o.id},'approved')" class="h-7 px-3 rounded-lg bg-blue-500/10 border border-blue-500/30 text-blue-400 text-[10px] font-bold">✅ Approve</button>` : ''}
-                        ${o.status==='approved' ? `<button onclick="updatePOStatus(${o.id},'ordered')" class="h-7 px-3 rounded-lg bg-purple-500/10 border border-purple-500/30 text-purple-400 text-[10px] font-bold">📤 Mark Ordered</button>` : ''}
-                        ${['ordered','partial'].includes(o.status) ? `<a href="goods-receiving.php?po_id=${o.id}" class="h-7 px-3 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-[10px] font-bold flex items-center">📥 Receive</a>` : ''}
-                        ${o.status==='received' ? `<button onclick="updatePOStatus(${o.id},'payment_pending')" class="h-7 px-3 rounded-lg bg-orange-500/10 border border-orange-500/30 text-orange-400 text-[10px] font-bold">💳 Payment Pending</button>` : ''}
-                        ${['received','payment_pending'].includes(o.status) ? `<button onclick="updatePOStatus(${o.id},'completed')" class="h-7 px-3 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-[10px] font-bold">🏁 Complete</button>` : ''}
-                        ${o.status!=='cancelled'&&o.status!=='completed' ? `<button onclick="updatePOStatus(${o.id},'cancelled')" class="h-7 px-3 rounded-lg bg-rose-500/10 border border-rose-500/30 text-rose-400 text-[10px] font-bold">❌ Cancel</button>` : ''}
+                    <div class="flex gap-1.5 flex-wrap">
+                        ${o.status==='draft' ? `<button onclick="updatePOStatus(${o.id},'approved')" class="h-7 px-3 rounded-lg bg-blue-500/10 border border-blue-500/30 text-blue-400 text-[10px] font-bold inline-flex items-center gap-1">${RMSIcon.svg('check', 'w-3 h-3')} Approve</button>` : ''}
+                        ${o.status==='approved' ? `<button onclick="updatePOStatus(${o.id},'ordered')" class="h-7 px-3 rounded-lg bg-amber-500/10 border border-amber-500/30 text-amber-400 text-[10px] font-bold inline-flex items-center gap-1">${RMSIcon.svg('arrow-up-right', 'w-3 h-3')} Mark Ordered</button>` : ''}
+                        ${['ordered','partial'].includes(o.status) ? `<a href="goods-receiving.php?po_id=${o.id}" class="h-7 px-3 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-[10px] font-bold inline-flex items-center gap-1">${RMSIcon.svg('arrow-down-left', 'w-3 h-3')} Receive</a>` : ''}
+                        ${o.status==='received' ? `<button onclick="updatePOStatus(${o.id},'payment_pending')" class="h-7 px-3 rounded-lg bg-orange-500/10 border border-orange-500/30 text-orange-400 text-[10px] font-bold inline-flex items-center gap-1">${RMSIcon.svg('credit-card', 'w-3 h-3')} Payment Pending</button>` : ''}
+                        ${['received','payment_pending'].includes(o.status) ? `<button onclick="updatePOStatus(${o.id},'completed')" class="h-7 px-3 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-[10px] font-bold inline-flex items-center gap-1">${RMSIcon.svg('check-circle', 'w-3 h-3')} Complete</button>` : ''}
+                        ${o.status!=='cancelled'&&o.status!=='completed' ? `<button onclick="updatePOStatus(${o.id},'cancelled')" class="h-7 px-3 rounded-lg bg-rose-500/10 border border-rose-500/30 text-rose-400 text-[10px] font-bold inline-flex items-center gap-1">${RMSIcon.svg('x', 'w-3 h-3')} Cancel</button>` : ''}
                     </div>
                 </div>
             `).join('');
@@ -155,7 +155,7 @@ include 'includes/sidebar.php';
                 <input type="number" step="0.001" min="0.001" placeholder="Qty" class="col-span-2 h-9 px-2 rounded-lg bg-zinc-950 border border-zinc-800 text-[10px] text-white outline-none po-qty">
                 <input type="number" step="0.01" placeholder="Cost" class="col-span-2 h-9 px-2 rounded-lg bg-zinc-950 border border-zinc-800 text-[10px] text-white outline-none po-cost">
                 <div class="col-span-2 h-9 flex items-center text-[10px] font-bold text-zinc-300 po-line-total">Rs.0</div>
-                <button type="button" onclick="this.closest('.grid').remove();calcTotal()" class="col-span-1 h-9 rounded-lg bg-zinc-950 border border-zinc-800 text-rose-400 text-xs">✕</button>
+                <button type="button" onclick="this.closest('.grid').remove();calcTotal()" aria-label="Remove line" class="col-span-1 h-9 rounded-lg bg-zinc-950 border border-zinc-800 text-rose-400 flex items-center justify-center">${RMSIcon.svg('x', 'w-3.5 h-3.5')}</button>
             `;
             div.querySelector('.po-item-select').addEventListener('change', function() {
                 const cost = this.selectedOptions[0]?.dataset.cost || 0;

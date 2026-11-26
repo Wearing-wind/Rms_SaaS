@@ -167,7 +167,7 @@ try {
             $id = intval($_POST['id'] ?? 0);
             $name = $conn->real_escape_string(trim($_POST['name'] ?? ''));
             $desc = $conn->real_escape_string(trim($_POST['description'] ?? ''));
-            $icon = $conn->real_escape_string(trim($_POST['icon'] ?? '🏗️'));
+            $icon = $conn->real_escape_string(trim($_POST['icon'] ?? 'wrench'));
             $method = $conn->real_escape_string($_POST['depreciation_method'] ?? 'straight_line');
             $rate = floatval($_POST['depreciation_rate'] ?? 0);
             $life = intval($_POST['default_useful_life'] ?? 60);

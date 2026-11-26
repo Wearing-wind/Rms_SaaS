@@ -13,9 +13,9 @@ include 'includes/sidebar.php';
             <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
                 <div>
                     <div class="flex items-center gap-2">
-                        <h1 class="text-lg md:text-xl font-black text-white">📦 Inventory Dashboard</h1>
+                        <h1 class="text-lg md:text-xl font-black text-white flex items-center gap-2"><?= Icon::svg('box', 'w-5 h-5 text-amber-400') ?> Inventory Dashboard</h1>
                         <span class="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-[10px] font-black uppercase tracking-wider">
-                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span> Realtime
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Realtime
                         </span>
                     </div>
                     <p class="text-xs text-zinc-400 hidden sm:block">Live stock levels, alerts, valuation, consumption & analytics</p>
@@ -31,59 +31,59 @@ include 'includes/sidebar.php';
         <main class="max-w-7xl mx-auto px-4 md:px-8 pt-6 space-y-6">
 
             <!-- REALTIME KPI GRID -->
-            <section id="kpiGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3">
+            <section id="kpiGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3 tabular-nums">
                 <div class="bg-zinc-900/90 border border-amber-500/30 rounded-3xl p-4 space-y-1.5 col-span-2 shadow-xl">
-                    <span class="text-xs text-zinc-400 font-bold block">💰 Total Inventory Value</span>
+                    <span class="text-xs text-zinc-400 font-bold flex items-center gap-1.5"><?= Icon::svg('dollar-sign', 'w-3.5 h-3.5 text-amber-400') ?> Total Inventory Value</span>
                     <div id="kpiTotalValue" class="text-2xl md:text-3xl font-black text-amber-400">Rs.0</div>
                     <p class="text-[10px] text-zinc-500">Active stock valuation</p>
                 </div>
                 <div class="bg-zinc-900/90 border border-zinc-800 rounded-3xl p-4 space-y-1 shadow-lg">
-                    <span class="text-xs text-zinc-400 font-bold block">📦 Total SKUs</span>
+                    <span class="text-xs text-zinc-400 font-bold flex items-center gap-1.5"><?= Icon::svg('box', 'w-3.5 h-3.5 text-zinc-400') ?> Total SKUs</span>
                     <div id="kpiTotalItems" class="text-xl font-black text-white">0</div>
                     <span class="text-[10px] text-zinc-500">Active stock items</span>
                 </div>
                 <div class="bg-zinc-900/90 border border-rose-500/30 rounded-3xl p-4 space-y-1 shadow-lg">
-                    <span class="text-xs text-zinc-400 font-bold block">⚠️ Low Stock</span>
+                    <span class="text-xs text-zinc-400 font-bold flex items-center gap-1.5"><?= Icon::svg('alert-triangle', 'w-3.5 h-3.5 text-rose-400') ?> Low Stock</span>
                     <div id="kpiLowStock" class="text-xl font-black text-rose-400">0</div>
                     <span class="text-[10px] text-zinc-500">Below minimum</span>
                 </div>
                 <div class="bg-zinc-900/90 border border-red-500/30 rounded-3xl p-4 space-y-1 shadow-lg">
-                    <span class="text-xs text-zinc-400 font-bold block">🚫 Out of Stock</span>
+                    <span class="text-xs text-zinc-400 font-bold flex items-center gap-1.5"><?= Icon::svg('ban', 'w-3.5 h-3.5 text-red-400') ?> Out of Stock</span>
                     <div id="kpiOutOfStock" class="text-xl font-black text-red-500">0</div>
                     <span class="text-[10px] text-zinc-500">Zero quantity</span>
                 </div>
                 <div class="bg-zinc-900/90 border border-orange-500/30 rounded-3xl p-4 space-y-1 shadow-lg">
-                    <span class="text-xs text-zinc-400 font-bold block">⏰ Near Expiry</span>
+                    <span class="text-xs text-zinc-400 font-bold flex items-center gap-1.5"><?= Icon::svg('clock', 'w-3.5 h-3.5 text-orange-400') ?> Near Expiry</span>
                     <div id="kpiNearExpiry" class="text-xl font-black text-orange-400">0</div>
                     <span class="text-[10px] text-zinc-500">Within 7 days</span>
                 </div>
                 <div class="bg-zinc-900/90 border border-zinc-800 rounded-3xl p-4 space-y-1 shadow-lg">
-                    <span class="text-xs text-zinc-400 font-bold block">☠️ Expired</span>
+                    <span class="text-xs text-zinc-400 font-bold flex items-center gap-1.5"><?= Icon::svg('alert-circle', 'w-3.5 h-3.5 text-red-400') ?> Expired</span>
                     <div id="kpiExpired" class="text-xl font-black text-red-400">0</div>
                     <span class="text-[10px] text-zinc-500">Past expiry date</span>
                 </div>
                 <div class="bg-zinc-900/90 border border-zinc-800 rounded-3xl p-4 space-y-1 shadow-lg">
-                    <span class="text-xs text-zinc-400 font-bold block">🛒 Pending POs</span>
+                    <span class="text-xs text-zinc-400 font-bold flex items-center gap-1.5"><?= Icon::svg('shopping-cart', 'w-3.5 h-3.5 text-blue-400') ?> Pending POs</span>
                     <div id="kpiPendingPOs" class="text-xl font-black text-blue-400">0</div>
                     <span class="text-[10px] text-zinc-500">Open purchase orders</span>
                 </div>
                 <div class="bg-zinc-900/90 border border-zinc-800 rounded-3xl p-4 space-y-1 shadow-lg">
-                    <span class="text-xs text-zinc-400 font-bold block">🔥 Today Consumed</span>
-                    <div id="kpiConsumed" class="text-xl font-black text-purple-400">Rs.0</div>
+                    <span class="text-xs text-zinc-400 font-bold flex items-center gap-1.5"><?= Icon::svg('flame', 'w-3.5 h-3.5 text-amber-400') ?> Today Consumed</span>
+                    <div id="kpiConsumed" class="text-xl font-black text-amber-400">Rs.0</div>
                     <span class="text-[10px] text-zinc-500">Kitchen order usage</span>
                 </div>
                 <div class="bg-zinc-900/90 border border-zinc-800 rounded-3xl p-4 space-y-1 shadow-lg">
-                    <span class="text-xs text-zinc-400 font-bold block">📥 Today Purchases</span>
+                    <span class="text-xs text-zinc-400 font-bold flex items-center gap-1.5"><?= Icon::svg('arrow-down-left', 'w-3.5 h-3.5 text-emerald-400') ?> Today Purchases</span>
                     <div id="kpiPurchases" class="text-xl font-black text-emerald-400">Rs.0</div>
                     <span class="text-[10px] text-zinc-500">Goods received</span>
                 </div>
                 <div class="bg-zinc-900/90 border border-zinc-800 rounded-3xl p-4 space-y-1 shadow-lg">
-                    <span class="text-xs text-zinc-400 font-bold block">🗑️ Today Waste</span>
+                    <span class="text-xs text-zinc-400 font-bold flex items-center gap-1.5"><?= Icon::svg('trash', 'w-3.5 h-3.5 text-rose-400') ?> Today Waste</span>
                     <div id="kpiWaste" class="text-xl font-black text-rose-400">Rs.0</div>
                     <span class="text-[10px] text-zinc-500">Spoilage loss value</span>
                 </div>
                 <div class="bg-zinc-900/90 border border-zinc-800 rounded-3xl p-4 space-y-1 shadow-lg">
-                    <span class="text-xs text-zinc-400 font-bold block">🔄 Stock Turnover</span>
+                    <span class="text-xs text-zinc-400 font-bold flex items-center gap-1.5"><?= Icon::svg('refresh-cw', 'w-3.5 h-3.5 text-amber-300') ?> Stock Turnover</span>
                     <div id="kpiTurnover" class="text-xl font-black text-amber-300">0x</div>
                     <span class="text-[10px] text-zinc-500">Monthly usage ratio</span>
                 </div>
@@ -95,7 +95,7 @@ include 'includes/sidebar.php';
                 <div class="bg-zinc-900/90 border border-zinc-800 rounded-3xl p-5 space-y-4 shadow-xl">
                     <div class="flex items-center justify-between">
                         <h2 class="text-sm font-black text-white flex items-center gap-2">
-                            <span>📈</span> Stock Movements (Last 7 Days)
+                            <?= Icon::svg('trending-up', 'w-4 h-4 text-amber-400') ?> Stock Movements (Last 7 Days)
                         </h2>
                         <span class="text-[10px] text-zinc-500">Inflow vs Outflow</span>
                     </div>
@@ -108,7 +108,7 @@ include 'includes/sidebar.php';
                 <div class="bg-zinc-900/90 border border-zinc-800 rounded-3xl p-5 space-y-4 shadow-xl">
                     <div class="flex items-center justify-between">
                         <h2 class="text-sm font-black text-white flex items-center gap-2">
-                            <span>🛒</span> Monthly Purchases Trend
+                            <?= Icon::svg('shopping-cart', 'w-4 h-4 text-amber-400') ?> Monthly Purchases Trend
                         </h2>
                         <span class="text-[10px] text-zinc-500">Last 6 Months</span>
                     </div>
@@ -121,7 +121,7 @@ include 'includes/sidebar.php';
                 <div class="bg-zinc-900/90 border border-zinc-800 rounded-3xl p-5 space-y-4 shadow-xl">
                     <div class="flex items-center justify-between">
                         <h2 class="text-sm font-black text-white flex items-center gap-2">
-                            <span>📊</span> Inventory Valuation by Category
+                            <?= Icon::svg('bar-chart-2', 'w-4 h-4 text-amber-400') ?> Inventory Valuation by Category
                         </h2>
                         <span class="text-[10px] text-zinc-500">Stock Value Distribution</span>
                     </div>
@@ -134,7 +134,7 @@ include 'includes/sidebar.php';
                 <div class="bg-zinc-900/90 border border-zinc-800 rounded-3xl p-5 space-y-4 shadow-xl">
                     <div class="flex items-center justify-between">
                         <h2 class="text-sm font-black text-white flex items-center gap-2">
-                            <span>🍳</span> Top Consumed Ingredients
+                            <?= Icon::svg('chef-hat', 'w-4 h-4 text-amber-400') ?> Top Consumed Ingredients
                         </h2>
                         <span class="text-[10px] text-zinc-500">Highest Volume Usage</span>
                     </div>
@@ -150,9 +150,9 @@ include 'includes/sidebar.php';
                 <div class="lg:col-span-1 bg-zinc-900/90 border border-zinc-800 rounded-3xl p-5 space-y-3 shadow-xl">
                     <div class="flex items-center justify-between">
                         <h2 class="text-sm font-black text-white flex items-center gap-2">
-                            <span>⚠️</span> Low Stock Alerts
+                            <?= Icon::svg('alert-triangle', 'w-4 h-4 text-rose-400') ?> Low Stock Alerts
                         </h2>
-                        <a href="inventory-items.php" class="text-[10px] text-amber-400 font-bold hover:underline">View All →</a>
+                        <a href="inventory-items.php" class="text-[10px] text-amber-400 font-bold hover:underline">View All &rarr;</a>
                     </div>
                     <div id="lowStockList" class="space-y-2 max-h-80 overflow-y-auto no-scrollbar">
                         <div class="text-xs text-zinc-500 text-center py-4">Loading alerts...</div>
@@ -163,7 +163,7 @@ include 'includes/sidebar.php';
                 <div class="lg:col-span-1 bg-zinc-900/90 border border-zinc-800 rounded-3xl p-5 space-y-3 shadow-xl">
                     <div class="flex items-center justify-between">
                         <h2 class="text-sm font-black text-white flex items-center gap-2">
-                            <span>⚡</span> Fast Moving Stock
+                            <?= Icon::svg('zap', 'w-4 h-4 text-amber-400') ?> Fast Moving Stock
                         </h2>
                         <span class="text-[10px] text-zinc-500">High Transaction Frequency</span>
                     </div>
@@ -176,7 +176,7 @@ include 'includes/sidebar.php';
                 <div class="lg:col-span-1 bg-zinc-900/90 border border-zinc-800 rounded-3xl p-5 space-y-3 shadow-xl">
                     <div class="flex items-center justify-between">
                         <h2 class="text-sm font-black text-white flex items-center gap-2">
-                            <span>🐢</span> Slow Moving Stock
+                            <?= Icon::svg('clock', 'w-4 h-4 text-zinc-400') ?> Slow Moving Stock
                         </h2>
                         <span class="text-[10px] text-zinc-500">No usage in 30+ days</span>
                     </div>
@@ -224,7 +224,7 @@ include 'includes/sidebar.php';
                 // Render Low Stock List
                 const lsl = document.getElementById('lowStockList');
                 if (!d.low_stock_items || d.low_stock_items.length === 0) {
-                    lsl.innerHTML = '<div class="text-xs text-zinc-500 text-center py-6 bg-zinc-950 rounded-2xl border border-zinc-800">✅ All stock levels healthy</div>';
+                    lsl.innerHTML = `<div class="text-xs text-zinc-500 text-center py-6 bg-zinc-950 rounded-2xl border border-zinc-800 inline-flex items-center justify-center gap-1.5 w-full">${RMSIcon.svg('check-circle', 'w-4 h-4 text-emerald-400')} All stock levels healthy</div>`;
                 } else {
                     lsl.innerHTML = d.low_stock_items.map(i => {
                         const pct = i.minimum_stock > 0 ? Math.round((i.current_stock / i.minimum_stock) * 100) : 0;

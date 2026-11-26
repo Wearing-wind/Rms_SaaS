@@ -3,6 +3,9 @@
 require_once __DIR__ . '/../config.php';
 
 $tenantId = (int)AuthorizationService::requireStaffApi();
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    CSRF::requireValidToken();
+}
 // Release session lock so multiple browser tabs can poll concurrently.
 session_write_close();
 
@@ -97,20 +100,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['
     if (in_array($status, ['vacant', 'occupied', 'reserved', 'cleaning', 'disabled'])) {
         $conn->begin_transaction();
         try {
-            if ($table_id > 0) {
-                $stmt = $conn->prepare("UPDATE tables SET status = ? WHERE id = ? AND restaurant_id = ?");
-                $stmt->bind_param("sii", $status, $table_id, $tenantId);
-                $stmt->execute();
-                $stmt->close();
-            } elseif (!empty($table_number)) {
-                $stmt = $conn->prepare("UPDATE tables SET status = ? WHERE table_number = ? AND restaurant_id = ?");
-                $stmt->bind_param("ssi", $status, $table_number, $tenantId);
-                $stmt->execute();
-                $stmt->close();
+            if ($table_id > 0 && $table_number === '') {
+                $tnStmt = $conn->prepare("SELECT table_number FROM tables WHERE id = ? AND restaurant_id = ? LIMIT 1");
+                if ($tnStmt) {
+                    $tnStmt->bind_param("ii", $table_id, $tenantId);
+                    $tnStmt->execute();
+                    if ($tnRow = $tnStmt->get_result()->fetch_assoc()) {
+                        $table_number = (string)$tnRow['table_number'];
+                    }
+                    $tnStmt->close();
+                }
             }
 
             // If trying to mark vacant or cleaning, verify there are NO unpaid active orders (Fixes RMS Table Payment Bug)
-            if ($status === 'vacant' || $status === 'cleaning') {
+            if (($status === 'vacant' || $status === 'cleaning') && $table_number !== '') {
                 $unpaid_stmt = $conn->prepare("SELECT id, total_amount FROM orders WHERE table_number = ? AND restaurant_id = ? AND payment_status = 'pending' AND status != 'cancelled' LIMIT 1");
                 $unpaid_stmt->bind_param("si", $table_number, $tenantId);
                 $unpaid_stmt->execute();
@@ -129,6 +132,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['
                 $upd2->bind_param("si", $table_number, $tenantId);
                 $upd2->execute();
                 $upd2->close();
+            }
+
+            if ($table_id > 0) {
+                $stmt = $conn->prepare("UPDATE tables SET status = ? WHERE id = ? AND restaurant_id = ?");
+                $stmt->bind_param("sii", $status, $table_id, $tenantId);
+                $stmt->execute();
+                $stmt->close();
+            } elseif (!empty($table_number)) {
+                $stmt = $conn->prepare("UPDATE tables SET status = ? WHERE table_number = ? AND restaurant_id = ?");
+                $stmt->bind_param("ssi", $status, $table_number, $tenantId);
+                $stmt->execute();
+                $stmt->close();
             }
 
             $conn->commit();
