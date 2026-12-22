@@ -23,6 +23,7 @@ CREATE TABLE IF NOT EXISTS `restaurants` (
     `pan_number` VARCHAR(50) DEFAULT '',
     `address` TEXT DEFAULT NULL,
     `restaurant_type` VARCHAR(100) DEFAULT 'Casual Dining',
+    `logo` VARCHAR(255) DEFAULT '',
     `status` ENUM('ACTIVE', 'SUSPENDED', 'CANCELLED', 'PENDING') DEFAULT 'ACTIVE',
     `subscription_plan_id` INT DEFAULT 1,
     `subscription_status` ENUM('ACTIVE', 'TRIAL', 'EXPIRED', 'SUSPENDED', 'CANCELLED') DEFAULT 'ACTIVE',
@@ -67,6 +68,7 @@ CREATE TABLE IF NOT EXISTS `subscriptions` (
 
 CREATE TABLE IF NOT EXISTS `restaurant_requests` (
     `id` INT AUTO_INCREMENT PRIMARY KEY,
+    `request_code` VARCHAR(32) DEFAULT NULL,
     `restaurant_name` VARCHAR(150) NOT NULL,
     `owner_name` VARCHAR(100) NOT NULL,
     `email` VARCHAR(100) NOT NULL,
@@ -80,11 +82,14 @@ CREATE TABLE IF NOT EXISTS `restaurant_requests` (
     `current_system` VARCHAR(100) DEFAULT '',
     `message` TEXT DEFAULT NULL,
     `status` ENUM('PENDING', 'CONTACTED', 'CONVERTED', 'REJECTED') DEFAULT 'PENDING',
+    `tenant_id` INT DEFAULT NULL,
     `rejection_reason` VARCHAR(255) DEFAULT NULL,
     `internal_notes` TEXT DEFAULT NULL,
+    `ip_address` VARCHAR(45) DEFAULT NULL,
     `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     `updated_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-    INDEX `idx_req_status` (`status`)
+    INDEX `idx_req_status` (`status`),
+    INDEX `idx_req_code` (`request_code`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- ---------------------------------------------------------------------
@@ -1219,6 +1224,7 @@ CREATE TABLE IF NOT EXISTS `notifications` (
     `type` VARCHAR(50) DEFAULT 'system',
     `title` VARCHAR(200) NOT NULL,
     `message` TEXT NOT NULL,
+    `link` VARCHAR(255) DEFAULT NULL,
     `is_read` TINYINT(1) DEFAULT 0,
     `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     INDEX `idx_notif_tenant` (`restaurant_id`, `is_read`)

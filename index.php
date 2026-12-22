@@ -188,19 +188,14 @@ $csrfField = CSRF::getField();
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <meta name="theme-color" content="#FF5700">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="RMS SaaS">
     <title>RMS SaaS — Restaurant Management Platform</title>
     <meta name="description" content="Run your entire restaurant from one connected platform. Table billing, kitchen display, QR ordering, inventory, customer loyalty, and real-time analytics.">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="<?= rmsCanonicalUrl() ?>">
-    <link rel="manifest" href="manifest.json">
     <link rel="apple-touch-icon" href="images/icon-180.png">
     <link rel="icon" type="image/png" href="images/favicon.png">
     <link rel="stylesheet" href="css/modern.css">
     <link rel="stylesheet" href="css/elevation.css">
-    <script src="js/pwa-app.js" defer></script>
 
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="RMS SaaS">
@@ -335,10 +330,9 @@ $csrfField = CSRF::getField();
     <section class="pt-16 pb-20 md:pt-28 md:pb-32 overflow-hidden">
         <div class="max-w-8xl mx-auto px-5 sm:px-8">
             <div class="max-w-[860px] mx-auto text-center">
-                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[var(--surface)] border border-[var(--border)] text-amber-400 text-[12px] font-bold tracking-wide mb-6">
-                    <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
-                    <span>All-in-One Multi-Tenant Restaurant OS</span>
-                </div>
+                <p class="text-[13px] font-semibold tracking-wide text-amber-400 mb-5">
+                    All-in-One Multi-Tenant Restaurant OS
+                </p>
 
                 <h1 class="text-[clamp(2.25rem,5.5vw,4.25rem)] font-black text-white leading-[1.08] tracking-tight">
                     Run Your Entire Restaurant From One Powerful Platform
@@ -392,26 +386,26 @@ $csrfField = CSRF::getField();
                     <!-- Application Dashboard Content -->
                     <div class="p-4 sm:p-6 space-y-4">
                         <!-- Top Summary Cards -->
-                        <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
-                            <div class="p-3.5 rounded-lg bg-[var(--bg)] border border-[var(--border)]">
-                                <div class="text-[11px] font-bold uppercase tracking-wider text-zinc-500">Today's Revenue</div>
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-3 pb-4 border-b border-[var(--border)]">
+                            <div class="p-3.5 rounded-lg bg-[var(--bg)]/60">
+                                <div class="text-xs font-bold uppercase tracking-wider text-zinc-400">Today's Revenue</div>
                                 <div class="text-xl font-black text-white mt-1">NPR 48,250</div>
-                                <div class="text-[11px] font-semibold text-emerald-400 mt-0.5">18 Orders Settle Today</div>
+                                <div class="text-xs font-semibold text-emerald-400 mt-0.5">18 Orders Settle Today</div>
                             </div>
-                            <div class="p-3.5 rounded-lg bg-[var(--bg)] border border-[var(--border)]">
-                                <div class="text-[11px] font-bold uppercase tracking-wider text-zinc-500">Active Tables</div>
+                            <div class="p-3.5 rounded-lg bg-[var(--bg)]/60">
+                                <div class="text-xs font-bold uppercase tracking-wider text-zinc-400">Active Tables</div>
                                 <div class="text-xl font-black text-amber-400 mt-1">14 / 20 Occupied</div>
-                                <div class="text-[11px] font-semibold text-zinc-400 mt-0.5">70% Occupancy</div>
+                                <div class="text-xs font-semibold text-zinc-400 mt-0.5">70% Occupancy</div>
                             </div>
-                            <div class="p-3.5 rounded-lg bg-[var(--bg)] border border-[var(--border)]">
-                                <div class="text-[11px] font-bold uppercase tracking-wider text-zinc-500">Kitchen Display</div>
+                            <div class="p-3.5 rounded-lg bg-[var(--bg)]/60">
+                                <div class="text-xs font-bold uppercase tracking-wider text-zinc-400">Kitchen Display</div>
                                 <div class="text-xl font-black text-white mt-1">4 Prep Tickets</div>
-                                <div class="text-[11px] font-semibold text-amber-400 mt-0.5">Avg Prep: 11 Min</div>
+                                <div class="text-xs font-semibold text-amber-400 mt-0.5">Avg Prep: 11 Min</div>
                             </div>
-                            <div class="p-3.5 rounded-lg bg-[var(--bg)] border border-[var(--border)]">
-                                <div class="text-[11px] font-bold uppercase tracking-wider text-zinc-500">Customer Loyalty</div>
+                            <div class="p-3.5 rounded-lg bg-[var(--bg)]/60">
+                                <div class="text-xs font-bold uppercase tracking-wider text-zinc-400">Customer Loyalty</div>
                                 <div class="text-xl font-black text-emerald-400 mt-1">1,240 Points</div>
-                                <div class="text-[11px] font-semibold text-zinc-400 mt-0.5">Redeemed Today: NPR 250</div>
+                                <div class="text-xs font-semibold text-zinc-400 mt-0.5">Redeemed Today: NPR 250</div>
                             </div>
                         </div>
 
@@ -432,57 +426,57 @@ $csrfField = CSRF::getField();
                                 </div>
 
                                 <div class="grid grid-cols-3 sm:grid-cols-4 gap-2.5 pt-1">
-                                    <div class="p-3 rounded-lg bg-rose-500/10 border border-rose-500/40 text-center">
+                                    <div class="p-3 bg-rose-500/10 text-center">
                                         <div class="font-black text-rose-400 text-sm">Table 01</div>
                                         <div class="text-[11px] text-zinc-300 mt-1">4 Guests &middot; Running</div>
-                                        <div class="text-[11px] font-mono text-zinc-400 font-bold mt-0.5">NPR 1,850</div>
+                                        <div class="text-[11px] font-mono text-zinc-300 font-bold mt-0.5">NPR 1,850</div>
                                     </div>
-                                    <div class="p-3 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-center">
+                                    <div class="p-3 bg-emerald-500/10 text-center">
                                         <div class="font-black text-emerald-400 text-sm">Table 02</div>
-                                        <div class="text-[11px] text-zinc-400 mt-1">Vacant</div>
-                                        <div class="text-[11px] text-zinc-500 mt-0.5">Ready for guests</div>
+                                        <div class="text-[11px] text-zinc-300 mt-1">Vacant</div>
+                                        <div class="text-[11px] text-zinc-400 mt-0.5">Ready for guests</div>
                                     </div>
-                                    <div class="p-3 rounded-lg bg-rose-500/10 border border-rose-500/40 text-center">
+                                    <div class="p-3 bg-rose-500/10 text-center">
                                         <div class="font-black text-rose-400 text-sm">Table 03</div>
                                         <div class="text-[11px] text-zinc-300 mt-1">2 Guests &middot; Running</div>
-                                        <div class="text-[11px] font-mono text-zinc-400 font-bold mt-0.5">NPR 920</div>
+                                        <div class="text-[11px] font-mono text-zinc-300 font-bold mt-0.5">NPR 920</div>
                                     </div>
-                                    <div class="p-3 rounded-lg bg-amber-500/20 border-2 border-amber-500 text-center ring-2 ring-amber-500/30">
+                                    <div class="p-3 bg-amber-500/20 text-center ring-2 ring-amber-500/70">
                                         <div class="font-bold text-amber-400 text-sm inline-flex items-center justify-center gap-1">Table 04 <?php echo svg_icon('star', 'w-3.5 h-3.5'); ?></div>
                                         <div class="text-[11px] text-amber-200 font-bold mt-1">Waiting Bill</div>
                                         <div class="text-[11px] font-mono text-amber-400 font-bold mt-0.5 tabular-nums">NPR 1,441.60</div>
                                     </div>
-                                    <div class="p-3 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-center">
+                                    <div class="p-3 bg-emerald-500/10 text-center">
                                         <div class="font-black text-emerald-400 text-sm">Table 05</div>
-                                        <div class="text-[11px] text-zinc-400 mt-1">Vacant</div>
-                                        <div class="text-[11px] text-zinc-500 mt-0.5">Ready for guests</div>
+                                        <div class="text-[11px] text-zinc-300 mt-1">Vacant</div>
+                                        <div class="text-[11px] text-zinc-400 mt-0.5">Ready for guests</div>
                                     </div>
-                                    <div class="p-3 rounded-lg bg-rose-500/10 border border-rose-500/40 text-center">
+                                    <div class="p-3 bg-rose-500/10 text-center">
                                         <div class="font-black text-rose-400 text-sm">Table 06</div>
                                         <div class="text-[11px] text-zinc-300 mt-1">6 Guests &middot; Running</div>
-                                        <div class="text-[11px] font-mono text-zinc-400 font-bold mt-0.5">NPR 3,400</div>
+                                        <div class="text-[11px] font-mono text-zinc-300 font-bold mt-0.5">NPR 3,400</div>
                                     </div>
-                                    <div class="p-3 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-center">
+                                    <div class="p-3 bg-emerald-500/10 text-center">
                                         <div class="font-black text-emerald-400 text-sm">Table 07</div>
-                                        <div class="text-[11px] text-zinc-400 mt-1">Vacant</div>
-                                        <div class="text-[11px] text-zinc-500 mt-0.5">Ready for guests</div>
+                                        <div class="text-[11px] text-zinc-300 mt-1">Vacant</div>
+                                        <div class="text-[11px] text-zinc-400 mt-0.5">Ready for guests</div>
                                     </div>
-                                    <div class="p-3 rounded-lg bg-rose-500/10 border border-rose-500/40 text-center">
+                                    <div class="p-3 bg-rose-500/10 text-center">
                                         <div class="font-black text-rose-400 text-sm">Table 08</div>
                                         <div class="text-[11px] text-zinc-300 mt-1">3 Guests &middot; Running</div>
-                                        <div class="text-[11px] font-mono text-zinc-400 font-bold mt-0.5">NPR 1,200</div>
+                                        <div class="text-[11px] font-mono text-zinc-300 font-bold mt-0.5">NPR 1,200</div>
                                     </div>
                                 </div>
                             </div>
 
                             <!-- Right: Real Table Operations Drawer (5 cols) -->
-                            <div class="lg:col-span-5 p-4 rounded-lg bg-[var(--surface-2)] border border-amber-500/40 space-y-3">
+                            <div class="lg:col-span-5 p-4 bg-[var(--surface-2)] border border-amber-500/40 space-y-3">
                                 <div class="flex items-center justify-between border-b border-[var(--border)] pb-2">
                                     <div>
                                         <span class="text-xs font-bold text-amber-400">TABLE OPERATIONS DRAWER</span>
-                                        <h4 class="text-sm font-extrabold text-white">Table 04 &middot; Bill & Settle</h4>
+                                        <div class="text-sm font-extrabold text-white">Table 04 &middot; Bill & Settle</div>
                                     </div>
-                                    <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 text-[10px] font-bold">UNPAID</span>
+                                    <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 text-[11px] font-bold">UNPAID</span>
                                 </div>
 
                                 <div class="space-y-1.5 text-[12px]">
@@ -574,7 +568,7 @@ $csrfField = CSRF::getField();
                     <div>
                         <h3 class="text-xl font-black text-white group-hover:text-amber-400 transition-colors">Cloud Counter POS</h3>
                         <p class="mt-2 text-sm text-zinc-400 leading-relaxed">
-                            Zero dedicated hardware lock-in. Runs on iPads, Android tablets, touchscreens, and desktop browsers with tactile speed.
+                            No hardware lock-in. Runs on iPads, Android tablets, touchscreens, and desktop browsers.
                         </p>
                     </div>
                 </div>
@@ -605,15 +599,15 @@ $csrfField = CSRF::getField();
                     <div class="grid grid-cols-3 gap-3 mb-5">
                         <div class="bento-image-wrap aspect-[4/3] relative border border-zinc-800/80">
                             <img src="assets/images/dishes/biryani.png" alt="Royal Biryani" class="w-full h-full object-cover">
-                            <span class="absolute bottom-1.5 left-1.5 text-[10px] font-bold bg-zinc-950/80 text-amber-400 px-2 py-0.5 rounded">Biryani</span>
+                            <span class="absolute bottom-1.5 left-1.5 text-[11px] font-bold bg-zinc-950/85 text-amber-400 px-2 py-0.5 rounded">Biryani</span>
                         </div>
                         <div class="bento-image-wrap aspect-[4/3] relative border border-zinc-800/80">
                             <img src="assets/images/dishes/pizza.png" alt="Woodfired Pizza" class="w-full h-full object-cover">
-                            <span class="absolute bottom-1.5 left-1.5 text-[10px] font-bold bg-zinc-950/80 text-amber-400 px-2 py-0.5 rounded">Woodfired Pizza</span>
+                            <span class="absolute bottom-1.5 left-1.5 text-[11px] font-bold bg-zinc-950/85 text-amber-400 px-2 py-0.5 rounded">Woodfired Pizza</span>
                         </div>
                         <div class="bento-image-wrap aspect-[4/3] relative border border-zinc-800/80">
                             <img src="assets/images/dishes/momo.png" alt="Steamed Momo" class="w-full h-full object-cover">
-                            <span class="absolute bottom-1.5 left-1.5 text-[10px] font-bold bg-zinc-950/80 text-amber-400 px-2 py-0.5 rounded">Steamed Momo</span>
+                            <span class="absolute bottom-1.5 left-1.5 text-[11px] font-bold bg-zinc-950/85 text-amber-400 px-2 py-0.5 rounded">Steamed Momo</span>
                         </div>
                     </div>
                     <div>
@@ -737,7 +731,7 @@ $csrfField = CSRF::getField();
                     <div class="p-6 rounded-xl bg-[var(--bg)] border border-[var(--border)] space-y-3">
                         <div class="flex items-center justify-between">
                             <span class="w-8 h-8 rounded-full bg-amber-500 text-[var(--bg)] font-black text-xs flex items-center justify-center">01</span>
-                            <span class="text-[11px] font-mono text-zinc-500">Floor & QR</span>
+                            <span class="text-[11px] font-mono text-zinc-400">Floor & QR</span>
                         </div>
                         <h3 class="text-base font-bold text-white">Customer Seated & Order Created</h3>
                         <p class="text-[13px] text-zinc-400 leading-relaxed">
@@ -749,7 +743,7 @@ $csrfField = CSRF::getField();
                     <div class="p-6 rounded-xl bg-[var(--bg)] border border-[var(--border)] space-y-3">
                         <div class="flex items-center justify-between">
                             <span class="w-8 h-8 rounded-full bg-amber-500 text-[var(--bg)] font-black text-xs flex items-center justify-center">02</span>
-                            <span class="text-[11px] font-mono text-zinc-500">KDS Ticket</span>
+                            <span class="text-[11px] font-mono text-zinc-400">KDS Ticket</span>
                         </div>
                         <h3 class="text-base font-bold text-white">Kitchen Receives & Prepares</h3>
                         <p class="text-[13px] text-zinc-400 leading-relaxed">
@@ -761,7 +755,7 @@ $csrfField = CSRF::getField();
                     <div class="p-6 rounded-xl bg-[var(--bg)] border border-[var(--border)] space-y-3">
                         <div class="flex items-center justify-between">
                             <span class="w-8 h-8 rounded-full bg-amber-500 text-[var(--bg)] font-black text-xs flex items-center justify-center">03</span>
-                            <span class="text-[11px] font-mono text-zinc-500">Table Status</span>
+                            <span class="text-[11px] font-mono text-zinc-400">Table Status</span>
                         </div>
                         <h3 class="text-base font-bold text-white">Table Becomes "Waiting Bill"</h3>
                         <p class="text-[13px] text-zinc-400 leading-relaxed">
@@ -773,7 +767,7 @@ $csrfField = CSRF::getField();
                     <div class="p-6 rounded-xl bg-[var(--bg)] border border-[var(--border)] space-y-3">
                         <div class="flex items-center justify-between">
                             <span class="w-8 h-8 rounded-full bg-amber-500 text-[var(--bg)] font-black text-xs flex items-center justify-center">04</span>
-                            <span class="text-[11px] font-mono text-zinc-500">Table Drawer</span>
+                            <span class="text-[11px] font-mono text-zinc-400">Table Drawer</span>
                         </div>
                         <h3 class="text-base font-bold text-white">Cashier Opens Table 3</h3>
                         <p class="text-[13px] text-zinc-400 leading-relaxed">
@@ -785,7 +779,7 @@ $csrfField = CSRF::getField();
                     <div class="p-6 rounded-xl bg-[var(--bg)] border border-[var(--border)] space-y-3">
                         <div class="flex items-center justify-between">
                             <span class="w-8 h-8 rounded-full bg-amber-500 text-[var(--bg)] font-black text-xs flex items-center justify-center">05</span>
-                            <span class="text-[11px] font-mono text-zinc-500">Loyalty & CRM</span>
+                            <span class="text-[11px] font-mono text-zinc-400">Loyalty & CRM</span>
                         </div>
                         <h3 class="text-base font-bold text-white">Customer Identified & Loyalty Applied</h3>
                         <p class="text-[13px] text-zinc-400 leading-relaxed">
@@ -797,7 +791,7 @@ $csrfField = CSRF::getField();
                     <div class="p-6 rounded-xl bg-[var(--bg)] border border-[var(--border)] space-y-3">
                         <div class="flex items-center justify-between">
                             <span class="w-8 h-8 rounded-full bg-amber-500 text-[var(--bg)] font-black text-xs flex items-center justify-center">06</span>
-                            <span class="text-[11px] font-mono text-zinc-500">Settlement</span>
+                            <span class="text-[11px] font-mono text-zinc-400">Settlement</span>
                         </div>
                         <h3 class="text-base font-bold text-white">Payment Completed & Receipt Printed</h3>
                         <p class="text-[13px] text-zinc-400 leading-relaxed">
@@ -838,7 +832,7 @@ $csrfField = CSRF::getField();
                 <!-- Pillar 1: POS & Billing -->
                 <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center reveal">
                     <div>
-                        <span class="text-[12px] font-bold uppercase tracking-[.15em] text-amber-500">01 &middot; POS & Billing</span>
+                        <span class="text-[13px] font-semibold text-amber-400">POS & Billing</span>
                         <h3 class="mt-2 text-[26px] sm:text-[30px] font-black text-white leading-tight">Fast Table Billing & Tax Calculations</h3>
                         <p class="mt-3 text-[15px] text-[var(--text-muted)] leading-relaxed">
                             Create orders, calculate subtotal, 10% Service Charge, and 13% VAT automatically using server-side DECIMAL precision.
@@ -899,7 +893,7 @@ $csrfField = CSRF::getField();
                         </div>
                     </div>
                     <div class="order-1 lg:order-2">
-                        <span class="text-[12px] font-bold uppercase tracking-[.15em] text-amber-500">02 &middot; Kitchen & Orders</span>
+                        <span class="text-[13px] font-semibold text-amber-400">Kitchen & Orders</span>
                         <h3 class="mt-2 text-[26px] sm:text-[30px] font-black text-white leading-tight">Real-Time Kitchen Display System (KDS)</h3>
                         <p class="mt-3 text-[15px] text-[var(--text-muted)] leading-relaxed">
                             Eliminate lost paper tickets. Orders route directly to kitchen screens with active prep timers and status buttons.
@@ -915,7 +909,7 @@ $csrfField = CSRF::getField();
                 <!-- Pillar 3: Tables & Floor Operations -->
                 <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center reveal">
                     <div>
-                        <span class="text-[12px] font-bold uppercase tracking-[.15em] text-amber-500">03 &middot; Tables & Floor Operations</span>
+                        <span class="text-[13px] font-semibold text-amber-400">Tables & Floor Operations</span>
                         <h3 class="mt-2 text-[26px] sm:text-[30px] font-black text-white leading-tight">Live Floor Map & Digital Table QR Ordering</h3>
                         <p class="mt-3 text-[15px] text-[var(--text-muted)] leading-relaxed">
                             Monitor table occupancy, guest counts, and running order totals in real time on a color-coded floor map.
@@ -967,7 +961,7 @@ $csrfField = CSRF::getField();
                         </div>
                     </div>
                     <div class="order-1 lg:order-2">
-                        <span class="text-[12px] font-bold uppercase tracking-[.15em] text-amber-500">04 &middot; Customers & Loyalty</span>
+                        <span class="text-[13px] font-semibold text-amber-400">Customers & Loyalty</span>
                         <h3 class="mt-2 text-[26px] sm:text-[30px] font-black text-white leading-tight">Customer CRM & Loyalty Program</h3>
                         <p class="mt-3 text-[15px] text-[var(--text-muted)] leading-relaxed">
                             Build customer profiles with phone numbers, visit counts, total spend history, and earnable loyalty rewards.
@@ -983,7 +977,7 @@ $csrfField = CSRF::getField();
                 <!-- Pillar 5: Inventory & Analytics -->
                 <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center reveal">
                     <div>
-                        <span class="text-[12px] font-bold uppercase tracking-[.15em] text-amber-500">05 &middot; Inventory & Analytics</span>
+                        <span class="text-[13px] font-semibold text-amber-400">Inventory & Analytics</span>
                         <h3 class="mt-2 text-[26px] sm:text-[30px] font-black text-white leading-tight">Ingredient Stock & Revenue Reports</h3>
                         <p class="mt-3 text-[15px] text-[var(--text-muted)] leading-relaxed">
                             Link recipes to menu products for automatic inventory stock deductions. View daily sales, top products, and item profit margins.
@@ -1056,7 +1050,7 @@ $csrfField = CSRF::getField();
                             <div class="p-4 rounded-lg bg-emerald-500/10 border border-emerald-500/30">
                                 <div class="font-bold text-emerald-400 text-sm">Table 02</div>
                                 <div class="text-zinc-400 mt-1">Vacant</div>
-                                <div class="text-zinc-500 mt-1">Ready for guests</div>
+                                <div class="text-zinc-400 mt-1">Ready for guests</div>
                             </div>
                             <div class="p-4 rounded-lg bg-amber-500/20 border-2 border-amber-500">
                                 <div class="font-bold text-amber-400 text-sm">Table 04</div>
@@ -1066,7 +1060,7 @@ $csrfField = CSRF::getField();
                             <div class="p-4 rounded-lg bg-emerald-500/10 border border-emerald-500/30">
                                 <div class="font-bold text-emerald-400 text-sm">Table 05</div>
                                 <div class="text-zinc-400 mt-1">Vacant</div>
-                                <div class="text-zinc-500 mt-1">Ready for guests</div>
+                                <div class="text-zinc-400 mt-1">Ready for guests</div>
                             </div>
                         </div>
                     </div>
@@ -1254,45 +1248,57 @@ $csrfField = CSRF::getField();
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-[1080px] mx-auto">
-                <div class="p-6 rounded-xl bg-[var(--bg)] border border-[var(--border)] space-y-3">
-                    <div class="w-10 h-10 rounded-lg bg-amber-500/10 text-amber-400 flex items-center justify-center"><?= svg_icon('shield', 'w-5 h-5') ?></div>
-                    <h3 class="font-bold text-white text-base">Tenant Data Isolation</h3>
-                    <p class="text-xs text-zinc-400 leading-relaxed">
+                <div class="p-6 rounded-xl bg-[var(--bg)] border border-[var(--border)] space-y-2.5">
+                    <h3 class="font-bold text-white text-base flex items-center gap-2.5">
+                        <span class="text-amber-400 shrink-0"><?= svg_icon('shield', 'w-5 h-5') ?></span>
+                        <span>Tenant Data Isolation</span>
+                    </h3>
+                    <p class="text-[13px] text-zinc-400 leading-relaxed">
                         Every query is scoped by tenant context, guaranteeing logical data separation between restaurant accounts.
                     </p>
                 </div>
-                <div class="p-6 rounded-xl bg-[var(--bg)] border border-[var(--border)] space-y-3">
-                    <div class="w-10 h-10 rounded-lg bg-amber-500/10 text-amber-400 flex items-center justify-center"><?= svg_icon('users', 'w-5 h-5') ?></div>
-                    <h3 class="font-bold text-white text-base">Role-Based Access (RBAC)</h3>
-                    <p class="text-xs text-zinc-400 leading-relaxed">
+                <div class="p-6 rounded-xl bg-[var(--bg)] border border-[var(--border)] space-y-2.5">
+                    <h3 class="font-bold text-white text-base flex items-center gap-2.5">
+                        <span class="text-amber-400 shrink-0"><?= svg_icon('users', 'w-5 h-5') ?></span>
+                        <span>Role-Based Access (RBAC)</span>
+                    </h3>
+                    <p class="text-[13px] text-zinc-400 leading-relaxed">
                         Granular roles for Owner, Manager, Cashier, Chef, Waiter, and Inventory staff accounts.
                     </p>
                 </div>
-                <div class="p-6 rounded-xl bg-[var(--bg)] border border-[var(--border)] space-y-3">
-                    <div class="w-10 h-10 rounded-lg bg-amber-500/10 text-amber-400 flex items-center justify-center"><?= svg_icon('activity', 'w-5 h-5') ?></div>
-                    <h3 class="font-bold text-white text-base">Audit Trail Logging</h3>
-                    <p class="text-xs text-zinc-400 leading-relaxed">
+                <div class="p-6 rounded-xl bg-[var(--bg)] border border-[var(--border)] space-y-2.5">
+                    <h3 class="font-bold text-white text-base flex items-center gap-2.5">
+                        <span class="text-amber-400 shrink-0"><?= svg_icon('activity', 'w-5 h-5') ?></span>
+                        <span>Audit Trail Logging</span>
+                    </h3>
+                    <p class="text-[13px] text-zinc-400 leading-relaxed">
                         All financial actions, voids, payment settlements, and logins logged with IP addresses and timestamps.
                     </p>
                 </div>
-                <div class="p-6 rounded-xl bg-[var(--bg)] border border-[var(--border)] space-y-3">
-                    <div class="w-10 h-10 rounded-lg bg-amber-500/10 text-amber-400 flex items-center justify-center"><?= svg_icon('lock', 'w-5 h-5') ?></div>
-                    <h3 class="font-bold text-white text-base">Secure Authentication</h3>
-                    <p class="text-xs text-zinc-400 leading-relaxed">
+                <div class="p-6 rounded-xl bg-[var(--bg)] border border-[var(--border)] space-y-2.5">
+                    <h3 class="font-bold text-white text-base flex items-center gap-2.5">
+                        <span class="text-amber-400 shrink-0"><?= svg_icon('lock', 'w-5 h-5') ?></span>
+                        <span>Secure Authentication</span>
+                    </h3>
+                    <p class="text-[13px] text-zinc-400 leading-relaxed">
                         Password hashing, session validation, CSRF verification tokens, and IP rate-limiting.
                     </p>
                 </div>
-                <div class="p-6 rounded-xl bg-[var(--bg)] border border-[var(--border)] space-y-3">
-                    <div class="w-10 h-10 rounded-lg bg-amber-500/10 text-amber-400 flex items-center justify-center"><?= svg_icon('card', 'w-5 h-5') ?></div>
-                    <h3 class="font-bold text-white text-base">Exact Decimal Math</h3>
-                    <p class="text-xs text-zinc-400 leading-relaxed">
+                <div class="p-6 rounded-xl bg-[var(--bg)] border border-[var(--border)] space-y-2.5">
+                    <h3 class="font-bold text-white text-base flex items-center gap-2.5">
+                        <span class="text-amber-400 shrink-0"><?= svg_icon('card', 'w-5 h-5') ?></span>
+                        <span>Exact Decimal Math</span>
+                    </h3>
+                    <p class="text-[13px] text-zinc-400 leading-relaxed">
                         Database operations use exact DECIMAL numbers preventing floating-point rounding errors on bills.
                     </p>
                 </div>
-                <div class="p-6 rounded-xl bg-[var(--bg)] border border-[var(--border)] space-y-3">
-                    <div class="w-10 h-10 rounded-lg bg-amber-500/10 text-amber-400 flex items-center justify-center"><?= svg_icon('box', 'w-5 h-5') ?></div>
-                    <h3 class="font-bold text-white text-base">Data Protection</h3>
-                    <p class="text-xs text-zinc-400 leading-relaxed">
+                <div class="p-6 rounded-xl bg-[var(--bg)] border border-[var(--border)] space-y-2.5">
+                    <h3 class="font-bold text-white text-base flex items-center gap-2.5">
+                        <span class="text-amber-400 shrink-0"><?= svg_icon('box', 'w-5 h-5') ?></span>
+                        <span>Data Protection</span>
+                    </h3>
+                    <p class="text-[13px] text-zinc-400 leading-relaxed">
                         Parameterized SQL queries protecting against SQL injection across all customer-facing and admin APIs.
                     </p>
                 </div>
@@ -1335,14 +1341,14 @@ $csrfField = CSRF::getField();
                     <div class="<?= $p['popular'] ? 'border-2 border-amber-500 bg-gradient-to-b from-[#181324] via-[#120F1D] to-[#0D0F17] ring-4 ring-amber-500/20 shadow-2xl shadow-amber-500/10 scale-[1.03]' : 'border border-white/10 bg-[var(--surface)]' ?> rounded-2xl p-6 flex flex-col justify-between relative transition-all duration-200">
 
                         <?php if ($p['popular']): ?>
-                            <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-3.5 py-1 rounded-full bg-gradient-to-r from-amber-500 to-amber-600 text-zinc-950 text-[10px] font-black uppercase tracking-wider shadow-lg shadow-amber-500/25">Most Popular</div>
+                            <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-3.5 py-1 rounded-full bg-gradient-to-r from-amber-500 to-amber-600 text-zinc-950 text-[11px] font-black uppercase tracking-wider shadow-lg shadow-amber-500/25">Most Popular</div>
                         <?php endif; ?>
 
                         <div class="space-y-4">
                             <div>
                                 <div class="text-[12px] font-bold uppercase tracking-wider text-amber-500"><?= $p['name'] ?></div>
                                 <div class="text-[28px] font-extrabold text-white mt-1 pricing-amount" data-monthly="<?= htmlspecialchars($p['price']) ?>" data-yearly="<?= htmlspecialchars($yearlyPrice) ?>"><?= htmlspecialchars($p['price']) ?></div>
-                                <div class="text-[13px] text-zinc-500 mt-0.5 pricing-suffix" data-monthly="<?= htmlspecialchars($p['suffix'] ?: 'Custom contract') ?>" data-yearly="<?= htmlspecialchars($yearlySuffix) ?>"><?= htmlspecialchars($p['suffix'] ?: 'Custom contract') ?></div>
+                                <div class="text-[13px] text-zinc-400 mt-0.5 pricing-suffix" data-monthly="<?= htmlspecialchars($p['suffix'] ?: 'Custom contract') ?>" data-yearly="<?= htmlspecialchars($yearlySuffix) ?>"><?= htmlspecialchars($p['suffix'] ?: 'Custom contract') ?></div>
                             </div>
                             <p class="text-[13px] text-zinc-400 leading-relaxed"><?= $p['tagline'] ?></p>
 
@@ -1501,7 +1507,7 @@ $csrfField = CSRF::getField();
                             <span class="btn-label">Request a Restaurant Demo</span>
                             <?= svg_icon('arrow', 'w-4 h-4 stroke-[2.5]') ?>
                         </button>
-                        <span class="text-[13px] text-zinc-500">No payment required for setup.</span>
+                        <span class="text-[13px] text-zinc-400">No payment required for setup.</span>
                     </div>
                 </form>
             <?php endif; ?>
@@ -1540,17 +1546,17 @@ $csrfField = CSRF::getField();
                         </div>
                         <span class="text-[16px] font-extrabold text-white">RMS SaaS</span>
                     </div>
-                    <p class="text-[13px] text-zinc-500 leading-relaxed">Multi-restaurant operations platform built for modern venues.</p>
+                    <p class="text-[13px] text-zinc-400 leading-relaxed">Multi-restaurant operations platform built for modern venues.</p>
                 </div>
 
                 <!-- Product -->
                 <div>
                     <h4 class="text-[12px] font-bold uppercase tracking-wider text-zinc-400 mb-4">Product</h4>
                     <ul class="space-y-2.5 text-[13px]">
-                        <li><a href="#product" class="text-zinc-500 hover:text-white transition-colors">Table Operations</a></li>
-                        <li><a href="#product" class="text-zinc-500 hover:text-white transition-colors">Kitchen KDS</a></li>
-                        <li><a href="#product" class="text-zinc-500 hover:text-white transition-colors">Inventory Control</a></li>
-                        <li><a href="#product" class="text-zinc-500 hover:text-white transition-colors">Customer CRM</a></li>
+                        <li><a href="#product" class="text-zinc-400 hover:text-white transition-colors">Table Operations</a></li>
+                        <li><a href="#product" class="text-zinc-400 hover:text-white transition-colors">Kitchen KDS</a></li>
+                        <li><a href="#product" class="text-zinc-400 hover:text-white transition-colors">Inventory Control</a></li>
+                        <li><a href="#product" class="text-zinc-400 hover:text-white transition-colors">Customer CRM</a></li>
                     </ul>
                 </div>
 
@@ -1558,9 +1564,9 @@ $csrfField = CSRF::getField();
                 <div>
                     <h4 class="text-[12px] font-bold uppercase tracking-wider text-zinc-400 mb-4">Company</h4>
                     <ul class="space-y-2.5 text-[13px]">
-                        <li><a href="#pricing" class="text-zinc-500 hover:text-white transition-colors">Pricing</a></li>
-                        <li><a href="#request-demo" class="text-zinc-500 hover:text-white transition-colors">Contact</a></li>
-                        <li><a href="admin/login.php" class="text-zinc-500 hover:text-white transition-colors">Restaurant Login</a></li>
+                        <li><a href="#pricing" class="text-zinc-400 hover:text-white transition-colors">Pricing</a></li>
+                        <li><a href="#request-demo" class="text-zinc-400 hover:text-white transition-colors">Contact</a></li>
+                        <li><a href="admin/login.php" class="text-zinc-400 hover:text-white transition-colors">Restaurant Login</a></li>
                     </ul>
                 </div>
 
@@ -1568,9 +1574,9 @@ $csrfField = CSRF::getField();
                 <div>
                     <h4 class="text-[12px] font-bold uppercase tracking-wider text-zinc-400 mb-4">Resources</h4>
                     <ul class="space-y-2.5 text-[13px]">
-                        <li><a href="#faq" class="text-zinc-500 hover:text-white transition-colors">FAQ</a></li>
-                        <li><a href="#workflow" class="text-zinc-500 hover:text-white transition-colors">How It Works</a></li>
-                        <li><a href="#pillars" class="text-zinc-500 hover:text-white transition-colors">Features</a></li>
+                        <li><a href="#faq" class="text-zinc-400 hover:text-white transition-colors">FAQ</a></li>
+                        <li><a href="#workflow" class="text-zinc-400 hover:text-white transition-colors">How It Works</a></li>
+                        <li><a href="#pillars" class="text-zinc-400 hover:text-white transition-colors">Features</a></li>
                     </ul>
                 </div>
 
@@ -1578,14 +1584,14 @@ $csrfField = CSRF::getField();
                 <div>
                     <h4 class="text-[12px] font-bold uppercase tracking-wider text-zinc-400 mb-4">Legal</h4>
                     <ul class="space-y-2.5 text-[13px]">
-                        <li><a href="privacy-policy.php" class="text-zinc-500 hover:text-white transition-colors">Privacy Policy</a></li>
-                        <li><a href="terms-of-service.php" class="text-zinc-500 hover:text-white transition-colors">Terms of Service</a></li>
+                        <li><a href="privacy-policy.php" class="text-zinc-400 hover:text-white transition-colors">Privacy Policy</a></li>
+                        <li><a href="terms-of-service.php" class="text-zinc-400 hover:text-white transition-colors">Terms of Service</a></li>
                         <!-- Super Admin link removed from public footer for security; accessible at /super-admin/login.php -->
                     </ul>
                 </div>
             </div>
 
-            <div class="mt-12 pt-6 border-t border-[var(--border)] text-[12px] text-zinc-600 text-center">
+            <div class="mt-12 pt-6 border-t border-[var(--border)] text-[12px] text-zinc-400 text-center">
                 © <?= date('Y') ?> RMS SaaS Platform. All rights reserved.
             </div>
         </div>

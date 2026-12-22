@@ -102,16 +102,16 @@ if ($tStmt) {
     <div class="md:pl-64 min-h-screen">
 
         <!-- LIVE RESTAURANT STATUS HEADER BAR (RAYCAST / LINEAR TOPBAR) -->
-        <header class="sticky top-0 z-40 bg-[#090A0F]/90 backdrop-blur-xl border-b border-white/[0.08] px-4 md:px-8 py-3.5">
+        <header class="relative z-40 bg-[#090A0F] border-b border-white/[0.08] px-4 md:px-8 py-3.5">
             <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
                 <div class="flex items-center justify-between">
                     <div>
                         <div class="flex items-center gap-2.5 flex-wrap">
-                            <h1 class="text-lg md:text-xl font-black text-white tracking-tight">Restaurant Operations Center</h1>
-                            <span class="px-2.5 py-0.5 rounded-full bg-white/[0.04] border border-white/10 text-brand-400 text-[10px] font-mono font-bold">
+                            <h1 class="text-lg md:text-xl font-black text-white tracking-tight text-balance">Restaurant Operations Center</h1>
+                            <span class="px-2.5 py-0.5 rounded-full bg-white/[0.04] border border-white/10 text-brand-400 text-[11px] font-mono font-bold">
                                 #<?= $tenantId ?> • <?= htmlspecialchars($tenantName) ?>
                             </span>
-                            <span id="connStatusBadge" class="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-[10px] font-black uppercase tracking-wider">
+                            <span id="connStatusBadge" class="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-[11px] font-black uppercase tracking-wider">
                                 <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Live Stream
                             </span>
                         </div>
@@ -128,7 +128,7 @@ if ($tStmt) {
                             id="globalSearchInput" 
                             placeholder="Search orders, tables, items (⌘K)..." 
                             oninput="handleGlobalSearch(this.value)" 
-                            class="w-full h-9 px-3.5 rounded-xl bg-[#121520] border border-white/10 text-xs text-white placeholder:text-zinc-500 outline-none transition-all duration-150 focus:border-brand-500 focus:ring-1 focus:ring-brand-500/30 font-medium"
+                            class="w-full h-9 px-3.5 rounded-xl bg-[#121520] border border-white/10 text-xs text-white placeholder:text-zinc-400 outline-none transition-all duration-150 focus:border-brand-500 focus:ring-1 focus:ring-brand-500/30 font-medium"
                         >
                         <div id="searchResultsDropdown" class="absolute top-11 left-0 right-0 z-50 hidden bg-[#121520] border border-white/10 rounded-2xl p-2 shadow-2xl space-y-1 max-h-72 overflow-y-auto no-scrollbar">
                         </div>
@@ -147,7 +147,7 @@ if ($tStmt) {
                         <span>Sync</span>
                     </button>
                     
-                    <a href="../kitchen-dashboard.php" class="h-9 px-3.5 rounded-xl bg-gradient-to-r from-brand-500 to-amber-500 hover:from-brand-600 hover:to-amber-600 text-zinc-950 font-bold text-xs flex items-center gap-1.5 shadow-lg shadow-brand-500/20 active:scale-95 transition-all shrink-0">
+                    <a href="../kitchen-dashboard.php" class="h-9 px-3.5 rounded-xl bg-gradient-to-r from-brand-500 to-amber-500 hover:from-brand-600 hover:to-amber-600 text-zinc-950 font-bold text-xs flex items-center gap-1.5 active:scale-95 transition-all shrink-0">
                         <?= Icon::svg('chef', 'w-4 h-4') ?>
                         <span>KDS Terminal</span>
                     </a>
@@ -159,7 +159,7 @@ if ($tStmt) {
 
             <!-- QUICK ACTIONS TOOLBAR -->
             <section class="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar text-xs font-semibold">
-                <a href="tables.php" class="h-9 px-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold flex items-center gap-1.5 shadow-md shadow-amber-500/20 active:scale-95 transition-colors shrink-0">
+                <a href="tables.php" class="h-9 px-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold flex items-center gap-1.5 active:scale-95 transition-colors shrink-0">
                     <?= Icon::svg('plus', 'w-3.5 h-3.5') ?> New POS Order
                 </a>
                 <a href="tables.php" class="h-9 px-3.5 rounded-xl bg-[#0D0F17] border border-white/10 text-zinc-300 hover:text-white hover:border-amber-500/40 flex items-center gap-1.5 active:scale-95 transition-colors shrink-0">
@@ -186,12 +186,12 @@ if ($tStmt) {
             <section class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3.5">
                 
                 <!-- Revenue Card (Settled Payments Only) -->
-                <div class="kpi-card-glow rounded-2xl p-4.5 space-y-2.5 col-span-2 sm:col-span-1 md:col-span-2 border-brand-500/30">
+                <div class="kpi-card-glow rounded-2xl p-5 space-y-2.5 col-span-2 sm:col-span-1 md:col-span-2 border-brand-500/30">
                     <div class="flex items-center justify-between text-xs font-semibold">
                         <span class="text-zinc-400 flex items-center gap-1.5">
                             <span class="w-2 h-2 rounded-full bg-brand-500"></span> Today's Settled Revenue
                         </span>
-                        <span id="revTrendBadge" class="px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-[10px] font-mono font-bold">+0% vs Yesterday</span>
+                        <span id="revTrendBadge" class="px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-[11px] font-mono font-bold">+0% vs Yesterday</span>
                     </div>
                     <div id="kpiRevenue" class="text-2xl md:text-3xl font-black text-white font-mono tracking-tight">Rs.0.00</div>
                     <div class="flex items-center justify-between text-[11px] text-zinc-400 pt-1 border-t border-white/[0.06] font-mono">
@@ -204,138 +204,198 @@ if ($tStmt) {
                 <div class="kpi-card-glow rounded-2xl p-4 space-y-1">
                     <span class="text-xs text-zinc-400 font-semibold block">Today's Tickets</span>
                     <div id="kpiTotalOrders" class="text-xl font-black text-white font-mono">0</div>
-                    <span class="text-[10px] text-zinc-500">All customer tickets</span>
+                    <span class="text-[11px] text-zinc-400">All customer tickets</span>
                 </div>
 
                 <!-- Active Orders -->
                 <div class="kpi-card-glow rounded-2xl p-4 space-y-1 border-brand-500/30">
                     <span class="text-xs text-brand-400 font-semibold block flex items-center gap-1">
-                        <span class="w-1.5 h-1.5 rounded-full bg-brand-500 animate-pulse"></span> Active Stream
+                        <span class="w-1.5 h-1.5 rounded-full bg-brand-500"></span> Active Stream
                     </span>
                     <div id="kpiActiveOrders" class="text-xl font-black text-brand-400 font-mono">0</div>
-                    <span class="text-[10px] text-zinc-500">In prep / ready queue</span>
+                    <span class="text-[11px] text-zinc-400">In prep / ready queue</span>
                 </div>
 
                 <!-- Completed / Served Orders -->
                 <div class="kpi-card-glow rounded-2xl p-4 space-y-1">
                     <span class="text-xs text-zinc-400 font-semibold block">Served Dishes</span>
                     <div id="kpiServedOrders" class="text-xl font-black text-emerald-400 font-mono">0</div>
-                    <span class="text-[10px] text-zinc-500">Fulfilled & done</span>
+                    <span class="text-[11px] text-zinc-400">Fulfilled & done</span>
                 </div>
 
                 <!-- Cancelled Orders -->
                 <div class="kpi-card-glow rounded-2xl p-4 space-y-1">
                     <span class="text-xs text-zinc-400 font-semibold block">Void / Cancelled</span>
                     <div id="kpiCancelledOrders" class="text-xl font-black text-rose-400 font-mono">0</div>
-                    <span class="text-[10px] text-zinc-500">Order exceptions</span>
+                    <span class="text-[11px] text-zinc-400">Order exceptions</span>
                 </div>
 
                 <!-- Occupied Tables (Filterable) -->
                 <a href="tables.php?status=occupied" class="kpi-card-glow rounded-2xl p-4 space-y-1 hover:border-rose-500/40 block">
                     <span class="text-xs text-rose-400 font-semibold block">Occupied Tables</span>
                     <div id="kpiOccupiedTables" class="text-xl font-black text-rose-400 font-mono">0</div>
-                    <span class="text-[10px] text-zinc-500">Inspect occupied →</span>
+                    <span class="text-[11px] text-zinc-400">Inspect occupied →</span>
                 </a>
 
                 <!-- Vacant Tables (Filterable) -->
                 <a href="tables.php?status=vacant" class="kpi-card-glow rounded-2xl p-4 space-y-1 hover:border-emerald-500/40 block">
                     <span class="text-xs text-emerald-400 font-semibold block">Vacant Tables</span>
                     <div id="kpiVacantTables" class="text-xl font-black text-emerald-400 font-mono">0</div>
-                    <span class="text-[10px] text-zinc-500">Seat new party →</span>
+                    <span class="text-[11px] text-zinc-400">Seat new party →</span>
                 </a>
 
                 <!-- Reserved Tables (Filterable) -->
                 <a href="tables.php?status=reserved" class="kpi-card-glow rounded-2xl p-4 space-y-1 hover:border-amber-500/40 block">
                     <span class="text-xs text-amber-400 font-semibold block">Reserved</span>
                     <div id="kpiReservedTables" class="text-xl font-black text-amber-400 font-mono">0</div>
-                    <span class="text-[10px] text-zinc-500">Bookings schedule →</span>
+                    <span class="text-[11px] text-zinc-400">Bookings schedule →</span>
                 </a>
 
                 <!-- Active Dining Guests -->
                 <div class="kpi-card-glow rounded-2xl p-4 space-y-1">
                     <span class="text-xs text-zinc-400 font-semibold block">Dining Headcount</span>
                     <div id="kpiActiveGuests" class="text-xl font-black text-white font-mono">0</div>
-                    <span class="text-[10px] text-zinc-500">Currently seated</span>
+                    <span class="text-[11px] text-zinc-400">Currently seated</span>
                 </div>
 
                 <!-- Payment Pending / Due -->
                 <div class="kpi-card-glow rounded-2xl p-4 space-y-1 border-amber-500/30">
                     <span class="text-xs text-amber-400 font-semibold block">Payment Due</span>
                     <div id="kpiPaymentPending" class="text-xl font-bold text-amber-400 font-mono tabular-nums">Rs.0</div>
-                    <span class="text-[10px] text-zinc-500">Unsettled checks</span>
+                    <span class="text-[11px] text-zinc-400">Unsettled checks</span>
                 </div>
 
                 <!-- Avg Prep Time -->
                 <div class="kpi-card-glow rounded-2xl p-4 space-y-1">
                     <span class="text-xs text-zinc-400 font-semibold block">Kitchen Cook Speed</span>
                     <div id="kpiAvgPrepTime" class="text-xl font-black text-blue-400 font-mono">14m</div>
-                    <span class="text-[10px] text-zinc-500">Ticket to pickup</span>
+                    <span class="text-[11px] text-zinc-400">Ticket to pickup</span>
                 </div>
 
                 <!-- Total Inventory Value -->
                 <a href="inventory-reports.php" class="kpi-card-glow rounded-2xl p-4 space-y-1 hover:border-brand-500/40 block">
                     <span class="text-xs text-zinc-400 font-semibold block">Inventory Valuation</span>
                     <div id="kpiInventoryValue" class="text-xl font-black text-amber-400 font-mono">Rs.0</div>
-                    <span class="text-[10px] text-zinc-500">Cost valuation →</span>
+                    <span class="text-[11px] text-zinc-400">Cost valuation →</span>
                 </a>
 
                 <!-- Low & Out Stock Items -->
                 <a href="inventory-items.php" class="kpi-card-glow rounded-2xl p-4 space-y-1 hover:border-rose-500/50 block">
                     <span class="text-xs text-rose-400 font-semibold block">Critical Inventory</span>
                     <div id="kpiLowStockCount" class="text-xl font-black text-rose-400 font-mono">0 Items</div>
-                    <span class="text-[10px] text-zinc-500">Low or Out of stock</span>
+                    <span class="text-[11px] text-zinc-400">Low or Out of stock</span>
                 </a>
 
                 <!-- Today's Purchases -->
                 <a href="purchase-orders.php" class="kpi-card-glow rounded-2xl p-4 space-y-1 hover:border-brand-500/40 block">
                     <span class="text-xs text-zinc-400 font-semibold block">Purchases Today</span>
                     <div id="kpiPurchases" class="text-xl font-black text-emerald-400 font-mono">Rs.0</div>
-                    <span class="text-[10px] text-zinc-500">POs & Receipts →</span>
+                    <span class="text-[11px] text-zinc-400">POs & Receipts →</span>
                 </a>
 
                 <!-- Today's Waste -->
                 <a href="waste.php" class="kpi-card-glow rounded-2xl p-4 space-y-1 hover:border-rose-500/40 block">
                     <span class="text-xs text-zinc-400 font-semibold block">Waste & Spoilage</span>
                     <div id="kpiWaste" class="text-xl font-black text-rose-400 font-mono">Rs.0</div>
-                    <span class="text-[10px] text-zinc-500">Loss log →</span>
+                    <span class="text-[11px] text-zinc-400">Loss log →</span>
                 </a>
 
             </section>
 
             <!-- 2. MAIN OPERATIONS GRID -->
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
 
-                <!-- LEFT COLUMN: LIVE ORDER STREAM QUEUE (2 COLS) -->
-                <section class="lg:col-span-2 space-y-4">
-                    <div class="flex items-center justify-between">
-                        <div class="flex items-center gap-2.5">
-                            <h3 class="text-sm font-bold text-white uppercase tracking-wider font-mono">Live Kitchen & Table Orders</h3>
-                            <span id="streamCountBadge" class="px-2.5 py-0.5 rounded-full bg-brand-500/10 border border-brand-500/30 text-brand-400 font-mono font-bold text-[10px]">0 Active</span>
+                <!-- LEFT COLUMN: LIVE ORDERS + FINANCIALS & ASSETS (2 COLS) -->
+                <div class="lg:col-span-2 space-y-6">
+                    <section class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-2.5">
+                                <h2 class="text-sm font-bold text-white uppercase tracking-wider font-mono">Live Kitchen & Table Orders</h2>
+                                <span id="streamCountBadge" class="px-2.5 py-0.5 rounded-full bg-brand-500/10 border border-brand-500/30 text-brand-400 font-mono font-bold text-[11px]">0 Active</span>
+                            </div>
+                            <a href="orders.php" class="text-xs text-brand-400 font-semibold hover:underline flex items-center gap-1">
+                                <span>View All Queue</span> <span>→</span>
+                            </a>
                         </div>
-                        <a href="orders.php" class="text-xs text-brand-400 font-semibold hover:underline flex items-center gap-1">
-                            <span>View All Queue</span> <span>→</span>
-                        </a>
-                    </div>
 
-                    <!-- Stream Cards Container -->
-                    <div id="liveOrderCardsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <div class="col-span-full bg-[#0D0F17] border border-white/10 rounded-2xl p-12 text-center text-zinc-500 space-y-2">
-                            <div class="w-10 h-10 mx-auto rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center"><?= Icon::svg('bolt', 'w-5 h-5') ?></div>
-                            <p class="font-semibold text-xs">Connecting to Operations Stream...</p>
+                        <!-- Stream Cards Container -->
+                        <div id="liveOrderCardsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="col-span-full bg-[#0D0F17] border border-white/10 rounded-2xl p-12 text-center text-zinc-400 space-y-2">
+                                <div class="w-10 h-10 mx-auto rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center"><?= Icon::svg('bolt', 'w-5 h-5') ?></div>
+                                <p class="font-semibold text-xs">Connecting to Operations Stream...</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- FINANCIALS & ASSET HEALTH (SIDE BY SIDE) -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- B. PAYMENT METHODS & CASH FLOW MONITOR -->
+                        <div class="bg-[#0D0F17] border border-white/10 rounded-2xl p-5 shadow-xl space-y-4">
+                            <h2 class="text-xs font-bold text-white flex items-center gap-2 border-b border-white/[0.06] pb-3 uppercase tracking-wider font-mono">
+                                <span class="text-amber-400 inline-flex items-center"><?= Icon::svg('card', 'w-4 h-4') ?></span> Settlements &amp; Payment Split
+                            </h2>
+
+                            <div class="grid grid-cols-2 gap-2.5 text-xs">
+                                <div class="bg-[#121520] p-3 rounded-xl border border-white/5">
+                                    <span class="text-[11px] font-mono text-zinc-400 flex items-center gap-1.5 mb-1"><?= Icon::svg('banknote', 'w-3 h-3 text-emerald-400') ?> Cash Drawer</span>
+                                    <span id="payCash" class="font-mono font-bold text-white tabular-nums">Rs.0</span>
+                                </div>
+                                <div class="bg-[#121520] p-3 rounded-xl border border-white/5">
+                                    <span class="text-[11px] font-mono text-zinc-400 flex items-center gap-1.5 mb-1"><?= Icon::svg('smartphone', 'w-3 h-3 text-emerald-400') ?> eSewa / QR</span>
+                                    <span id="payEsewa" class="font-mono font-bold text-emerald-400 tabular-nums">Rs.0</span>
+                                </div>
+                                <div class="bg-[#121520] p-3 rounded-xl border border-white/5">
+                                    <span class="text-[11px] font-mono text-zinc-400 flex items-center gap-1.5 mb-1"><?= Icon::svg('scan', 'w-3 h-3 text-amber-400') ?> Khalti / Fonepay</span>
+                                    <span id="payKhalti" class="font-mono font-bold text-amber-400 tabular-nums">Rs.0</span>
+                                </div>
+                                <div class="bg-[#121520] p-3 rounded-xl border border-white/5">
+                                    <span class="text-[11px] font-mono text-zinc-400 flex items-center gap-1.5 mb-1"><?= Icon::svg('card', 'w-3 h-3 text-sky-400') ?> Credit / Debit Card</span>
+                                    <span id="payCard" class="font-mono font-bold text-sky-400 tabular-nums">Rs.0</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- D. ASSET REGISTER HEALTH WIDGET -->
+                        <div class="bg-[#0D0F17] border border-white/10 rounded-2xl p-5 shadow-xl space-y-4">
+                            <div class="flex items-center justify-between border-b border-white/[0.06] pb-3">
+                                <h2 class="text-xs font-bold text-white flex items-center gap-2 uppercase tracking-wider font-mono">
+                                    <span class="text-amber-400 inline-flex items-center"><?= Icon::svg('building', 'w-4 h-4') ?></span> Capital Asset Health
+                                </h2>
+                                <a href="assets.php" class="text-[11px] text-amber-400 font-semibold hover:underline">Assets →</a>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-2.5 text-xs">
+                                <div class="bg-[#121520] p-3 rounded-xl border border-white/5">
+                                    <span class="text-[11px] font-mono text-zinc-400 block mb-1">Total Assets</span>
+                                    <span id="assetTotalCnt" class="font-mono font-bold text-white tabular-nums">0</span>
+                                </div>
+                                <div class="bg-[#121520] p-3 rounded-xl border border-white/5">
+                                    <span class="text-[11px] font-mono text-zinc-400 block mb-1">In Maintenance</span>
+                                    <span id="assetMaintCnt" class="font-mono font-bold text-amber-400 tabular-nums">0</span>
+                                </div>
+                                <div class="bg-[#121520] p-3 rounded-xl border border-white/5">
+                                    <span class="text-[11px] font-mono text-zinc-400 block mb-1">Expiring Warranty</span>
+                                    <span id="assetWarrCnt" class="font-mono font-bold text-rose-400 tabular-nums">0</span>
+                                </div>
+                                <div class="bg-[#121520] p-3 rounded-xl border border-white/5">
+                                    <span class="text-[11px] font-mono text-zinc-400 block mb-1">Net Book Value</span>
+                                    <span id="assetBookVal" class="font-mono font-bold text-emerald-400 tabular-nums">Rs.0</span>
+                                </div>
+                            </div>
                         </div>
                     </div>
-                </section>
+                </div>
 
-                <!-- RIGHT COLUMN: KITCHEN WORKLOAD, PAYMENTS, ALERTS & ACTIVITY FEED (1 COL) -->
+                <!-- RIGHT COLUMN: KITCHEN WORKLOAD, ALERTS & ACTIVITY FEED (1 COL) -->
                 <section class="space-y-6">
 
                     <!-- A. KITCHEN WORKLOAD MONITOR -->
                     <div class="bg-[#0D0F17] border border-white/10 rounded-2xl p-5 shadow-xl space-y-4">
                         <div class="flex items-center justify-between border-b border-white/[0.06] pb-3">
-                            <h3 class="text-xs font-bold text-white flex items-center gap-2 uppercase tracking-wider font-mono">
+                            <h2 class="text-xs font-bold text-white flex items-center gap-2 uppercase tracking-wider font-mono">
                                 <span class="text-amber-400 inline-flex items-center"><?= Icon::svg('chef', 'w-4 h-4') ?></span> Kitchen Station Capacity
-                            </h3>
-                            <span id="kitchenCapacityMeter" class="px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 font-mono font-bold text-[10px]">0% Capacity</span>
+                            </h2>
+                            <span id="kitchenCapacityMeter" class="px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 font-mono font-bold text-[11px]">0% Capacity</span>
                         </div>
 
                         <div class="space-y-3.5 text-xs">
@@ -373,85 +433,30 @@ if ($tStmt) {
                         </div>
                     </div>
 
-                    <!-- B. PAYMENT METHODS & CASH FLOW MONITOR -->
-                    <div class="bg-[#0D0F17] border border-white/10 rounded-2xl p-5 shadow-xl space-y-4">
-                        <h3 class="text-xs font-bold text-white flex items-center gap-2 border-b border-white/[0.06] pb-3 uppercase tracking-wider font-mono">
-                            <span class="text-amber-400 inline-flex items-center"><?= Icon::svg('card', 'w-4 h-4') ?></span> Settlements &amp; Payment Split
-                        </h3>
-
-                        <div class="grid grid-cols-2 gap-2 text-xs">
-                            <div class="bg-[#121520] p-3 rounded-xl border border-white/5">
-                                <span class="text-[10px] font-mono text-zinc-400 flex items-center gap-1.5 mb-1"><?= Icon::svg('banknote', 'w-3 h-3 text-emerald-400') ?> Cash Drawer</span>
-                                <span id="payCash" class="font-mono font-bold text-white tabular-nums">Rs.0</span>
-                            </div>
-                            <div class="bg-[#121520] p-3 rounded-xl border border-white/5">
-                                <span class="text-[10px] font-mono text-zinc-400 flex items-center gap-1.5 mb-1"><?= Icon::svg('smartphone', 'w-3 h-3 text-emerald-400') ?> eSewa / QR</span>
-                                <span id="payEsewa" class="font-mono font-bold text-emerald-400 tabular-nums">Rs.0</span>
-                            </div>
-                            <div class="bg-[#121520] p-3 rounded-xl border border-white/5">
-                                <span class="text-[10px] font-mono text-zinc-400 flex items-center gap-1.5 mb-1"><?= Icon::svg('scan', 'w-3 h-3 text-amber-400') ?> Khalti / Fonepay</span>
-                                <span id="payKhalti" class="font-mono font-bold text-amber-400 tabular-nums">Rs.0</span>
-                            </div>
-                            <div class="bg-[#121520] p-3 rounded-xl border border-white/5">
-                                <span class="text-[10px] font-mono text-zinc-400 flex items-center gap-1.5 mb-1"><?= Icon::svg('card', 'w-3 h-3 text-sky-400') ?> Credit / Debit Card</span>
-                                <span id="payCard" class="font-mono font-bold text-sky-400 tabular-nums">Rs.0</span>
-                            </div>
-                        </div>
-                    </div>
-
                     <!-- C. INVENTORY ALERTS & COMMAND CENTER -->
                     <div class="bg-[#0D0F17] border border-white/10 rounded-2xl p-5 shadow-xl space-y-4">
                         <div class="flex items-center justify-between border-b border-white/[0.06] pb-3">
-                            <h3 class="text-xs font-bold text-white flex items-center gap-2 uppercase tracking-wider font-mono">
+                            <h2 class="text-xs font-bold text-white flex items-center gap-2 uppercase tracking-wider font-mono">
                                 <span class="text-rose-400 inline-flex items-center"><?= Icon::svg('alert-triangle', 'w-4 h-4') ?></span> Critical Stock Triggers
-                            </h3>
+                            </h2>
                             <a href="inventory-items.php" class="text-[11px] text-amber-400 font-semibold hover:underline">Stock Ledger →</a>
                         </div>
 
                         <div id="lowStockContainer" class="space-y-2">
-                            <div class="text-center py-4 text-xs text-zinc-500 bg-[#121520] rounded-xl border border-white/5">
+                            <div class="text-center py-4 text-xs text-zinc-400 bg-[#121520] rounded-xl border border-white/5">
                                 All inventory levels within par
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- D. ASSET REGISTER HEALTH WIDGET -->
-                    <div class="bg-[#0D0F17] border border-white/10 rounded-2xl p-5 shadow-xl space-y-3">
-                        <div class="flex items-center justify-between border-b border-white/[0.06] pb-3">
-                            <h3 class="text-xs font-bold text-white flex items-center gap-2 uppercase tracking-wider font-mono">
-                                <span class="text-amber-400 inline-flex items-center"><?= Icon::svg('building', 'w-4 h-4') ?></span> Capital Asset Health
-                            </h3>
-                            <a href="assets.php" class="text-[11px] text-amber-400 font-semibold hover:underline">Assets →</a>
-                        </div>
-
-                        <div class="grid grid-cols-2 gap-2 text-xs">
-                            <div class="bg-[#121520] p-2.5 rounded-xl border border-white/5">
-                                <span class="text-[10px] font-mono text-zinc-400 block">Total Assets</span>
-                                <span id="assetTotalCnt" class="font-mono font-bold text-white tabular-nums">0</span>
-                            </div>
-                            <div class="bg-[#121520] p-2.5 rounded-xl border border-white/5">
-                                <span class="text-[10px] font-mono text-zinc-400 block">In Maintenance</span>
-                                <span id="assetMaintCnt" class="font-mono font-bold text-amber-400 tabular-nums">0</span>
-                            </div>
-                            <div class="bg-[#121520] p-2.5 rounded-xl border border-white/5">
-                                <span class="text-[10px] font-mono text-zinc-400 block">Expiring Warranty</span>
-                                <span id="assetWarrCnt" class="font-mono font-bold text-rose-400 tabular-nums">0</span>
-                            </div>
-                            <div class="bg-[#121520] p-2.5 rounded-xl border border-white/5">
-                                <span class="text-[10px] font-mono text-zinc-400 block">Net Book Value</span>
-                                <span id="assetBookVal" class="font-mono font-bold text-emerald-400 tabular-nums">Rs.0</span>
                             </div>
                         </div>
                     </div>
 
                     <!-- E. LIVE RECENT ACTIVITY FEED -->
                     <div class="bg-[#0D0F17] border border-white/10 rounded-2xl p-5 shadow-xl space-y-4">
-                        <h3 class="text-xs font-bold text-white flex items-center gap-2 border-b border-white/[0.06] pb-3 uppercase tracking-wider font-mono">
+                        <h2 class="text-xs font-bold text-white flex items-center gap-2 border-b border-white/[0.06] pb-3 uppercase tracking-wider font-mono">
                             <span class="text-amber-400 inline-flex items-center"><?= Icon::svg('bolt', 'w-4 h-4') ?></span> Realtime Operations Stream
-                        </h3>
+                        </h2>
 
                         <div id="activityFeedContainer" class="space-y-2">
-                            <div class="text-center py-4 text-xs text-zinc-500 bg-[#121520] rounded-xl border border-white/5">
+                            <div class="text-center py-4 text-xs text-zinc-400 bg-[#121520] rounded-xl border border-white/5">
                                 Listening for events...
                             </div>
                         </div>
@@ -506,7 +511,7 @@ if ($tStmt) {
                 offline:      { cls: 'bg-rose-500/10 border-rose-500/30 text-rose-400',          dot: 'bg-rose-400', ping: false, label: 'OFFLINE' }
             };
             const m = map[state] || map.offline;
-            badge.className = 'flex items-center gap-1.5 px-2.5 py-0.5 rounded-full ' + m.cls + ' text-[10px] font-mono font-bold uppercase tracking-wider';
+            badge.className = 'flex items-center gap-1.5 px-2.5 py-0.5 rounded-full ' + m.cls + ' text-[11px] font-mono font-bold uppercase tracking-wider';
             badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full ' + m.dot + '"></span> ' + m.label;
         }
 
@@ -596,7 +601,7 @@ if ($tStmt) {
         }
 
         function loadingHtml() {
-            return `<div class="col-span-full bg-[#0D0F17] border border-white/10 rounded-2xl p-12 text-center text-zinc-500 space-y-2">
+            return `<div class="col-span-full bg-[#0D0F17] border border-white/10 rounded-2xl p-12 text-center text-zinc-400 space-y-2">
                         <div class="w-10 h-10 mx-auto rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center">${RMSIcon.svg('bolt', 'w-5 h-5')}</div>
                         <p class="font-semibold text-xs">Loading Live Orders Stream...</p>
                     </div>`;
@@ -606,8 +611,8 @@ if ($tStmt) {
             return `<div class="col-span-full bg-[#0D0F17] border border-rose-500/30 rounded-2xl p-12 text-center space-y-2">
                         <div class="w-10 h-10 mx-auto rounded-xl bg-rose-500/10 text-rose-400 flex items-center justify-center">${RMSIcon.svg('activity', 'w-5 h-5')}</div>
                         <h4 class="font-bold text-sm text-zinc-200">Unable to connect to live order service.</h4>
-                        <p class="text-xs text-zinc-500">${esc(message || 'The live service is temporarily unavailable.')}</p>
-                        <button onclick="refreshDashboardStream()" class="mt-2 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-amber-500 text-zinc-950 font-bold text-xs shadow-lg shadow-amber-500/20 active:scale-95 transition-colors">${RMSIcon.svg('refresh', 'w-3.5 h-3.5')} Retry Live Stream</button>
+                        <p class="text-xs text-zinc-400">${esc(message || 'The live service is temporarily unavailable.')}</p>
+                        <button onclick="refreshDashboardStream()" class="mt-2 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-amber-500 text-zinc-950 font-bold text-xs active:scale-95 transition-colors">${RMSIcon.svg('refresh', 'w-3.5 h-3.5')} Retry Live Stream</button>
                     </div>`;
         }
 
@@ -623,7 +628,7 @@ if ($tStmt) {
             if (container.querySelector('.stream-stale-banner')) return;
             const banner = document.createElement('div');
             banner.className = 'stream-stale-banner col-span-full flex items-center justify-between px-4 py-2 rounded-xl bg-orange-500/10 border border-orange-500/30 text-orange-400 text-[11px] font-semibold';
-            banner.innerHTML = '<span class="inline-flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-orange-400"></span> Reconnecting to live order service &mdash; showing latest cached data...</span><button onclick="refreshDashboardStream()" class="px-2.5 py-1 rounded-lg bg-zinc-800 text-amber-400 font-bold text-[10px]">Retry</button>';
+            banner.innerHTML = '<span class="inline-flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-orange-400"></span> Reconnecting to live order service &mdash; showing latest cached data...</span><button onclick="refreshDashboardStream()" class="px-2.5 py-1 rounded-lg bg-zinc-800 text-amber-400 font-bold text-[11px]">Retry</button>';
             container.prepend(banner);
         }
 
@@ -638,8 +643,8 @@ if ($tStmt) {
                 const pct = parseFloat(m.rev_change_pct) || 0;
                 badge.textContent = (pct >= 0 ? '↑ ' : '↓ ') + Math.abs(pct) + '% vs Yesterday';
                 badge.className = pct >= 0
-                    ? 'px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-[10px] font-mono font-bold'
-                    : 'px-2 py-0.5 rounded-full bg-rose-500/10 border border-rose-500/30 text-rose-400 text-[10px] font-mono font-bold';
+                    ? 'px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-[11px] font-mono font-bold'
+                    : 'px-2 py-0.5 rounded-full bg-rose-500/10 border border-rose-500/30 text-rose-400 text-[11px] font-mono font-bold';
             }
 
             setText('kpiTotalOrders', m.today_total_orders || 0);
@@ -710,10 +715,9 @@ if ($tStmt) {
             if (list.length === 0) {
                 setText('streamCountBadge', '0 Active');
                 container.innerHTML = `
-                    <div class="col-span-full bg-[#0D0F17] border border-white/10 rounded-2xl p-12 text-center text-zinc-500 space-y-2">
-                        <div class="w-10 h-10 mx-auto rounded-xl bg-zinc-800/80 text-zinc-400 flex items-center justify-center">${RMSIcon.svg('utensils', 'w-5 h-5')}</div>
-                        <h4 class="font-bold text-sm text-zinc-300">No Active Kitchen Orders</h4>
-                        <p class="text-xs text-zinc-500">All table tickets fulfilled and settled</p>
+                    <div class="col-span-full bg-[#0D0F17] border border-white/10 rounded-2xl p-12 text-center text-zinc-400 space-y-2">
+                        <div class="font-bold text-sm text-zinc-200 inline-flex items-center justify-center gap-2">${RMSIcon.svg('utensils', 'w-4 h-4 text-zinc-400')}<span>No Active Kitchen Orders</span></div>
+                        <p class="text-xs text-zinc-400">All table tickets fulfilled and settled</p>
                     </div>
                 `;
                 return;
@@ -728,16 +732,16 @@ if ($tStmt) {
                 const customer = esc(o.customer_name || '');
                 const status = o.status || 'new';
 
-                let statusBadge = '<span class="px-2.5 py-0.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 font-mono font-semibold text-[10px]">NEW</span>';
-                if (status === 'preparing') statusBadge = '<span class="px-2.5 py-0.5 rounded-full bg-sky-500/10 border border-sky-500/30 text-sky-400 font-mono font-semibold text-[10px]">COOKING</span>';
-                if (status === 'ready') statusBadge = '<span class="px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 font-mono font-semibold text-[10px]">READY</span>';
+                let statusBadge = '<span class="px-2.5 py-0.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 font-mono font-semibold text-[11px]">NEW</span>';
+                if (status === 'preparing') statusBadge = '<span class="px-2.5 py-0.5 rounded-full bg-sky-500/10 border border-sky-500/30 text-sky-400 font-mono font-semibold text-[11px]">COOKING</span>';
+                if (status === 'ready') statusBadge = '<span class="px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 font-mono font-semibold text-[11px]">READY</span>';
 
                 return `
                     <div class="bg-[#0D0F17] border border-white/10 rounded-2xl p-4 space-y-3 shadow-lg hover:border-amber-500/40 transition-colors duration-150">
                         <div class="flex items-center justify-between border-b border-white/[0.06] pb-2.5">
                             <div>
                                 <div class="font-bold text-sm text-white tracking-tight">Order #${esc(o.id)} • Table ${table}</div>
-                                <div class="text-[10px] text-zinc-400 mt-0.5 font-mono inline-flex items-center gap-1 tabular-nums">${RMSIcon.svg('clock', 'w-3 h-3')} ${mins}m in queue${customer ? ' • ' + customer : ''}</div>
+                                <div class="text-[11px] text-zinc-400 mt-0.5 font-mono inline-flex items-center gap-1 tabular-nums">${RMSIcon.svg('clock', 'w-3 h-3')} ${mins}m in queue${customer ? ' • ' + customer : ''}</div>
                             </div>
                             ${statusBadge}
                         </div>
@@ -749,7 +753,7 @@ if ($tStmt) {
                                     <span class="font-mono text-zinc-400">${fmt(i.price * i.quantity)}</span>
                                 </div>
                             `).join('')}
-                            ${items.length > 3 ? `<div class="text-[10px] text-zinc-500 italic">+${items.length - 3} more items...</div>` : ''}
+                            ${items.length > 3 ? `<div class="text-[11px] text-zinc-400 italic">+${items.length - 3} more items...</div>` : ''}
                         </div>
 
                         <div class="flex items-center justify-between pt-2.5 border-t border-white/[0.06]">
@@ -769,7 +773,7 @@ if ($tStmt) {
             if (!container) return;
             const list = Array.isArray(alerts) ? alerts : [];
             if (list.length === 0) {
-                container.innerHTML = `<div class="text-center py-4 text-xs text-zinc-500 bg-[#121520] rounded-xl border border-white/5">All inventory levels within par</div>`;
+                container.innerHTML = `<div class="text-center py-4 text-xs text-zinc-400 bg-[#121520] rounded-xl border border-white/5">All inventory levels within par</div>`;
                 return;
             }
 
@@ -779,7 +783,7 @@ if ($tStmt) {
                         <span class="w-7 h-7 rounded-lg bg-rose-500/15 text-rose-400 flex items-center justify-center shrink-0">${RMSIcon.svg(a.alert_type === 'out_of_stock' ? 'slash' : 'alert-triangle', 'w-3.5 h-3.5')}</span>
                         <div>
                             <span class="font-bold text-white">${esc(a.name)}</span>
-                            <div class="text-[10px] text-rose-400 font-mono font-semibold">${String(a.alert_type || 'low').replace(/_/g, ' ').toUpperCase()} (${parseFloat(a.current_stock).toFixed(1)} left)</div>
+                            <div class="text-[11px] text-rose-400 font-mono font-semibold">${String(a.alert_type || 'low').replace(/_/g, ' ').toUpperCase()} (${parseFloat(a.current_stock).toFixed(1)} left)</div>
                         </div>
                     </div>
                     <a href="inventory-items.php" class="px-2.5 py-1 rounded-lg bg-white/[0.05] border border-white/10 text-amber-400 font-semibold text-[11px] hover:bg-amber-500 hover:text-zinc-950 transition-colors">Order →</a>
@@ -792,14 +796,14 @@ if ($tStmt) {
             if (!container) return;
             const list = Array.isArray(feed) ? feed : [];
             if (list.length === 0) {
-                container.innerHTML = `<div class="text-center py-4 text-xs text-zinc-500 bg-[#121520] rounded-xl border border-white/5">No recent activity</div>`;
+                container.innerHTML = `<div class="text-center py-4 text-xs text-zinc-400 bg-[#121520] rounded-xl border border-white/5">No recent activity</div>`;
                 return;
             }
 
             container.innerHTML = list.map(a => `
                 <div class="bg-[#121520] p-2.5 rounded-xl border border-white/5 text-xs space-y-0.5">
                     <div class="font-medium text-zinc-200">${esc(a.event_text)}</div>
-                    <div class="text-[10px] text-zinc-500 flex items-center justify-between font-mono">
+                    <div class="text-[11px] text-zinc-400 flex items-center justify-between font-mono">
                         <span>${a.actor ? esc(a.actor) : 'System'}</span>
                         <span>${new Date(a.created_at).toLocaleTimeString()}</span>
                     </div>
@@ -828,12 +832,12 @@ if ($tStmt) {
 
                     if (drop) {
                         if (res.length === 0) {
-                            drop.innerHTML = '<div class="p-3 text-xs text-zinc-500 text-center font-mono">No results found</div>';
+                            drop.innerHTML = '<div class="p-3 text-xs text-zinc-400 text-center font-mono">No results found</div>';
                         } else {
                             drop.innerHTML = res.map(item => `
                                 <a href="${esc(item.link)}" class="block p-2 rounded-xl hover:bg-white/[0.05] text-xs transition-colors">
                                     <div class="font-bold text-white">${esc(item.title)}</div>
-                                    <div class="text-[10px] text-zinc-400 font-mono">${esc(item.subtitle)}</div>
+                                    <div class="text-[11px] text-zinc-400 font-mono">${esc(item.subtitle)}</div>
                                 </a>
                             `).join('');
                         }

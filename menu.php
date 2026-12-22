@@ -123,7 +123,7 @@ if (!$is_access_valid) {
         <h1 class="text-xl font-bold tracking-tight text-white">' . htmlspecialchars($access_error_title) . '</h1>
         <p class="text-sm text-zinc-400 leading-relaxed">' . $access_error_msg . '</p>
         <div class="pt-4">
-            <a href="index.php" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-semibold text-xs transition-colors active:scale-95 shadow-lg shadow-amber-500/20">
+            <a href="index.php" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-semibold text-xs transition-colors active:scale-95">
                 ' . $homeIcon . ' Return to Home
             </a>
         </div>
@@ -208,12 +208,12 @@ if ($conn) {
       }
     </script>
     <style>
-        body { overscroll-behavior-y: contain; -webkit-tap-highlight-color: transparent; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif; }
+        body { overscroll-behavior-y: contain; -webkit-tap-highlight-color: transparent; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif; background-color: #09090b !important; color: #f4f4f5; }
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     </style>
 </head>
-<body class="min-h-full pb-24 lg:pb-8 font-sans antialiased selection:bg-amber-500 selection:text-zinc-950">
+<body class="min-h-full bg-zinc-950 text-zinc-100 pb-24 lg:pb-8 font-sans antialiased selection:bg-amber-500 selection:text-zinc-950">
 
     <!-- Top Header -->
     <header class="sticky top-0 z-40 bg-zinc-950/85 backdrop-blur-xl border-b border-zinc-800/80 px-4 py-3.5">
@@ -251,7 +251,7 @@ if ($conn) {
                         <div>
                             <div class="font-bold text-sm text-white flex items-center gap-2">
                                 Active Dining Session • Table <?php echo htmlspecialchars($table_num); ?>
-                                <span class="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-400 text-[10px] font-semibold tabular-nums"><?php echo count($session_orders); ?> Batch(es) Placed</span>
+                                <span class="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-400 text-[11px] font-semibold tabular-nums"><?php echo count($session_orders); ?> Batch(es) Placed</span>
                             </div>
                             <p class="text-xs text-zinc-400">Current Running Total: <strong class="text-amber-400 font-mono tabular-nums">Rs. <?php echo number_format($session_running_total, 2); ?></strong></p>
                         </div>
@@ -266,12 +266,12 @@ if ($conn) {
 
             <!-- Search Input -->
             <div class="relative mb-3">
-                <input type="text" id="searchInput" placeholder="Search coffee, burgers, desserts..." class="w-full bg-zinc-900 border border-zinc-800 rounded-2xl py-3 pl-10 pr-4 text-sm text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500 transition-colors">
-                <span class="absolute left-3.5 top-3.5 text-zinc-500 pointer-events-none"><?= Icon::svg('search', 'w-4 h-4') ?></span>
+                <input type="text" id="searchInput" placeholder="Search coffee, burgers, desserts..." class="w-full bg-zinc-900 border border-zinc-800 rounded-2xl py-3 pl-10 pr-4 text-sm text-zinc-100 placeholder-zinc-400 focus:outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500 transition-colors">
+                <span class="absolute left-3.5 top-3.5 text-zinc-400 pointer-events-none"><?= Icon::svg('search', 'w-4 h-4') ?></span>
             </div>
 
             <!-- Sticky Horizontal Category Carousel -->
-            <nav class="sticky top-[57px] z-30 bg-zinc-950/90 backdrop-blur-md py-2 -mx-4 px-4 mb-4">
+            <nav class="sticky top-[57px] z-30 bg-zinc-950 py-2 mb-4">
                 <div class="flex gap-2 overflow-x-auto no-scrollbar">
                     <?php if (!$db_error): ?>
                         <?php
@@ -285,12 +285,12 @@ if ($conn) {
                         }
                         $current_cat = isset($_GET['category']) ? intval($_GET['category']) : 0;
                         ?>
-                        <button onclick="filterByCategory(0)" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-2xl font-semibold text-xs whitespace-nowrap transition-colors <?php echo $current_cat === 0 ? 'bg-gradient-to-r from-amber-500 to-amber-600 text-zinc-950 shadow-lg shadow-amber-500/20' : 'bg-zinc-900 border border-zinc-800/80 text-zinc-300 active:scale-95'; ?>">
+                        <button onclick="filterByCategory(0)" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-2xl font-semibold text-xs whitespace-nowrap transition-colors <?php echo $current_cat === 0 ? 'bg-amber-500 text-zinc-950' : 'bg-zinc-900 border border-zinc-800/80 text-zinc-300 active:scale-95'; ?>">
                             <?= Icon::svg('flame', 'w-3.5 h-3.5') ?>
                             <span>All Dishes</span>
                         </button>
                         <?php foreach ($categories as $cat): ?>
-                            <button onclick="filterByCategory(<?php echo $cat['id']; ?>)" class="px-4 py-2.5 rounded-2xl font-semibold text-xs whitespace-nowrap transition-colors <?php echo $current_cat === $cat['id'] ? 'bg-gradient-to-r from-amber-500 to-amber-600 text-zinc-950 shadow-lg shadow-amber-500/20' : 'bg-zinc-900 border border-zinc-800/80 text-zinc-300 active:scale-95'; ?>">
+                            <button onclick="filterByCategory(<?php echo $cat['id']; ?>)" class="px-4 py-2.5 rounded-2xl font-semibold text-xs whitespace-nowrap transition-colors <?php echo $current_cat === $cat['id'] ? 'bg-amber-500 text-zinc-950' : 'bg-zinc-900 border border-zinc-800/80 text-zinc-300 active:scale-95'; ?>">
                                 <?php echo htmlspecialchars($cat['name']); ?>
                             </button>
                         <?php endforeach; ?>
@@ -350,10 +350,10 @@ if ($conn) {
                                 // RECTANGULAR 16:9 Image Container with Zoom Click Trigger
                                 echo '<div onclick="openImageZoomModal(\'' . $img_src . '\', \'' . addslashes(htmlspecialchars($item['name'])) . '\', \'' . number_format($item['price'], 0) . '\')" class="relative aspect-[16/9] w-full rounded-2xl bg-zinc-950 overflow-hidden mb-2.5 flex items-center justify-center border border-zinc-800/50 cursor-pointer group active:scale-95 transition-transform">';
                                 echo '<img src="' . $img_src . '" alt="' . htmlspecialchars($item['name']) . '" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.onerror=null;this.src=\'assets/images/dishes/default-dish.svg\';">';
-                                echo '<span class="absolute bottom-2 right-2 bg-zinc-950/85 text-white p-1 px-2 rounded-lg text-[10px] font-semibold opacity-0 group-hover:opacity-100 transition-opacity inline-flex items-center gap-1">' . Icon::svg('search', 'w-3 h-3') . ' Zoom</span>';
+                                echo '<span class="absolute bottom-2 right-2 bg-zinc-950/85 text-white p-1 px-2 rounded-lg text-[11px] font-semibold opacity-0 group-hover:opacity-100 transition-opacity inline-flex items-center gap-1">' . Icon::svg('search', 'w-3 h-3') . ' Zoom</span>';
 
                                 if (!empty($item['is_popular'])) {
-                                    echo '<span class="absolute top-2 left-2 bg-amber-500 text-zinc-950 font-bold text-[10px] px-2 py-0.5 rounded-full uppercase tracking-wider shadow-md inline-flex items-center gap-1">' . Icon::svg('star', 'w-3 h-3') . ' Top</span>';
+                                    echo '<span class="absolute top-2 left-2 bg-amber-500 text-zinc-950 font-bold text-[11px] px-2 py-0.5 rounded-full uppercase tracking-wider shadow-md inline-flex items-center gap-1">' . Icon::svg('star', 'w-3 h-3') . ' Top</span>';
                                 }
                                 echo '</div>';
 
@@ -368,7 +368,7 @@ if ($conn) {
                                 echo '<div class="mt-auto flex flex-col gap-2 action-container">';
                                 echo '<span class="text-base font-bold text-amber-400 font-mono tabular-nums">Rs. ' . number_format($item['price'], 0) . '</span>';
                                 if (!$out_of_stock) {
-                                    echo '<button onclick="openCustomModal(' . $item['id'] . ', \'' . addslashes(htmlspecialchars($item['name'])) . '\', ' . $item['price'] . ', \'' . addslashes(htmlspecialchars($item['description'])) . '\', ' . $prepTime . ')" class="btn-add h-11 w-full rounded-2xl bg-amber-500 hover:bg-amber-400 active:scale-95 text-zinc-950 font-bold text-xs transition-colors shadow-lg shadow-amber-500/10 flex items-center justify-center gap-1">+ Add</button>';
+                                    echo '<button onclick="openCustomModal(' . $item['id'] . ', \'' . addslashes(htmlspecialchars($item['name'])) . '\', ' . $item['price'] . ', \'' . addslashes(htmlspecialchars($item['description'])) . '\', ' . $prepTime . ')" class="btn-add h-11 w-full rounded-2xl bg-amber-500 hover:bg-amber-400 active:scale-95 text-zinc-950 font-bold text-xs transition-colors flex items-center justify-center gap-1">+ Add</button>';
                                 } else {
                                     echo '<button disabled class="btn-soldout h-11 w-full rounded-2xl bg-zinc-800 text-rose-400/80 font-semibold text-xs">Out of stock</button>';
                                 }
@@ -377,9 +377,8 @@ if ($conn) {
                                 echo '</div>';
                             }
                         } else {
-                            echo '<div class="col-span-full bg-zinc-900 border border-zinc-800 rounded-3xl p-8 text-center text-zinc-400 space-y-2">';
-                            echo '<div class="w-12 h-12 mx-auto rounded-2xl bg-zinc-800/80 text-zinc-400 flex items-center justify-center">' . Icon::svg('utensils', 'w-6 h-6') . '</div>';
-                            echo '<h3 class="font-bold text-zinc-200">No dishes found</h3>';
+                            echo '<div class="col-span-full bg-zinc-900 border border-zinc-800 rounded-3xl p-8 text-center text-zinc-400">';
+                            echo '<h3 class="font-bold text-zinc-200 inline-flex items-center justify-center gap-2">' . Icon::svg('utensils', 'w-5 h-5 text-zinc-400') . '<span>No dishes found</span></h3>';
                             echo '</div>';
                         }
                         $conn->close();
@@ -419,7 +418,7 @@ if ($conn) {
                         <span class="text-zinc-400">Total</span>
                         <span id="desktopCartTotal" class="text-amber-400 text-xl font-mono tabular-nums">Rs. 0.00</span>
                     </div>
-                    <a id="desktopCheckoutBtn" href="checkout.php" class="h-12 w-full rounded-2xl bg-gradient-to-r from-amber-500 to-amber-600 text-zinc-950 font-bold text-sm flex items-center justify-center gap-2 active:scale-95 shadow-lg shadow-amber-500/20">
+                    <a id="desktopCheckoutBtn" href="checkout.php" class="h-12 w-full rounded-2xl bg-gradient-to-r from-amber-500 to-amber-600 text-zinc-950 font-bold text-sm flex items-center justify-center gap-2 active:scale-95">
                         <span>Proceed to Checkout</span>
                         <?= Icon::svg('arrow-right', 'w-4 h-4') ?>
                     </a>
@@ -430,7 +429,7 @@ if ($conn) {
     </div>
 
     <!-- FLOATING WAITER CALL BUTTON -->
-    <button onclick="callWaiter()" class="fixed bottom-20 lg:bottom-6 right-4 lg:right-6 z-40 w-14 h-14 lg:w-auto lg:h-12 lg:px-5 rounded-full bg-gradient-to-r from-amber-500 to-amber-600 text-zinc-950 font-bold text-xs flex items-center justify-center gap-2 shadow-2xl active:scale-95 transition-transform cursor-pointer border-2 border-amber-400/50 hover:shadow-amber-500/20" title="Call Waiter to Table">
+    <button onclick="callWaiter()" class="fixed bottom-20 lg:bottom-6 right-4 lg:right-6 z-40 w-14 h-14 lg:w-auto lg:h-12 lg:px-5 rounded-full bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold text-xs flex items-center justify-center gap-2 shadow-lg active:scale-95 transition-colors cursor-pointer" title="Call Waiter to Table">
         <?= Icon::svg('bell', 'w-5 h-5 lg:w-4 lg:h-4') ?>
         <span class="hidden lg:inline font-bold uppercase tracking-wider">Call Waiter</span>
     </button>
@@ -447,7 +446,7 @@ if ($conn) {
                 <div class="font-bold text-base text-white" id="zoomModalTitle">Item Name</div>
                 <div class="font-bold text-amber-400 text-lg font-mono tabular-nums" id="zoomModalPrice">Rs. 0</div>
             </div>
-            <div class="text-[11px] text-zinc-500 text-center font-medium">Tap outside to close</div>
+            <div class="text-[11px] text-zinc-400 text-center font-medium">Tap outside to close</div>
         </div>
     </div>
 
@@ -456,8 +455,10 @@ if ($conn) {
         <div class="absolute inset-0 bg-zinc-950/80 backdrop-blur-md" onclick="closeCustomModal()"></div>
         <div class="relative z-10 w-full max-w-md bg-zinc-900 border border-zinc-800 rounded-t-3xl lg:rounded-3xl p-6 shadow-2xl translate-y-full lg:translate-y-0 transition-transform duration-300 max-h-[85vh] overflow-y-auto">
             <button onclick="closeCustomModal()" class="absolute top-4 right-4 bg-zinc-800 text-zinc-400 w-8 h-8 rounded-full flex items-center justify-center hover:text-white transition-colors" aria-label="Close modal"><?= Icon::svg('x', 'w-4 h-4') ?></button>
-            <div class="w-12 h-12 mx-auto rounded-2xl bg-amber-500/10 border border-amber-500/20 text-amber-400 flex items-center justify-center mb-2" id="customModalImage"><?= Icon::svg('utensils', 'w-6 h-6') ?></div>
-            <h3 class="text-lg font-bold text-center text-white" id="customModalTitle">Item Name</h3>
+            <div class="flex items-center justify-center gap-2.5 mb-2">
+                <span class="text-amber-400 shrink-0 inline-flex items-center" id="customModalImage"><?= Icon::svg('utensils', 'w-5 h-5') ?></span>
+                <h3 class="text-lg font-bold text-white" id="customModalTitle">Item Name</h3>
+            </div>
             <p class="text-xs text-zinc-400 text-center mb-3" id="customModalDesc">Description</p>
             <div class="text-center font-bold text-amber-400 text-lg font-mono tabular-nums mb-4" id="customModalPrice">Rs. 0</div>
 
@@ -469,7 +470,7 @@ if ($conn) {
 
                 <div>
                     <h4 class="text-xs font-semibold text-zinc-300 mb-1.5 flex items-center gap-1.5"><?= Icon::svg('file-text', 'w-3.5 h-3.5 text-amber-400') ?> Special Instructions / Note (Optional)</h4>
-                    <textarea id="customModalNotes" rows="2" placeholder="e.g. Less spicy, no onions, extra crisp..." class="w-full bg-zinc-900 border border-zinc-800 rounded-xl p-3 text-xs text-white placeholder-zinc-500 outline-none focus:border-amber-500 resize-none"></textarea>
+                    <textarea id="customModalNotes" rows="2" placeholder="e.g. Less spicy, no onions, extra crisp..." class="w-full bg-zinc-900 border border-zinc-800 rounded-xl p-3 text-xs text-white placeholder-zinc-400 outline-none focus:border-amber-500 resize-none"></textarea>
                 </div>
             </div>
 
@@ -479,7 +480,7 @@ if ($conn) {
                     <span id="customModalQty" class="font-bold text-base w-5 text-center text-white tabular-nums">1</span>
                     <button onclick="customModalChangeQty(1)" class="w-8 h-8 rounded-xl bg-zinc-800 text-white font-bold flex items-center justify-center active:bg-amber-500 active:text-zinc-950" aria-label="Increase"><?= Icon::svg('plus', 'w-4 h-4') ?></button>
                 </div>
-                <button onclick="addCustomToCart()" class="flex-1 h-12 rounded-2xl bg-gradient-to-r from-amber-500 to-amber-600 text-zinc-950 font-bold text-sm active:scale-95 shadow-lg shadow-amber-500/20">
+                <button onclick="addCustomToCart()" class="flex-1 h-12 rounded-2xl bg-gradient-to-r from-amber-500 to-amber-600 text-zinc-950 font-bold text-sm active:scale-95">
                     Add to Cart • <span id="customModalTotal" class="font-mono tabular-nums">Rs. 0</span>
                 </button>
             </div>
@@ -511,7 +512,7 @@ if ($conn) {
                 <span class="text-zinc-400">Total Amount</span>
                 <span id="cartTotal" class="text-amber-400 text-xl font-mono tabular-nums">Rs. 0.00</span>
             </div>
-            <a id="checkoutBtn" href="checkout.php" class="h-12 w-full rounded-2xl bg-gradient-to-r from-amber-500 to-amber-600 text-zinc-950 font-bold text-sm flex items-center justify-center gap-2 active:scale-95 shadow-lg shadow-amber-500/20">
+            <a id="checkoutBtn" href="checkout.php" class="h-12 w-full rounded-2xl bg-gradient-to-r from-amber-500 to-amber-600 text-zinc-950 font-bold text-sm flex items-center justify-center gap-2 active:scale-95">
                 <span>Proceed to Checkout</span>
                 <?= Icon::svg('arrow-right', 'w-4 h-4') ?>
             </a>
@@ -574,7 +575,7 @@ if ($conn) {
                                     } else if (item.status === 'active') {
                                         actionBox.innerHTML = `
                                             <span class="text-base font-black text-amber-400">${formattedPrice}</span>
-                                            <button onclick="openCustomModal(${item.id}, '${rawName}', ${price}, '${rawDesc}', ${prepTime})" class="btn-add h-11 w-full rounded-2xl bg-amber-500 hover:bg-amber-600 active:scale-95 text-zinc-950 font-black text-xs transition-all shadow-lg shadow-amber-500/10 flex items-center justify-center gap-1">+ Add</button>
+                                            <button onclick="openCustomModal(${item.id}, '${rawName}', ${price}, '${rawDesc}', ${prepTime})" class="btn-add h-11 w-full rounded-2xl bg-amber-500 hover:bg-amber-600 active:scale-95 text-zinc-950 font-black text-xs transition-all flex items-center justify-center gap-1">+ Add</button>
                                         `;
                                     }
                                 }

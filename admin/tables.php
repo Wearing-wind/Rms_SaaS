@@ -141,7 +141,7 @@ $base_url = $scheme . $host . str_replace('/admin', '', $uri_dir);
                 <div>
                     <div class="flex items-center gap-2">
                         <h1 class="text-lg md:text-xl font-bold tracking-tight text-white">Restaurant Floor Operations</h1>
-                        <span class="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-[10px] font-bold uppercase tracking-wider">
+                        <span class="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-[11px] font-bold uppercase tracking-wider">
                             <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Live POS
                         </span>
                     </div>
@@ -150,7 +150,7 @@ $base_url = $scheme . $host . str_replace('/admin', '', $uri_dir);
 
                 <!-- Action Controls -->
                 <div class="flex items-center gap-2 shrink-0">
-                    <button onclick="openAddTableModal()" class="h-10 px-4 rounded-2xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold text-xs flex items-center gap-1.5 transition-colors active:scale-95 shadow-lg shadow-amber-500/20">
+                    <button onclick="openAddTableModal()" class="h-10 px-4 rounded-2xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold text-xs flex items-center gap-1.5 transition-colors active:scale-95">
                         <?= Icon::svg('plus', 'w-4 h-4') ?>
                         <span>Add Table</span>
                     </button>
@@ -229,8 +229,8 @@ $base_url = $scheme . $host . str_replace('/admin', '', $uri_dir);
                     
                     <!-- Search Field -->
                     <div class="relative flex-1">
-                        <span class="absolute left-3.5 top-3.5 text-zinc-500 pointer-events-none"><?= Icon::svg('search', 'w-4 h-4') ?></span>
-                        <input type="text" id="searchInput" oninput="filterTableCards()" placeholder="Search Table #, Customer Name, Order ID..." class="w-full h-11 bg-zinc-950 border border-zinc-800 rounded-2xl pl-10 pr-4 text-xs text-white placeholder-zinc-500 outline-none focus:border-amber-500 font-medium">
+                        <span class="absolute left-3.5 top-3.5 text-zinc-400 pointer-events-none"><?= Icon::svg('search', 'w-4 h-4') ?></span>
+                        <input type="text" id="searchInput" oninput="filterTableCards()" placeholder="Search Table #, Customer Name, Order ID..." class="w-full h-11 bg-zinc-950 border border-zinc-800 rounded-2xl pl-10 pr-4 text-xs text-white placeholder-zinc-400 outline-none focus:border-amber-500 font-medium">
                     </div>
 
                     <!-- Floor Zone Filter Tabs -->
@@ -245,7 +245,7 @@ $base_url = $scheme . $host . str_replace('/admin', '', $uri_dir);
 
                 <!-- Status Filter Pills -->
                 <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pt-1 border-t border-zinc-800/80">
-                    <span class="text-[11px] font-semibold text-zinc-500 shrink-0">Filter Status:</span>
+                    <span class="text-[11px] font-semibold text-zinc-400 shrink-0">Filter Status:</span>
                     <button onclick="setStatusFilter('all')" class="status-pill px-3 py-1 rounded-full text-xs font-semibold bg-zinc-800 text-white" data-status="all">All</button>
                     <button onclick="setStatusFilter('vacant')" class="status-pill inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-zinc-950 text-emerald-400 border border-emerald-500/30" data-status="vacant"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Vacant</button>
                     <button onclick="setStatusFilter('occupied')" class="status-pill inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-zinc-950 text-rose-400 border border-rose-500/30" data-status="occupied"><span class="w-1.5 h-1.5 rounded-full bg-rose-400"></span> Occupied</button>
@@ -277,7 +277,7 @@ $base_url = $scheme . $host . str_replace('/admin', '', $uri_dir);
                 <!-- Table Grid Container -->
                 <div id="tableGridContainer" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
                     <!-- Dynamic Table Cards Injected Here by Realtime Stream -->
-                    <div class="col-span-full py-12 text-center text-zinc-500 space-y-2">
+                    <div class="col-span-full py-12 text-center text-zinc-400 space-y-2">
                         <div class="w-10 h-10 mx-auto rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center"><?= Icon::svg('clock', 'w-5 h-5') ?></div>
                         <p class="font-semibold text-xs">Loading Realtime Floor Layout...</p>
                     </div>
@@ -295,7 +295,7 @@ $base_url = $scheme . $host . str_replace('/admin', '', $uri_dir);
             <div class="flex items-center gap-3">
                 <div id="drawerTableBadge" class="w-12 h-12 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center font-black text-amber-400 text-lg">T1</div>
                 <div>
-                    <h3 id="drawerTableName" class="font-black text-white text-base">Table 1 Operations</h3>
+                    <h2 id="drawerTableName" class="font-black text-white text-base">Table 1 Operations</h2>
                     <p id="drawerTableZone" class="text-xs text-zinc-400">Ground Floor • 4 Seats</p>
                 </div>
             </div>
@@ -308,15 +308,15 @@ $base_url = $scheme . $host . str_replace('/admin', '', $uri_dir);
             <!-- Table Status & Action Pills -->
             <div class="flex items-center justify-between bg-zinc-950 p-3 rounded-2xl border border-zinc-800/80">
                 <div>
-                    <span class="text-[10px] font-bold text-zinc-500 uppercase">Current Status</span>
+                    <span class="text-[11px] font-bold text-zinc-400 uppercase">Current Status</span>
                     <div id="drawerStatusBadge" class="text-xs font-bold text-emerald-400 inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-400"></span> Vacant</div>
                 </div>
                 <div>
-                    <span class="text-[10px] font-bold text-zinc-500 uppercase">Assigned Staff</span>
+                    <span class="text-[11px] font-bold text-zinc-400 uppercase">Assigned Staff</span>
                     <div id="drawerStaffName" class="text-xs font-bold text-white">Unassigned</div>
                 </div>
                 <div>
-                    <span class="text-[10px] font-bold text-zinc-500 uppercase">Dining Time</span>
+                    <span class="text-[11px] font-bold text-zinc-400 uppercase">Dining Time</span>
                     <div id="drawerDiningTime" class="text-xs font-bold text-amber-400 font-mono tabular-nums">0m</div>
                 </div>
             </div>
@@ -328,18 +328,18 @@ $base_url = $scheme . $host . str_replace('/admin', '', $uri_dir);
                     <div class="flex items-center gap-3 text-xs">
                         <span class="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-400 font-bold flex items-center justify-center"><?= Icon::svg('check', 'w-3 h-3') ?></span>
                         <span class="font-bold text-white">Customer Seated</span>
-                        <span id="timelineSeatedTime" class="text-[10px] text-zinc-500 ml-auto font-mono">Just now</span>
+                        <span id="timelineSeatedTime" class="text-[11px] text-zinc-400 ml-auto font-mono">Just now</span>
                     </div>
                     <div class="flex items-center gap-3 text-xs">
-                        <span id="timelineOrderIcon" class="w-5 h-5 rounded-full bg-zinc-800 text-zinc-500 font-bold flex items-center justify-center text-[10px] tabular-nums">2</span>
+                        <span id="timelineOrderIcon" class="w-5 h-5 rounded-full bg-zinc-800 text-zinc-400 font-bold flex items-center justify-center text-[11px] tabular-nums">2</span>
                         <span id="timelineOrderText" class="font-medium text-zinc-400">Order Placed</span>
                     </div>
                     <div class="flex items-center gap-3 text-xs">
-                        <span id="timelinePrepIcon" class="w-5 h-5 rounded-full bg-zinc-800 text-zinc-500 font-bold flex items-center justify-center text-[10px] tabular-nums">3</span>
+                        <span id="timelinePrepIcon" class="w-5 h-5 rounded-full bg-zinc-800 text-zinc-400 font-bold flex items-center justify-center text-[11px] tabular-nums">3</span>
                         <span id="timelinePrepText" class="font-medium text-zinc-400">Kitchen Preparing</span>
                     </div>
                     <div class="flex items-center gap-3 text-xs">
-                        <span id="timelineReadyIcon" class="w-5 h-5 rounded-full bg-zinc-800 text-zinc-500 font-bold flex items-center justify-center text-[10px] tabular-nums">4</span>
+                        <span id="timelineReadyIcon" class="w-5 h-5 rounded-full bg-zinc-800 text-zinc-400 font-bold flex items-center justify-center text-[11px] tabular-nums">4</span>
                         <span id="timelineReadyText" class="font-medium text-zinc-400">Served &amp; Dining</span>
                     </div>
                 </div>
@@ -349,7 +349,7 @@ $base_url = $scheme . $host . str_replace('/admin', '', $uri_dir);
             <div class="space-y-2">
                 <h4 class="text-xs font-bold text-zinc-400 uppercase tracking-wider">Current Itemized Order</h4>
                 <div id="drawerItemsList" class="space-y-2">
-                    <div class="text-center py-6 text-xs text-zinc-500 bg-zinc-950 rounded-2xl border border-zinc-800">
+                    <div class="text-center py-6 text-xs text-zinc-400 bg-zinc-950 rounded-2xl border border-zinc-800">
                         No active order for this table
                     </div>
                 </div>
@@ -384,19 +384,19 @@ $base_url = $scheme . $host . str_replace('/admin', '', $uri_dir);
                         </div>
                         <div class="grid grid-cols-2 gap-2 text-xs">
                             <div class="bg-zinc-900/50 rounded-xl p-2 border border-zinc-800/40">
-                                <span class="text-[10px] font-bold text-zinc-500 block">Name</span>
+                                <span class="text-[11px] font-bold text-zinc-400 block">Name</span>
                                 <span id="customerDisplayName" class="font-bold text-white"></span>
                             </div>
                             <div class="bg-zinc-900/50 rounded-xl p-2 border border-zinc-800/40">
-                                <span class="text-[10px] font-bold text-zinc-500 block">Phone</span>
+                                <span class="text-[11px] font-bold text-zinc-400 block">Phone</span>
                                 <span id="customerDisplayPhone" class="font-bold text-white"></span>
                             </div>
                             <div class="bg-zinc-900/50 rounded-xl p-2 border border-zinc-800/40">
-                                <span class="text-[10px] font-bold text-zinc-500 block">Total Visits</span>
+                                <span class="text-[11px] font-bold text-zinc-400 block">Total Visits</span>
                                 <span id="customerDisplayVisits" class="font-bold text-amber-400"></span>
                             </div>
                             <div class="bg-zinc-900/50 rounded-xl p-2 border border-zinc-800/40">
-                                <span class="text-[10px] font-bold text-zinc-500 block">Total Spent</span>
+                                <span class="text-[11px] font-bold text-zinc-400 block">Total Spent</span>
                                 <span id="customerDisplaySpent" class="font-bold text-emerald-400"></span>
                             </div>
                         </div>
@@ -420,7 +420,7 @@ $base_url = $scheme . $host . str_replace('/admin', '', $uri_dir);
                         <input type="number" id="loyaltyPointsToRedeem" placeholder="Points to redeem" min="1" oninput="updateLoyaltyHint()" class="flex-1 h-10 bg-zinc-900 border border-zinc-800 rounded-xl px-3 text-xs text-white outline-none focus:border-amber-500">
                         <button onclick="applyLoyaltyPoints()" class="h-10 px-4 rounded-xl bg-emerald-500 text-zinc-950 font-black text-xs active:scale-95 shadow-md">Apply</button>
                     </div>
-                    <div id="loyaltyMaxHint" class="hidden text-[10px] text-amber-400/80"></div>
+                    <div id="loyaltyMaxHint" class="hidden text-[11px] text-amber-400/80"></div>
                     <div id="loyaltyDiscountRow" class="hidden flex justify-between text-xs text-zinc-400 bg-zinc-900/50 rounded-xl p-2 border border-zinc-800/40">
                         <span>Loyalty Discount</span>
                         <span id="loyaltyDiscountAmount" class="font-bold text-emerald-400">Rs.0</span>
@@ -498,7 +498,7 @@ $base_url = $scheme . $host . str_replace('/admin', '', $uri_dir);
                     <div id="cashValidationError" class="hidden text-xs text-rose-400 font-semibold text-center py-1">
                         Insufficient cash received. Amount received must be greater than or equal to amount due.
                     </div>
-                    <button type="button" onclick="showPaymentConfirmation('cash')" id="cashPayButton" class="w-full h-12 rounded-2xl bg-amber-500 text-zinc-950 font-bold text-xs active:scale-95 shadow-lg shadow-amber-500/20 disabled:opacity-50 disabled:cursor-not-allowed inline-flex items-center justify-center gap-1.5" disabled>
+                    <button type="button" onclick="showPaymentConfirmation('cash')" id="cashPayButton" class="w-full h-12 rounded-2xl bg-amber-500 text-zinc-950 font-bold text-xs active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed inline-flex items-center justify-center gap-1.5" disabled>
                         <?= Icon::svg('check', 'w-4 h-4') ?> PAY
                     </button>
                 </div>
@@ -513,7 +513,7 @@ $base_url = $scheme . $host . str_replace('/admin', '', $uri_dir);
                         <span id="cardAmountDue" class="font-bold text-sky-400 font-mono tabular-nums">Rs.0</span>
                     </div>
                     <div class="text-center py-2">
-                        <span class="text-xs text-zinc-500">Tap/Insert card on terminal</span>
+                        <span class="text-xs text-zinc-400">Tap/Insert card on terminal</span>
                     </div>
                     <button type="button" onclick="showPaymentConfirmation('card')" id="cardPayButton" class="w-full h-12 rounded-2xl bg-sky-500 text-zinc-950 font-bold text-xs active:scale-95 shadow-lg shadow-sky-500/20 inline-flex items-center justify-center gap-1.5">
                         <?= Icon::svg('check', 'w-4 h-4') ?> PAY
@@ -530,12 +530,12 @@ $base_url = $scheme . $host . str_replace('/admin', '', $uri_dir);
                         <span id="digitalAmountDue" class="font-bold text-amber-400 font-mono tabular-nums">Rs.0</span>
                     </div>
                     <div class="text-center py-2">
-                        <span class="text-xs text-zinc-500">Customer scans QR to pay</span>
+                        <span class="text-xs text-zinc-400">Customer scans QR to pay</span>
                     </div>
                     <div class="p-3 bg-white rounded-xl inline-block">
                         <img id="digitalQRImage" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Payment QR" class="w-32 h-32 mx-auto">
                     </div>
-                    <button type="button" onclick="showPaymentConfirmation('digital')" id="digitalPayButton" class="w-full h-12 rounded-2xl bg-amber-500 text-zinc-950 font-bold text-xs active:scale-95 shadow-lg shadow-amber-500/20 inline-flex items-center justify-center gap-1.5">
+                    <button type="button" onclick="showPaymentConfirmation('digital')" id="digitalPayButton" class="w-full h-12 rounded-2xl bg-amber-500 text-zinc-950 font-bold text-xs active:scale-95 inline-flex items-center justify-center gap-1.5">
                         <?= Icon::svg('check', 'w-4 h-4') ?> PAYMENT RECEIVED
                     </button>
                 </div>
@@ -550,14 +550,14 @@ $base_url = $scheme . $host . str_replace('/admin', '', $uri_dir);
                     <div class="flex justify-between text-zinc-400"><span>Customer:</span><span id="confirmCustomer" class="font-bold text-white"></span></div>
                     <div class="flex justify-between text-zinc-400"><span>Payment Method:</span><span id="confirmMethod" class="font-bold text-amber-400"></span></div>
                     <div class="flex justify-between text-zinc-400 pt-2 border-t border-zinc-800"><span class="font-bold">Grand Total:</span><span id="confirmTotal" class="font-bold text-amber-400 text-lg font-mono tabular-nums"></span></div>
-                    <div id="confirmCashDetails" class="hidden space-y-1 text-[10px] text-zinc-500">
+                    <div id="confirmCashDetails" class="hidden space-y-1 text-[11px] text-zinc-400">
                         <div class="flex justify-between"><span>Received:</span><span id="confirmCashReceived" class="font-bold font-mono tabular-nums"></span></div>
                         <div class="flex justify-between"><span>Change:</span><span id="confirmCashChange" class="font-bold text-emerald-400 font-mono tabular-nums"></span></div>
                     </div>
                 </div>
                 <div class="grid grid-cols-2 gap-2 pt-2">
                     <button onclick="hidePaymentConfirmation()" class="h-11 rounded-2xl bg-zinc-800 font-semibold text-xs text-zinc-300">Cancel</button>
-                    <button onclick="processPayment()" class="h-11 rounded-2xl bg-amber-500 text-zinc-950 font-bold text-xs active:scale-95 shadow-lg shadow-amber-500/20 inline-flex items-center justify-center gap-1.5"><?= Icon::svg('check', 'w-3.5 h-3.5') ?> Confirm &amp; Settle</button>
+                    <button onclick="processPayment()" class="h-11 rounded-2xl bg-amber-500 text-zinc-950 font-bold text-xs active:scale-95 inline-flex items-center justify-center gap-1.5"><?= Icon::svg('check', 'w-3.5 h-3.5') ?> Confirm &amp; Settle</button>
                 </div>
             </div>
 
@@ -573,7 +573,7 @@ $base_url = $scheme . $host . str_replace('/admin', '', $uri_dir);
                     <div class="flex justify-between text-zinc-400"><span>Order:</span><span id="successOrderId" class="font-bold text-white font-mono"></span></div>
                     <div class="flex justify-between text-zinc-400"><span>Amount Paid:</span><span id="successAmount" class="font-bold text-emerald-400 font-mono tabular-nums"></span></div>
                     <div class="flex justify-between text-zinc-400"><span>Payment Method:</span><span id="successMethod" class="font-bold text-amber-400"></span></div>
-                    <div id="successCashDetails" class="hidden space-y-1 text-zinc-500 border-t border-zinc-800 pt-2">
+                    <div id="successCashDetails" class="hidden space-y-1 text-zinc-400 border-t border-zinc-800 pt-2">
                         <div class="flex justify-between"><span>Cash Received:</span><span id="successCashReceived" class="font-bold text-white font-mono tabular-nums"></span></div>
                         <div class="flex justify-between"><span>Change Due:</span><span id="successChangeDue" class="font-bold text-emerald-400 font-mono tabular-nums"></span></div>
                     </div>
@@ -581,7 +581,7 @@ $base_url = $scheme . $host . str_replace('/admin', '', $uri_dir);
                         <span class="font-bold">Status:</span>
                         <span class="font-bold text-emerald-400">PAID</span>
                     </div>
-                    <div class="flex justify-between text-[10px] text-zinc-500 border-t border-zinc-800 pt-2">
+                    <div class="flex justify-between text-[11px] text-zinc-400 border-t border-zinc-800 pt-2">
                         <span>Date/Time:</span>
                         <span id="successDateTime" class="font-bold"></span>
                     </div>
@@ -643,7 +643,7 @@ $base_url = $scheme . $host . str_replace('/admin', '', $uri_dir);
 
             <!-- Customer Destination URL Box -->
             <div class="bg-zinc-950 p-2.5 rounded-2xl border border-zinc-800 text-left">
-                <span class="text-[10px] font-bold text-zinc-500 uppercase block mb-0.5">Customer Menu Ordering URL:</span>
+                <span class="text-[11px] font-bold text-zinc-400 uppercase block mb-0.5">Customer Menu Ordering URL:</span>
                 <div id="qrModalCustomerUrl" class="text-xs font-mono font-bold text-amber-400 truncate selection:bg-amber-500 selection:text-zinc-950"><?php echo htmlspecialchars((empty($_SERVER['HTTPS']) ? 'http://' : 'https://') . ($_SERVER['HTTP_HOST'] ?? 'localhost') . '/menu.php?token=...'); ?></div>
             </div>
 
@@ -709,7 +709,7 @@ $base_url = $scheme . $host . str_replace('/admin', '', $uri_dir);
 
                 <div class="flex gap-2 pt-2">
                     <button type="button" onclick="closeAddTableModal()" class="w-1/3 h-11 rounded-2xl bg-zinc-800 font-bold text-xs text-zinc-300">Cancel</button>
-                    <button type="submit" class="w-2/3 h-11 rounded-2xl bg-amber-500 text-zinc-950 font-black text-xs active:scale-95 shadow-lg shadow-amber-500/20">Save Table</button>
+                    <button type="submit" class="w-2/3 h-11 rounded-2xl bg-amber-500 text-zinc-950 font-black text-xs active:scale-95">Save Table</button>
                 </div>
             </form>
         </div>
@@ -717,19 +717,19 @@ $base_url = $scheme . $host . str_replace('/admin', '', $uri_dir);
 
     <!-- MOBILE BOTTOM NAVIGATION -->
     <nav class="md:hidden fixed bottom-0 left-0 right-0 z-40 max-w-md mx-auto bg-zinc-950/90 backdrop-blur-xl border-t border-zinc-800/80 flex justify-around items-center h-16 rounded-t-2xl px-2">
-        <a href="index.php" class="flex flex-col items-center gap-1 text-zinc-400 font-semibold text-[10px]">
+        <a href="index.php" class="flex flex-col items-center gap-1 text-zinc-400 font-semibold text-[11px]">
             <?= Icon::svg('chart', 'w-5 h-5') ?>
             <span>Summary</span>
         </a>
-        <a href="tables.php" class="flex flex-col items-center gap-1 text-amber-500 font-bold text-[10px]">
+        <a href="tables.php" class="flex flex-col items-center gap-1 text-amber-500 font-bold text-[11px]">
             <?= Icon::svg('map-pin', 'w-5 h-5') ?>
             <span>Tables</span>
         </a>
-        <a href="orders.php" class="flex flex-col items-center gap-1 text-zinc-400 font-semibold text-[10px]">
+        <a href="orders.php" class="flex flex-col items-center gap-1 text-zinc-400 font-semibold text-[11px]">
             <?= Icon::svg('clipboard-list', 'w-5 h-5') ?>
             <span>Orders</span>
         </a>
-        <a href="menu-items.php" class="flex flex-col items-center gap-1 text-zinc-400 font-semibold text-[10px]">
+        <a href="menu-items.php" class="flex flex-col items-center gap-1 text-zinc-400 font-semibold text-[11px]">
             <?= Icon::svg('utensils', 'w-5 h-5') ?>
             <span>Menu</span>
         </a>
@@ -908,10 +908,10 @@ $base_url = $scheme . $host . str_replace('/admin', '', $uri_dir);
 
             if (filtered.length === 0) {
                 container.innerHTML = `
-                    <div class="col-span-full bg-zinc-900/80 border border-zinc-800 rounded-3xl p-12 text-center text-zinc-500 space-y-2">
+                    <div class="col-span-full bg-zinc-900/80 border border-zinc-800 rounded-3xl p-12 text-center text-zinc-400 space-y-2">
                         <div class="w-12 h-12 mx-auto rounded-2xl bg-zinc-800/80 text-zinc-400 flex items-center justify-center">${RMSIcon.svg('map-pin', 'w-6 h-6')}</div>
                         <h4 class="font-bold text-sm text-zinc-300">No tables match active filters</h4>
-                        <p class="text-xs text-zinc-500">Try resetting zone or status filters</p>
+                        <p class="text-xs text-zinc-400">Try resetting zone or status filters</p>
                     </div>
                 `;
                 return;
@@ -921,29 +921,29 @@ $base_url = $scheme . $host . str_replace('/admin', '', $uri_dir);
                 try {
                     const st = (t && (t.computed_status || t.status)) ? String(t.computed_status || t.status).toLowerCase() : 'vacant';
                     let cardBorder = 'border-white/10 bg-[#0D0F17]';
-                    let statusBadge = '<span class="px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 font-mono font-semibold text-[10px] inline-flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Vacant</span>';
+                    let statusBadge = '<span class="px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 font-mono font-semibold text-[11px] inline-flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Vacant</span>';
 
                     if (st === 'payment_pending') {
                         cardBorder = 'border-rose-500/60 bg-gradient-to-b from-[#220E15] to-[#0D0F17] red-flash-ticket';
-                        statusBadge = '<span class="px-2.5 py-0.5 rounded-full bg-rose-500/20 border border-rose-500/40 text-rose-300 font-mono font-semibold text-[10px] inline-flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-rose-400"></span> Waiting Bill</span>';
+                        statusBadge = '<span class="px-2.5 py-0.5 rounded-full bg-rose-500/20 border border-rose-500/40 text-rose-300 font-mono font-semibold text-[11px] inline-flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-rose-400"></span> Waiting Bill</span>';
                     } else if (st === 'dining') {
                         cardBorder = 'border-brand-500/40 bg-gradient-to-b from-[#1A140D] to-[#0D0F17]';
-                        statusBadge = '<span class="px-2.5 py-0.5 rounded-full bg-orange-500/10 border border-orange-500/30 text-orange-400 font-mono font-semibold text-[10px] inline-flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-orange-400"></span> Dining</span>';
+                        statusBadge = '<span class="px-2.5 py-0.5 rounded-full bg-orange-500/10 border border-orange-500/30 text-orange-400 font-mono font-semibold text-[11px] inline-flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-orange-400"></span> Dining</span>';
                     } else if (st === 'preparing') {
                         cardBorder = 'border-amber-500/40 bg-gradient-to-b from-[#19150E] to-[#0D0F17]';
-                        statusBadge = `<span class="px-2.5 py-0.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 font-mono font-semibold text-[10px] inline-flex items-center gap-1">${RMSIcon.svg('flame', 'w-3 h-3')} Cooking</span>`;
+                        statusBadge = `<span class="px-2.5 py-0.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 font-mono font-semibold text-[11px] inline-flex items-center gap-1">${RMSIcon.svg('flame', 'w-3 h-3')} Cooking</span>`;
                     } else if (st === 'ordering') {
                         cardBorder = 'border-yellow-500/40 bg-[#0D0F17]';
-                        statusBadge = '<span class="px-2.5 py-0.5 rounded-full bg-yellow-500/10 border border-yellow-500/30 text-yellow-400 font-mono font-semibold text-[10px] inline-flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-yellow-400"></span> Ordering</span>';
+                        statusBadge = '<span class="px-2.5 py-0.5 rounded-full bg-yellow-500/10 border border-yellow-500/30 text-yellow-400 font-mono font-semibold text-[11px] inline-flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-yellow-400"></span> Ordering</span>';
                     } else if (st === 'seated') {
                         cardBorder = 'border-sky-500/40 bg-[#0D0F17]';
-                        statusBadge = '<span class="px-2.5 py-0.5 rounded-full bg-sky-500/10 border border-sky-500/30 text-sky-400 font-mono font-semibold text-[10px] inline-flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span> Seated</span>';
+                        statusBadge = '<span class="px-2.5 py-0.5 rounded-full bg-sky-500/10 border border-sky-500/30 text-sky-400 font-mono font-semibold text-[11px] inline-flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span> Seated</span>';
                     } else if (st === 'reserved') {
                         cardBorder = 'border-amber-500/40 bg-[#14120C]';
-                        statusBadge = `<span class="px-2.5 py-0.5 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300 font-mono font-semibold text-[10px] inline-flex items-center gap-1">${RMSIcon.svg('calendar', 'w-3 h-3')} Reserved</span>`;
+                        statusBadge = `<span class="px-2.5 py-0.5 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300 font-mono font-semibold text-[11px] inline-flex items-center gap-1">${RMSIcon.svg('calendar', 'w-3 h-3')} Reserved</span>`;
                     } else if (st === 'cleaning') {
                         cardBorder = 'border-zinc-700/60 bg-[#0D0F17]';
-                        statusBadge = '<span class="px-2.5 py-0.5 rounded-full bg-zinc-800 text-zinc-400 font-mono font-semibold text-[10px] inline-flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-zinc-400"></span> Cleaning</span>';
+                        statusBadge = '<span class="px-2.5 py-0.5 rounded-full bg-zinc-800 text-zinc-400 font-mono font-semibold text-[11px] inline-flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-zinc-400"></span> Cleaning</span>';
                     } else if (st === 'vacant') {
                         cardBorder = 'border-emerald-500/30 bg-[#0D0F17] hover:border-emerald-400';
                     }
@@ -960,7 +960,7 @@ $base_url = $scheme . $host . str_replace('/admin', '', $uri_dir);
                     return `
                         <div onclick="openTableDrawer('${t.table_number}')" class="border ${cardBorder} rounded-2xl p-4 space-y-3 cursor-pointer hover:border-amber-500/80 transition-all duration-150 shadow-xl relative group transform hover:-translate-y-1">
                             
-                            ${t.waiter_called ? `<div class="absolute -top-2 -right-2 bg-rose-500 text-white text-[10px] font-mono font-bold px-2 py-0.5 rounded-full shadow-lg pulse-alert inline-flex items-center gap-1">${RMSIcon.svg('bell', 'w-3 h-3')} WAITER</div>` : ''}
+                            ${t.waiter_called ? `<div class="absolute -top-2 -right-2 bg-rose-500 text-white text-[11px] font-mono font-bold px-2 py-0.5 rounded-full shadow-lg pulse-alert inline-flex items-center gap-1">${RMSIcon.svg('bell', 'w-3 h-3')} WAITER</div>` : ''}
 
                             <!-- Header -->
                             <div class="flex items-center justify-between border-b border-white/[0.06] pb-2.5">
@@ -968,7 +968,7 @@ $base_url = $scheme . $host . str_replace('/admin', '', $uri_dir);
                                     <div class="w-9 h-9 rounded-xl bg-white/[0.04] border border-white/10 flex items-center justify-center shrink-0">${tableIcon}</div>
                                     <div>
                                         <div class="font-bold text-sm text-white font-mono tracking-tight">Table ${t.table_number}</div>
-                                        <div class="text-[10px] text-zinc-400 font-medium">${t.zone || 'Ground Floor'}</div>
+                                        <div class="text-[11px] text-zinc-400 font-medium">${t.zone || 'Ground Floor'}</div>
                                     </div>
                                 </div>
                                 ${statusBadge}
@@ -977,11 +977,11 @@ $base_url = $scheme . $host . str_replace('/admin', '', $uri_dir);
                             <!-- Info Grid -->
                             <div class="grid grid-cols-2 gap-2 text-xs">
                                 <div class="bg-[#121520] rounded-xl p-2 border border-white/5">
-                                    <span class="text-[10px] font-mono text-zinc-400 block">Capacity</span>
+                                    <span class="text-[11px] font-mono text-zinc-400 block">Capacity</span>
                                     <span class="font-bold text-white font-mono inline-flex items-center gap-1 tabular-nums">${RMSIcon.svg('users', 'w-3 h-3 text-zinc-400')} ${t.capacity || 4} Seats</span>
                                 </div>
                                 <div class="bg-[#121520] rounded-xl p-2 border border-white/5">
-                                    <span class="text-[10px] font-mono text-zinc-400 block">Running Bill</span>
+                                    <span class="text-[11px] font-mono text-zinc-400 block">Running Bill</span>
                                     <span class="font-bold text-amber-400 font-mono tabular-nums">${totalBill}</span>
                                 </div>
                             </div>
@@ -993,7 +993,7 @@ $base_url = $scheme . $host . str_replace('/admin', '', $uri_dir);
                             </div>
 
                             <!-- Hover Action Bar -->
-                            <div class="pt-2 border-t border-white/[0.06] flex items-center justify-between text-[11px]">
+                            <div class="pt-2 border-t border-white/[0.06] flex items-center justify-between text-xs">
                                 <span class="text-amber-400 font-semibold group-hover:underline">Quick Settle Drawer →</span>
                                 <button onclick="event.stopPropagation(); showTableQRModal('${t.table_number}', '${t.qr_token || ''}')" class="px-2 py-1 rounded-lg bg-white/[0.05] border border-white/10 text-white font-mono font-bold hover:bg-amber-500 hover:text-zinc-950 transition-colors inline-flex items-center gap-1">${RMSIcon.svg('scan', 'w-3 h-3')} QR</button>
                             </div>
@@ -1051,13 +1051,13 @@ $base_url = $scheme . $host . str_replace('/admin', '', $uri_dir);
                     <div class="flex justify-between items-center bg-zinc-950 p-2.5 rounded-xl border border-zinc-800 text-xs">
                         <div>
                             <span class="font-bold text-white">${i.quantity}x ${i.item_name}</span>
-                            <div class="text-[10px] text-zinc-500">Unit: ${formatPrice(i.price)}</div>
+                            <div class="text-[11px] text-zinc-400">Unit: ${formatPrice(i.price)}</div>
                         </div>
                         <span class="font-black text-amber-400">${formatPrice(i.price * i.quantity)}</span>
                     </div>
                 `).join('');
             } else {
-                itemsContainer.innerHTML = `<div class="text-center py-6 text-xs text-zinc-500 bg-zinc-950 rounded-2xl border border-zinc-800">No active items ordered</div>`;
+                itemsContainer.innerHTML = `<div class="text-center py-6 text-xs text-zinc-400 bg-zinc-950 rounded-2xl border border-zinc-800">No active items ordered</div>`;
             }
 
             // Reset customer/loyalty sections
@@ -1554,7 +1554,7 @@ $base_url = $scheme . $host . str_replace('/admin', '', $uri_dir);
             // Update button styles
             document.querySelectorAll('#paymentMethodButtons button').forEach(btn => {
                 if (btn.dataset.method === method) {
-                    btn.className = 'h-14 rounded-2xl bg-amber-500 text-zinc-950 font-black text-xs flex flex-col items-center justify-center gap-1.5 shadow-lg shadow-amber-500/20 active:scale-95';
+                    btn.className = 'h-14 rounded-2xl bg-amber-500 text-zinc-950 font-black text-xs flex flex-col items-center justify-center gap-1.5 active:scale-95';
                 } else {
                     btn.className = 'h-14 rounded-2xl bg-zinc-950 border border-zinc-800 text-zinc-300 font-bold text-xs flex flex-col items-center justify-center gap-1.5 hover:border-amber-500/40 transition-all';
                 }

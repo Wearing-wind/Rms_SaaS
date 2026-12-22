@@ -16,7 +16,7 @@ function sidebarLink($href, $iconName, $label, $currentPage, $pageKey) {
             <span class="w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0"></span>
             <span class="shrink-0 text-amber-400">' . Icon::svg($iconName, 'w-4 h-4') . '</span>
             <span class="truncate flex-1 tracking-tight">' . htmlspecialchars($label) . '</span>
-            <span class="text-[9px] font-mono text-amber-400 bg-amber-500/15 px-1.5 py-0.5 rounded-md">active</span>
+            <span class="text-[11px] font-mono text-amber-400 bg-amber-500/15 px-1.5 py-0.5 rounded-md">active</span>
         </a>';
     }
     return '<a href="' . $href . '" class="' . $baseClass . 'text-zinc-400 hover:text-zinc-100 hover:bg-white/[0.04]">
@@ -50,12 +50,12 @@ $isAssetSection = in_array($currentPage, $assetPages);
 <!-- DESKTOP SIDEBAR NAVIGATION -->
 <aside class="hidden md:flex flex-col fixed top-0 left-0 bottom-0 w-64 bg-[#0B0D14]/95 border-r border-white/[0.07] z-50 select-none backdrop-blur-2xl">
     <?php if (isset($_SESSION['restaurant_id']) && $_SESSION['restaurant_id'] == 1 && (Auth::isSuperAdmin() || isset($_SESSION['impersonating_superadmin']))): ?>
-        <div class="bg-amber-500/12 border-b border-amber-500/25 px-3 py-2 text-[10px] font-mono font-bold text-amber-300 flex items-center justify-between">
-            <span class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span> TEST TENANT #1</span>
+        <div class="bg-amber-500/12 border-b border-amber-500/25 px-3 py-2 text-[11px] font-mono font-bold text-amber-300 flex items-center justify-between">
+            <span class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span> TEST TENANT #1</span>
             <a href="../super-admin/index.php" class="text-white hover:underline inline-flex items-center gap-1">Exit <?php echo Icon::svg('arrow-right', 'w-3 h-3'); ?></a>
         </div>
     <?php elseif (isset($_SESSION['impersonating_superadmin'])): ?>
-        <div class="bg-zinc-800/80 border-b border-amber-500/30 px-3 py-2 text-[10px] font-mono font-bold text-amber-300 flex items-center justify-between">
+        <div class="bg-zinc-800/80 border-b border-amber-500/30 px-3 py-2 text-[11px] font-mono font-bold text-amber-300 flex items-center justify-between">
             <span class="inline-flex items-center gap-1.5"><?php echo Icon::svg('user-check', 'w-3.5 h-3.5'); ?> Support Session</span>
             <a href="../super-admin/restaurants.php?action=exit_impersonation" class="text-white hover:underline inline-flex items-center gap-1">Exit <?php echo Icon::svg('arrow-right', 'w-3 h-3'); ?></a>
         </div>
@@ -63,15 +63,15 @@ $isAssetSection = in_array($currentPage, $assetPages);
 
     <!-- Brand Header -->
     <div class="p-4 border-b border-white/[0.06] flex items-center gap-3 shrink-0">
-        <div class="w-9 h-9 rounded-xl bg-amber-500 flex items-center justify-center text-zinc-950 font-black shadow-md shadow-amber-500/20 shrink-0">
+        <div class="w-9 h-9 rounded-xl bg-amber-500 flex items-center justify-center text-zinc-950 font-black shrink-0">
             <?php echo Icon::svg('bolt', 'w-4.5 h-4.5', '2.2'); ?>
         </div>
         <div class="overflow-hidden min-w-0 flex-1">
             <div class="flex items-center justify-between">
                 <h2 class="font-bold text-xs text-white leading-tight truncate tracking-tight">RMS OS</h2>
-                <span class="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_6px_rgba(16,185,129,0.8)]" title="System Online"></span>
+                <span class="w-2 h-2 rounded-full bg-emerald-400" title="System Online"></span>
             </div>
-            <p class="text-[10px] font-mono text-zinc-400 truncate mt-0.5 tabular-nums">Tenant #<?= TenantContext::getTenantId() ?></p>
+            <p class="text-[11px] font-mono text-zinc-400 truncate mt-0.5 tabular-nums">Tenant #<?= TenantContext::getTenantId() ?></p>
         </div>
     </div>
 
@@ -80,7 +80,7 @@ $isAssetSection = in_array($currentPage, $assetPages);
 
         <!-- MAIN SECTION -->
         <div class="space-y-0.5">
-            <div class="px-3 py-1 text-[10px] font-mono font-semibold text-zinc-500 uppercase tracking-wider">Main Operations</div>
+            <div class="px-3 py-1 text-[11px] font-mono font-semibold text-zinc-400 uppercase tracking-wider">Main Operations</div>
             <?php echo sidebarLink('index.php', 'chart', 'Operations Center', $currentPage, 'dashboard'); ?>
             <?php echo sidebarLink('tables.php', 'map-pin', 'Floor & POS Tables', $currentPage, 'tables'); ?>
             <?php echo sidebarLink('orders.php', 'clipboard-list', 'Orders Queue', $currentPage, 'orders'); ?>
@@ -93,7 +93,7 @@ $isAssetSection = in_array($currentPage, $assetPages);
 
         <!-- CATALOG SECTION -->
         <div class="space-y-0.5 pt-2 border-t border-white/[0.06]">
-            <div class="px-3 py-1 text-[10px] font-mono font-semibold text-zinc-500 uppercase tracking-wider">Catalog &amp; Menu</div>
+            <div class="px-3 py-1 text-[11px] font-mono font-semibold text-zinc-400 uppercase tracking-wider">Catalog &amp; Menu</div>
             <?php echo sidebarLink('menu-items.php', 'utensils', 'Menu Catalog', $currentPage, 'menu-items'); ?>
             <?php echo sidebarLink('categories.php', 'tag', 'Categories', $currentPage, 'categories'); ?>
         </div>
@@ -101,7 +101,7 @@ $isAssetSection = in_array($currentPage, $assetPages);
         <!-- INVENTORY SYSTEM ACCORDION -->
         <div class="pt-2 border-t border-white/[0.06]">
             <details id="invDetails" class="group" <?php echo $isInvSection ? 'open' : ''; ?>>
-                <summary class="flex items-center justify-between px-3 py-1.5 text-[10px] font-mono font-semibold text-zinc-400 uppercase tracking-wider cursor-pointer hover:text-white transition-all list-none rounded-lg hover:bg-white/[0.03]">
+                <summary class="flex items-center justify-between px-3 py-1.5 text-[11px] font-mono font-semibold text-zinc-400 uppercase tracking-wider cursor-pointer hover:text-white transition-all list-none rounded-lg hover:bg-white/[0.03]">
                     <span class="flex items-center gap-2"><?php echo Icon::svg('box', 'w-3.5 h-3.5 text-zinc-400'); ?> INVENTORY SYSTEM</span>
                     <span class="transition-transform group-open:rotate-180 opacity-60"><?php echo Icon::svg('chevron-down', 'w-3.5 h-3.5'); ?></span>
                 </summary>
@@ -121,7 +121,7 @@ $isAssetSection = in_array($currentPage, $assetPages);
         <!-- ASSET MANAGEMENT ACCORDION -->
         <div class="pt-1">
             <details id="assetDetails" class="group" <?php echo $isAssetSection ? 'open' : ''; ?>>
-                <summary class="flex items-center justify-between px-3 py-1.5 text-[10px] font-mono font-semibold text-zinc-400 uppercase tracking-wider cursor-pointer hover:text-white transition-all list-none rounded-lg hover:bg-white/[0.03]">
+                <summary class="flex items-center justify-between px-3 py-1.5 text-[11px] font-mono font-semibold text-zinc-400 uppercase tracking-wider cursor-pointer hover:text-white transition-all list-none rounded-lg hover:bg-white/[0.03]">
                     <span class="flex items-center gap-2"><?php echo Icon::svg('building', 'w-3.5 h-3.5 text-zinc-400'); ?> ASSET MANAGEMENT</span>
                     <span class="transition-transform group-open:rotate-180 opacity-60"><?php echo Icon::svg('chevron-down', 'w-3.5 h-3.5'); ?></span>
                 </summary>
@@ -138,7 +138,7 @@ $isAssetSection = in_array($currentPage, $assetPages);
         <!-- SYSTEM ADMINISTRATION -->
         <?php if ($isAdminOrManager): ?>
         <div class="space-y-0.5 pt-2 border-t border-white/[0.06]">
-            <div class="px-3 py-1 text-[10px] font-mono font-semibold text-zinc-500 uppercase tracking-wider">Administration</div>
+            <div class="px-3 py-1 text-[11px] font-mono font-semibold text-zinc-400 uppercase tracking-wider">Administration</div>
             <?php echo sidebarLink('staff.php', 'users', 'Staff & Permissions', $currentPage, 'staff'); ?>
             <?php echo sidebarLink('settings.php', 'settings', 'Restaurant Profile', $currentPage, 'settings'); ?>
             <?php echo sidebarLink('payment-settings.php', 'card', 'Payment Gateway', $currentPage, 'payment-settings'); ?>
@@ -152,7 +152,7 @@ $isAssetSection = in_array($currentPage, $assetPages);
         <div class="flex items-center justify-between px-2 py-1.5 rounded-xl bg-white/[0.02] border border-white/[0.05]">
             <div class="overflow-hidden min-w-0 pr-2">
                 <div class="text-xs font-bold text-white truncate"><?= htmlspecialchars($userName) ?></div>
-                <div class="text-[10px] font-mono text-zinc-400 capitalize truncate"><?= htmlspecialchars($userRole) ?></div>
+                <div class="text-[11px] font-mono text-zinc-400 capitalize truncate"><?= htmlspecialchars($userRole) ?></div>
             </div>
             <a href="logout.php" title="Sign Out" aria-label="Sign Out" class="p-1.5 text-zinc-400 hover:text-rose-400 hover:bg-rose-500/10 rounded-lg transition-colors shrink-0">
                 <?php echo Icon::svg('log-out', 'w-4 h-4'); ?>

@@ -57,6 +57,8 @@ $legacyColumns = [
         'discount_amount' => 'DECIMAL(10,2) DEFAULT 0.00',
         'loyalty_discount' => 'DECIMAL(10,2) DEFAULT 0.00',
         'ncr_amount' => 'DECIMAL(10,2) DEFAULT 0.00',
+        'ncr_reason' => 'VARCHAR(255) DEFAULT NULL',
+        'ncr_authorized_by' => 'INT(11) DEFAULT NULL',
         'dining_session_id' => 'INT DEFAULT NULL',
         'batch_number' => 'INT DEFAULT 1',
         'idempotency_key' => 'VARCHAR(64) UNIQUE DEFAULT NULL'
@@ -122,7 +124,33 @@ $legacyColumns = [
         'restaurant_id' => 'INT(11) NOT NULL DEFAULT 1'
     ],
     'landing_page_settings' => [
-        'restaurant_id' => 'INT(11) NOT NULL DEFAULT 1'
+        'restaurant_id' => 'INT(11) NOT NULL DEFAULT 1',
+        'dishes_badge' => "VARCHAR(100) DEFAULT ''",
+        'dishes_title' => "VARCHAR(200) DEFAULT ''",
+        'dishes_subtitle' => 'TEXT DEFAULT NULL',
+        'location_title' => "VARCHAR(200) DEFAULT ''",
+        'hours_title' => "VARCHAR(200) DEFAULT ''"
+    ],
+    'subscription_plans' => [
+        'plan_code' => 'VARCHAR(50) DEFAULT NULL',
+        'description' => 'TEXT DEFAULT NULL',
+        'billing_type' => "VARCHAR(50) DEFAULT 'MONTHLY'"
+    ],
+    'loyalty_transactions' => [
+        'expiration_date' => 'DATE DEFAULT NULL',
+        'idempotency_key' => 'VARCHAR(64) DEFAULT NULL',
+        'expiry_processed_at' => 'DATETIME DEFAULT NULL'
+    ],
+    'restaurants' => [
+        'logo' => "VARCHAR(255) DEFAULT ''"
+    ],
+    'restaurant_requests' => [
+        'request_code' => 'VARCHAR(32) DEFAULT NULL',
+        'tenant_id' => 'INT(11) DEFAULT NULL',
+        'ip_address' => 'VARCHAR(45) DEFAULT NULL'
+    ],
+    'notifications' => [
+        'link' => 'VARCHAR(255) DEFAULT NULL'
     ]
 ];
 

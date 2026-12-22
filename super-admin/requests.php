@@ -282,6 +282,16 @@ if ($conn) {
     $qStmt->close();
 }
 
+$plans = [];
+if ($conn) {
+    $pRes = $conn->query("SELECT * FROM subscription_plans WHERE status = 'active' ORDER BY price_monthly ASC");
+    if ($pRes) {
+        while ($p = $pRes->fetch_assoc()) {
+            $plans[] = $p;
+        }
+    }
+}
+
 $pageTitle = 'Restaurant Onboarding Requests';
 require_once __DIR__ . '/includes/header.php';
 $csrfField = CSRF::getField();
@@ -572,10 +582,14 @@ $csrfField = CSRF::getField();
                 </div>
                 <div>
                     <label class="block font-bold text-zinc-400 mb-1">Subscription Plan *</label>
-                    <select name="plan_id" id="onb-plan-id" class="w-full h-10 bg-zinc-950 border border-zinc-800 rounded-xl px-3 text-white outline-none focus:border-amber-500">
-                        <?php foreach ($plans as $p): ?>
-                            <option value="<?= $p['id'] ?>"><?= htmlspecialchars($p['name']) ?> (NPR <?= number_format($p['price_monthly']) ?>/mo)</option>
-                        <?php endforeach; ?>
+                    <select name="plan_id" id="onb-plan-id" required class="w-full h-10 bg-zinc-950 border border-zinc-800 rounded-xl px-3 text-white outline-none focus:border-amber-500">
+                        <?php if (empty($plans)): ?>
+                            <option value="">No active plans available</option>
+                        <?php else: ?>
+                            <?php foreach ($plans as $p): ?>
+                                <option value="<?= (int)$p['id'] ?>" data-code="<?= htmlspecialchars(strtoupper($p['code'] ?? $p['plan_code'] ?? $p['slug'] ?? '')) ?>"><?= htmlspecialchars($p['name']) ?> (NPR <?= number_format((float)$p['price_monthly']) ?>/mo)</option>
+                            <?php endforeach; ?>
+                        <?php endif; ?>
                     </select>
                 </div>
             </div>
@@ -725,6 +739,26 @@ $csrfField = CSRF::getField();
         document.getElementById('onb-phone').value = req.phone;
         document.getElementById('onb-pan').value = req.pan_number || '';
         document.getElementById('onb-tables').value = req.table_count || 10;
+
+        // Pre-select matching subscription plan
+        const planSelect = document.getElementById('onb-plan-id');
+        if (planSelect) {
+            const preferred = (req.preferred_plan || '').toUpperCase().trim();
+            let matched = false;
+            if (preferred) {
+                for (const opt of planSelect.options) {
+                    const code = (opt.dataset.code || '').toUpperCase();
+                    if (code === preferred || (preferred === 'BUSINESS_PRO' && code === 'PRO') || (preferred === 'ESSENTIAL' && code === 'STARTER')) {
+                        planSelect.value = opt.value;
+                        matched = true;
+                        break;
+                    }
+                }
+            }
+            if (!matched && req.plan_id) {
+                planSelect.value = String(req.plan_id);
+            }
+        }
         
         // Auto-generate clean code suggestion
         const cleanCode = 'RMS-' + String(req.id).padStart(6, '0');
