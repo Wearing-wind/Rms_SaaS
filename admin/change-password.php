@@ -224,7 +224,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
                 <div>
                     <div class="flex items-center gap-2">
                         <h1 class="text-lg md:text-xl font-black text-white">Account & Security Management Center</h1>
-                        <span class="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-[10px] font-black uppercase tracking-wider">
+                        <span class="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-black uppercase tracking-wider">
                             <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Enterprise IAM
                         </span>
                     </div>
@@ -266,7 +266,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
             <section class="bg-zinc-900/90 border border-zinc-800 rounded-3xl p-6 shadow-2xl space-y-4">
                 <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-zinc-800 pb-4">
                     <div class="flex items-center gap-4">
-                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-amber-500 to-amber-400 flex items-center justify-center text-zinc-950 font-black shadow-xl shadow-amber-500/20">
+                        <div class="w-14 h-14 rounded-2xl bg-amber-500 flex items-center justify-center text-zinc-950 font-black">
                             <?= Icon::svg('user', 'w-7 h-7') ?>
                         </div>
                         <div>
@@ -282,23 +282,23 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-2">
-                    <div class="p-4 rounded-2xl bg-zinc-950 border border-zinc-800 space-y-1">
-                        <span class="text-[10px] font-bold text-zinc-500 uppercase tracking-wider block">Full Name</span>
+                    <div class="p-4 rounded-xl bg-zinc-950/60 space-y-1">
+                        <span class="text-xs font-bold text-zinc-400 uppercase tracking-wider block">Full Name</span>
                         <span class="text-sm font-extrabold text-white block"><?= htmlspecialchars($currentUser['full_name']) ?></span>
                     </div>
 
-                    <div class="p-4 rounded-2xl bg-zinc-950 border border-amber-500/30 bg-amber-500/5 space-y-1">
-                        <span class="text-[10px] font-black text-amber-400 uppercase tracking-wider block">Login Email Address</span>
+                    <div class="p-4 rounded-xl bg-amber-500/10 space-y-1">
+                        <span class="text-xs font-black text-amber-400 uppercase tracking-wider block">Login Email Address</span>
                         <span class="text-sm font-black text-amber-300 font-mono block select-all"><?= htmlspecialchars($currentUser['email'] ?: 'No Email Configured') ?></span>
                     </div>
 
-                    <div class="p-4 rounded-2xl bg-zinc-950 border border-zinc-800 space-y-1">
-                        <span class="text-[10px] font-bold text-zinc-500 uppercase tracking-wider block">Phone Number</span>
+                    <div class="p-4 rounded-xl bg-zinc-950/60 space-y-1">
+                        <span class="text-xs font-bold text-zinc-400 uppercase tracking-wider block">Phone Number</span>
                         <span class="text-sm font-bold text-zinc-200 block"><?= htmlspecialchars($displayPhone) ?></span>
                     </div>
 
-                    <div class="p-4 rounded-2xl bg-zinc-950 border border-zinc-800 space-y-1">
-                        <span class="text-[10px] font-bold text-zinc-500 uppercase tracking-wider block">Account Role</span>
+                    <div class="p-4 rounded-xl bg-zinc-950/60 space-y-1">
+                        <span class="text-xs font-bold text-zinc-400 uppercase tracking-wider block">Account Role</span>
                         <span class="text-sm font-bold text-white block"><?= htmlspecialchars(strtoupper($currentUser['role'])) ?></span>
                     </div>
                 </div>
@@ -334,7 +334,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
                             <div>
                                 <label class="block text-xs font-bold text-zinc-300 mb-1">Login Email Address *</label>
                                 <input type="email" name="email" required value="<?= htmlspecialchars($currentUser['email']) ?>" class="w-full h-11 bg-zinc-950 border border-zinc-800 rounded-2xl px-4 text-xs text-white font-mono font-bold outline-none focus:border-amber-500">
-                                <p class="text-[10px] text-amber-500/90 mt-1 flex items-center gap-1"><?= Icon::svg('alert-triangle', 'w-3 h-3 shrink-0') ?> Changing your email address will update your primary login credential.</p>
+                                <p class="text-xs text-amber-500/90 mt-1 flex items-center gap-1"><?= Icon::svg('alert-triangle', 'w-3 h-3 shrink-0') ?> Changing your email address will update your primary login credential.</p>
                             </div>
 
                             <div>
@@ -342,7 +342,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
                                 <input type="password" name="current_password" required placeholder="••••••••••••" class="w-full h-11 bg-zinc-950 border border-zinc-800 rounded-2xl px-4 text-xs text-white font-bold outline-none focus:border-amber-500">
                             </div>
 
-                            <button type="submit" class="w-full h-11 rounded-2xl bg-amber-500 text-zinc-950 font-black text-xs active:scale-95 shadow-lg shadow-amber-500/20">Save Profile & Login Email</button>
+                            <button type="submit" class="w-full h-11 rounded-2xl bg-amber-500 text-zinc-950 font-black text-xs active:scale-95">Save Profile & Login Email</button>
                         </form>
                     </div>
 
@@ -362,7 +362,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
                                 <input type="password" name="kitchen_password" required placeholder="e.g. 1234" class="w-full h-11 bg-zinc-950 border border-zinc-800 rounded-2xl px-4 text-xs text-white font-bold outline-none focus:border-amber-500">
                             </div>
 
-                            <p class="text-[11px] text-zinc-500">Kitchen staff use this PIN to log into the Kitchen Display System (KDS).</p>
+                            <p class="text-xs text-zinc-400">Kitchen staff use this PIN to log into the Kitchen Display System (KDS).</p>
 
                             <button type="submit" class="w-full h-11 rounded-2xl bg-zinc-800 border border-zinc-700 text-white font-bold text-xs hover:border-amber-500/40">Update Kitchen PIN</button>
                         </form>
@@ -398,7 +398,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
                                 <input type="password" name="confirm_password" required placeholder="••••••••••••" class="w-full h-11 bg-zinc-950 border border-zinc-800 rounded-2xl px-4 text-xs text-white font-bold outline-none focus:border-amber-500">
                             </div>
 
-                            <button type="submit" class="w-full h-11 rounded-2xl bg-amber-500 text-zinc-950 font-black text-xs active:scale-95 shadow-lg shadow-amber-500/20">Update Admin Credentials</button>
+                            <button type="submit" class="w-full h-11 rounded-2xl bg-amber-500 text-zinc-950 font-black text-xs active:scale-95">Update Admin Credentials</button>
                         </form>
                     </div>
 
@@ -408,7 +408,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
                 <div id="secContentRBAC" class="bg-zinc-900/90 border border-zinc-800 rounded-3xl p-5 shadow-xl space-y-4 hidden">
                     <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
                         <h3 class="font-black text-white text-base flex items-center gap-2"><?= Icon::svg('users', 'w-4 h-4 text-amber-400') ?> System Users & Role Permissions Matrix</h3>
-                        <span class="px-2.5 py-0.5 rounded-full bg-blue-500/10 text-blue-400 font-extrabold text-[10px]">5 Active Roles</span>
+                        <span class="px-2.5 py-0.5 rounded-full bg-blue-500/10 text-blue-400 font-extrabold text-xs">5 Active Roles</span>
                     </div>
 
                     <div class="overflow-x-auto">
@@ -426,7 +426,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
                                     <td class="py-3 px-3 font-bold text-white">Owner / Admin</td>
                                     <td class="py-3 px-3 text-amber-400 font-mono"><?= htmlspecialchars($currentUser['email']) ?></td>
                                     <td class="py-3 px-3 font-black text-amber-400">Full System Access</td>
-                                    <td class="py-3 px-3 text-right"><span class="px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 font-bold text-[10px] inline-flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Active</span></td>
+                                    <td class="py-3 px-3 text-right"><span class="px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 font-bold text-xs inline-flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Active</span></td>
                                 </tr>
                             </tbody>
                         </table>
@@ -445,10 +445,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
                                 <span class="w-10 h-10 rounded-xl bg-zinc-900 border border-zinc-800 flex items-center justify-center text-amber-400"><?= Icon::svg('monitor', 'w-5 h-5') ?></span>
                                 <div>
                                     <span class="font-bold text-white">Current Admin Browser Session</span>
-                                    <div class="text-[10px] text-zinc-500">IP: <?php echo $_SERVER['REMOTE_ADDR'] ?? '127.0.0.1'; ?> • Active Now</div>
+                                    <div class="text-xs text-zinc-400">IP: <?php echo $_SERVER['REMOTE_ADDR'] ?? '127.0.0.1'; ?> • Active Now</div>
                                 </div>
                             </div>
-                            <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 font-extrabold text-[10px]">THIS DEVICE</span>
+                            <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 font-extrabold text-xs">THIS DEVICE</span>
                         </div>
                     </div>
                 </div>
@@ -457,7 +457,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
                 <div id="secContentAudit" class="bg-zinc-900/90 border border-zinc-800 rounded-3xl p-5 shadow-xl space-y-4 hidden">
                     <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
                         <h3 class="font-black text-white text-base flex items-center gap-2"><?= Icon::svg('clipboard', 'w-4 h-4 text-amber-400') ?> Realtime Security Audit Logs</h3>
-                        <span class="text-xs text-zinc-500 font-bold">Immutable System Trail</span>
+                        <span class="text-xs text-zinc-400 font-bold">Immutable System Trail</span>
                     </div>
 
                     <div class="overflow-x-auto">
@@ -473,7 +473,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
                             </thead>
                             <tbody id="auditLogsTableBody">
                                 <tr>
-                                    <td colspan="5" class="py-8 text-center text-zinc-500">Loading security audit logs...</td>
+                                    <td colspan="5" class="py-8 text-center text-zinc-400">Loading security audit logs...</td>
                                 </tr>
                             </tbody>
                         </table>
@@ -519,7 +519,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
             const tbody = document.getElementById('auditLogsTableBody');
             if (!tbody) return;
             if (logs.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="5" class="py-8 text-center text-zinc-500">No audit events recorded today</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="5" class="py-8 text-center text-zinc-400">No audit events recorded today</td></tr>`;
                 return;
             }
 
@@ -528,8 +528,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
                     <td class="py-3 px-3 font-bold text-amber-400">${l.event_type}</td>
                     <td class="py-3 px-3 text-zinc-200">${l.description}</td>
                     <td class="py-3 px-3 text-zinc-400 font-medium">${l.username}</td>
-                    <td class="py-3 px-3 text-zinc-500 font-mono">${l.ip_address}</td>
-                    <td class="py-3 px-3 text-right text-zinc-500">${getTimeAgo(l.created_at)}</td>
+                    <td class="py-3 px-3 text-zinc-400 font-mono">${l.ip_address}</td>
+                    <td class="py-3 px-3 text-right text-zinc-400">${getTimeAgo(l.created_at)}</td>
                 </tr>
             `).join('');
         }

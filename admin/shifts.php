@@ -122,7 +122,7 @@ if (empty($availableRegisters)) {
             </div>
             <div class="flex items-center gap-2">
                 <?php if (!$activeShift): ?>
-                    <button onclick="document.getElementById('openShiftModal').classList.remove('hidden')" class="px-4 py-2 rounded-xl bg-amber-500 text-zinc-950 font-black text-xs active:scale-95 shadow-lg shadow-amber-500/20 inline-flex items-center gap-1.5">
+                    <button onclick="document.getElementById('openShiftModal').classList.remove('hidden')" class="px-4 py-2 rounded-xl bg-amber-500 text-zinc-950 font-black text-xs active:scale-95 inline-flex items-center gap-1.5">
                         <?= Icon::svg('lock', 'w-3.5 h-3.5') ?> Open Register Shift
                     </button>
                 <?php else: ?>
@@ -151,15 +151,15 @@ if (empty($availableRegisters)) {
             <!-- ACTIVE SHIFT DASHBOARD OR NO ACTIVE SHIFT BANNER -->
             <?php if (!$activeShift): ?>
                 <div class="bg-zinc-900 border border-zinc-800 rounded-3xl p-8 text-center space-y-4">
-                    <div class="w-16 h-16 rounded-3xl bg-zinc-800 text-amber-400 flex items-center justify-center mx-auto">
-                        <?= Icon::svg('lock', 'w-7 h-7') ?>
-                    </div>
-                    <div class="space-y-1 max-w-md mx-auto">
-                        <h2 class="text-xl font-black text-white">No Active Register Shift Open</h2>
+                    <div class="space-y-1.5 max-w-md mx-auto">
+                        <h2 class="text-xl font-black text-white inline-flex items-center justify-center gap-2.5">
+                            <span class="text-amber-400 shrink-0"><?= Icon::svg('lock', 'w-5 h-5') ?></span>
+                            <span>No Active Register Shift Open</span>
+                        </h2>
                         <p class="text-xs text-zinc-400">Open a cash register shift to set your opening float, accept table customer payments, and track cash movements.</p>
                     </div>
                     <div>
-                        <button onclick="document.getElementById('openShiftModal').classList.remove('hidden')" class="px-6 py-3 rounded-2xl bg-amber-500 text-zinc-950 font-black text-xs active:scale-95 shadow-lg shadow-amber-500/20 inline-flex items-center gap-2">
+                        <button onclick="document.getElementById('openShiftModal').classList.remove('hidden')" class="px-6 py-3 rounded-2xl bg-amber-500 text-zinc-950 font-black text-xs active:scale-95 inline-flex items-center gap-2">
                             <?= Icon::svg('lock', 'w-4 h-4') ?> Open Register Shift Now
                         </button>
                     </div>
@@ -175,7 +175,7 @@ if (empty($availableRegisters)) {
                             <div>
                                 <div class="flex items-center gap-2">
                                     <h2 class="text-lg font-black text-white">Active Register Shift #<?= $activeShift['id'] ?></h2>
-                                    <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">OPEN</span>
+                                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-black uppercase bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">OPEN</span>
                                 </div>
                                 <p class="text-xs text-zinc-400">
                                     Cashier: <strong class="text-white"><?= htmlspecialchars($activeShift['staff_name']) ?></strong> &middot; 
@@ -195,39 +195,39 @@ if (empty($availableRegisters)) {
                     <!-- FINANCIAL METRICS GRID -->
                     <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-9 gap-3">
                         <div class="p-3.5 rounded-2xl bg-zinc-950 border border-zinc-800 space-y-0.5">
-                            <span class="text-[10px] font-extrabold uppercase text-zinc-500">Opening Float</span>
+                            <span class="text-[11px] font-extrabold uppercase text-zinc-400">Opening Float</span>
                             <div class="text-sm font-black text-amber-400 font-mono">Rs. <?= number_format($activeShift['opening_cash'], 2) ?></div>
                         </div>
                         <div class="p-3.5 rounded-2xl bg-zinc-950 border border-zinc-800 space-y-0.5">
-                            <span class="text-[10px] font-extrabold uppercase text-zinc-500">Cash Sales</span>
+                            <span class="text-[11px] font-extrabold uppercase text-zinc-400">Cash Sales</span>
                             <div class="text-sm font-black text-emerald-400 font-mono">Rs. <?= number_format($activeShift['cash_sales'], 2) ?></div>
                         </div>
                         <div class="p-3.5 rounded-2xl bg-zinc-950 border border-zinc-800 space-y-0.5">
-                            <span class="text-[10px] font-extrabold uppercase text-zinc-500">Cash Refunds</span>
+                            <span class="text-[11px] font-extrabold uppercase text-zinc-400">Cash Refunds</span>
                             <div class="text-sm font-black text-rose-400 font-mono">-Rs. <?= number_format($activeShift['cash_refunds'], 2) ?></div>
                         </div>
                         <div class="p-3.5 rounded-2xl bg-zinc-950 border border-zinc-800 space-y-0.5">
-                            <span class="text-[10px] font-extrabold uppercase text-zinc-500">Cash In</span>
+                            <span class="text-[11px] font-extrabold uppercase text-zinc-400">Cash In</span>
                             <div class="text-sm font-black text-emerald-400 font-mono">+Rs. <?= number_format($activeShift['cash_in'], 2) ?></div>
                         </div>
                         <div class="p-3.5 rounded-2xl bg-zinc-950 border border-zinc-800 space-y-0.5">
-                            <span class="text-[10px] font-extrabold uppercase text-zinc-500">Cash Out</span>
+                            <span class="text-[11px] font-extrabold uppercase text-zinc-400">Cash Out</span>
                             <div class="text-sm font-black text-rose-400 font-mono">-Rs. <?= number_format($activeShift['cash_out'], 2) ?></div>
                         </div>
                         <div class="p-3.5 rounded-2xl bg-zinc-950 border border-emerald-500/30 space-y-0.5">
-                            <span class="text-[10px] font-extrabold uppercase text-emerald-400">Expected Cash</span>
+                            <span class="text-[11px] font-extrabold uppercase text-emerald-400">Expected Cash</span>
                             <div class="text-sm font-black text-emerald-400 font-mono">Rs. <?= number_format($activeShift['expected_cash'], 2) ?></div>
                         </div>
                         <div class="p-3.5 rounded-2xl bg-zinc-950 border border-zinc-800 space-y-0.5">
-                            <span class="text-[10px] font-extrabold uppercase text-zinc-500">Card Sales</span>
+                            <span class="text-[11px] font-extrabold uppercase text-zinc-400">Card Sales</span>
                             <div class="text-sm font-black text-blue-400 font-mono">Rs. <?= number_format($activeShift['card_sales'], 2) ?></div>
                         </div>
                         <div class="p-3.5 rounded-2xl bg-zinc-950 border border-zinc-800 space-y-0.5">
-                            <span class="text-[10px] font-extrabold uppercase text-zinc-500">Digital QR</span>
+                            <span class="text-[11px] font-extrabold uppercase text-zinc-400">Digital QR</span>
                             <div class="text-sm font-black text-amber-400 font-mono">Rs. <?= number_format($activeShift['digital_sales'], 2) ?></div>
                         </div>
                         <div class="p-3.5 rounded-2xl bg-zinc-950 border border-amber-500/30 space-y-0.5">
-                            <span class="text-[10px] font-extrabold uppercase text-amber-400">Total Sales</span>
+                            <span class="text-[11px] font-extrabold uppercase text-amber-400">Total Sales</span>
                             <div class="text-sm font-black text-amber-400 font-mono">Rs. <?= number_format($activeShift['total_sales'], 2) ?></div>
                         </div>
                     </div>
@@ -238,13 +238,13 @@ if (empty($availableRegisters)) {
             <div class="bg-zinc-900 border border-zinc-800 rounded-3xl p-5 space-y-4">
                 <div class="flex items-center justify-between">
                     <h2 class="text-sm font-black text-white">Shift Audit History &amp; Reconciliations</h2>
-                    <span class="text-xs text-zinc-500 font-bold">Past 50 Register Shifts</span>
+                    <span class="text-xs text-zinc-400 font-bold">Past 50 Register Shifts</span>
                 </div>
 
                 <div class="overflow-x-auto">
                     <table class="w-full text-left text-xs">
                         <thead>
-                            <tr class="border-b border-zinc-800 text-zinc-500 uppercase tracking-wider font-extrabold text-[10px]">
+                            <tr class="border-b border-zinc-800 text-zinc-400 uppercase tracking-wider font-extrabold text-[11px]">
                                 <th class="py-2.5 px-3">Shift ID</th>
                                 <th class="py-2.5 px-3">Staff / Cashier</th>
                                 <th class="py-2.5 px-3">Register</th>
@@ -261,7 +261,7 @@ if (empty($availableRegisters)) {
                         </thead>
                         <tbody class="divide-y divide-zinc-800/60 font-medium text-zinc-300">
                             <?php if (empty($shiftsHistory)): ?>
-                                <tr><td colspan="12" class="py-8 text-center text-zinc-500">No shift history recorded yet.</td></tr>
+                                <tr><td colspan="12" class="py-8 text-center text-zinc-400">No shift history recorded yet.</td></tr>
                             <?php else: ?>
                                 <?php foreach ($shiftsHistory as $sh):
                                     $var = (float)($sh['variance'] ?? 0);
@@ -279,12 +279,12 @@ if (empty($availableRegisters)) {
                                         <td class="py-3 px-3 font-mono text-white font-bold">Rs. <?= number_format($sh['expected_cash'], 2) ?></td>
                                         <td class="py-3 px-3 font-mono text-white font-bold">Rs. <?= number_format($sh['closing_cash'], 2) ?></td>
                                         <td class="py-3 px-3">
-                                            <span class="px-2 py-0.5 rounded text-[10px] font-black uppercase border <?= $varBadge ?>">
+                                            <span class="px-2 py-0.5 rounded text-[11px] font-black uppercase border <?= $varBadge ?>">
                                                 <?= $varLabel ?>
                                             </span>
                                         </td>
                                         <td class="py-3 px-3">
-                                            <span class="px-2 py-0.5 rounded text-[10px] font-black uppercase <?= $sh['status'] === 'open' ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30' : 'bg-zinc-800 text-zinc-400 border border-zinc-700' ?>">
+                                            <span class="px-2 py-0.5 rounded text-[11px] font-black uppercase <?= $sh['status'] === 'open' ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30' : 'bg-zinc-800 text-zinc-400 border border-zinc-700' ?>">
                                                 <?= ucfirst($sh['status']) ?>
                                             </span>
                                         </td>
@@ -478,7 +478,7 @@ if (empty($availableRegisters)) {
                     <div>
                         <div class="flex items-center gap-2">
                             <h3 class="font-black text-white text-lg">Shift Details #<?= $viewShiftDetail['id'] ?></h3>
-                            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase <?= $viewShiftDetail['status'] === 'open' ? 'bg-emerald-500/20 text-emerald-400' : 'bg-zinc-800 text-zinc-400' ?>">
+                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-black uppercase <?= $viewShiftDetail['status'] === 'open' ? 'bg-emerald-500/20 text-emerald-400' : 'bg-zinc-800 text-zinc-400' ?>">
                                 <?= ucfirst($viewShiftDetail['status']) ?>
                             </span>
                         </div>
@@ -489,39 +489,39 @@ if (empty($availableRegisters)) {
 
                 <div class="grid grid-cols-2 md:grid-cols-3 gap-3 text-xs">
                     <div class="p-3 rounded-2xl bg-zinc-950 space-y-0.5">
-                        <span class="text-zinc-500 font-bold">Open Time</span>
+                        <span class="text-zinc-400 font-bold">Open Time</span>
                         <div class="text-white font-mono font-semibold"><?= date('M d, H:i', strtotime($viewShiftDetail['open_time'])) ?></div>
                     </div>
                     <div class="p-3 rounded-2xl bg-zinc-950 space-y-0.5">
-                        <span class="text-zinc-500 font-bold">Close Time</span>
+                        <span class="text-zinc-400 font-bold">Close Time</span>
                         <div class="text-white font-mono font-semibold"><?= $viewShiftDetail['close_time'] ? date('M d, H:i', strtotime($viewShiftDetail['close_time'])) : 'Active' ?></div>
                     </div>
                     <div class="p-3 rounded-2xl bg-zinc-950 space-y-0.5">
-                        <span class="text-zinc-500 font-bold">Opening Float</span>
+                        <span class="text-zinc-400 font-bold">Opening Float</span>
                         <div class="text-amber-400 font-mono font-bold">Rs. <?= number_format($viewShiftDetail['opening_cash'], 2) ?></div>
                     </div>
                     <div class="p-3 rounded-2xl bg-zinc-950 space-y-0.5">
-                        <span class="text-zinc-500 font-bold">Cash Sales</span>
+                        <span class="text-zinc-400 font-bold">Cash Sales</span>
                         <div class="text-emerald-400 font-mono font-bold">Rs. <?= number_format($viewShiftDetail['cash_sales'], 2) ?></div>
                     </div>
                     <div class="p-3 rounded-2xl bg-zinc-950 space-y-0.5">
-                        <span class="text-zinc-500 font-bold">Card Sales</span>
+                        <span class="text-zinc-400 font-bold">Card Sales</span>
                         <div class="text-blue-400 font-mono font-bold">Rs. <?= number_format($viewShiftDetail['card_sales'], 2) ?></div>
                     </div>
                     <div class="p-3 rounded-2xl bg-zinc-950 space-y-0.5">
-                        <span class="text-zinc-500 font-bold">Digital QR Sales</span>
+                        <span class="text-zinc-400 font-bold">Digital QR Sales</span>
                         <div class="text-amber-400 font-mono font-bold">Rs. <?= number_format($viewShiftDetail['digital_sales'], 2) ?></div>
                     </div>
                     <div class="p-3 rounded-2xl bg-zinc-950 space-y-0.5">
-                        <span class="text-zinc-500 font-bold">Expected Cash</span>
+                        <span class="text-zinc-400 font-bold">Expected Cash</span>
                         <div class="text-white font-mono font-bold">Rs. <?= number_format($viewShiftDetail['expected_cash'], 2) ?></div>
                     </div>
                     <div class="p-3 rounded-2xl bg-zinc-950 space-y-0.5">
-                        <span class="text-zinc-500 font-bold">Actual Cash</span>
+                        <span class="text-zinc-400 font-bold">Actual Cash</span>
                         <div class="text-white font-mono font-bold">Rs. <?= number_format($viewShiftDetail['closing_cash'], 2) ?></div>
                     </div>
                     <div class="p-3 rounded-2xl bg-zinc-950 space-y-0.5">
-                        <span class="text-zinc-500 font-bold">Variance</span>
+                        <span class="text-zinc-400 font-bold">Variance</span>
                         <div class="font-mono font-black <?= $viewShiftDetail['variance'] == 0 ? 'text-emerald-400' : ($viewShiftDetail['variance'] > 0 ? 'text-amber-400' : 'text-rose-400') ?>">
                             Rs. <?= number_format($viewShiftDetail['variance'], 2) ?>
                         </div>
@@ -535,10 +535,10 @@ if (empty($availableRegisters)) {
                         <div class="space-y-1.5 text-xs font-mono">
                             <?php foreach ($viewShiftDetail['cash_movements'] as $mv): ?>
                                 <div class="p-2 rounded bg-zinc-950 flex justify-between items-center">
-                                    <span class="px-2 py-0.5 rounded text-[10px] font-black uppercase <?= $mv['type'] === 'cash_in' ? 'bg-emerald-500/20 text-emerald-400' : 'bg-rose-500/20 text-rose-400' ?>"><?= $mv['type'] ?></span>
+                                    <span class="px-2 py-0.5 rounded text-[11px] font-black uppercase <?= $mv['type'] === 'cash_in' ? 'bg-emerald-500/20 text-emerald-400' : 'bg-rose-500/20 text-rose-400' ?>"><?= $mv['type'] ?></span>
                                     <span class="font-bold text-white"><?= htmlspecialchars($mv['reason']) ?></span>
                                     <span class="font-bold <?= $mv['type'] === 'cash_in' ? 'text-emerald-400' : 'text-rose-400' ?>">Rs. <?= number_format($mv['amount'], 2) ?></span>
-                                    <span class="text-zinc-500 text-[10px]"><?= date('H:i', strtotime($mv['created_at'])) ?> by <?= htmlspecialchars($mv['user_name']) ?></span>
+                                    <span class="text-zinc-400 text-[11px]"><?= date('H:i', strtotime($mv['created_at'])) ?> by <?= htmlspecialchars($mv['user_name']) ?></span>
                                 </div>
                             <?php endforeach; ?>
                         </div>

@@ -14,14 +14,14 @@ include 'includes/sidebar.php';
                 <div>
                     <div class="flex items-center gap-2">
                         <h1 class="text-lg md:text-xl font-black text-white flex items-center gap-2"><?= Icon::svg('box', 'w-5 h-5 text-amber-400') ?> Inventory Dashboard</h1>
-                        <span class="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-[10px] font-black uppercase tracking-wider">
+                        <span class="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-[11px] font-black uppercase tracking-wider">
                             <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Realtime
                         </span>
                     </div>
                     <p class="text-xs text-zinc-400 hidden sm:block">Live stock levels, alerts, valuation, consumption & analytics</p>
                 </div>
                 <div class="flex items-center gap-2">
-                    <a href="inventory-items.php" class="h-10 px-4 rounded-2xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-black text-xs flex items-center gap-1.5 shadow-lg shadow-amber-500/20 transition-all">
+                    <a href="inventory-items.php" class="h-10 px-4 rounded-2xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-black text-xs flex items-center gap-1.5 transition-all">
                         <span>+</span> Add Stock Item
                     </a>
                 </div>
@@ -35,57 +35,57 @@ include 'includes/sidebar.php';
                 <div class="bg-zinc-900/90 border border-amber-500/30 rounded-3xl p-4 space-y-1.5 col-span-2 shadow-xl">
                     <span class="text-xs text-zinc-400 font-bold flex items-center gap-1.5"><?= Icon::svg('dollar-sign', 'w-3.5 h-3.5 text-amber-400') ?> Total Inventory Value</span>
                     <div id="kpiTotalValue" class="text-2xl md:text-3xl font-black text-amber-400">Rs.0</div>
-                    <p class="text-[10px] text-zinc-500">Active stock valuation</p>
+                    <p class="text-[11px] text-zinc-400">Active stock valuation</p>
                 </div>
                 <div class="bg-zinc-900/90 border border-zinc-800 rounded-3xl p-4 space-y-1 shadow-lg">
                     <span class="text-xs text-zinc-400 font-bold flex items-center gap-1.5"><?= Icon::svg('box', 'w-3.5 h-3.5 text-zinc-400') ?> Total SKUs</span>
                     <div id="kpiTotalItems" class="text-xl font-black text-white">0</div>
-                    <span class="text-[10px] text-zinc-500">Active stock items</span>
+                    <span class="text-[11px] text-zinc-400">Active stock items</span>
                 </div>
                 <div class="bg-zinc-900/90 border border-rose-500/30 rounded-3xl p-4 space-y-1 shadow-lg">
                     <span class="text-xs text-zinc-400 font-bold flex items-center gap-1.5"><?= Icon::svg('alert-triangle', 'w-3.5 h-3.5 text-rose-400') ?> Low Stock</span>
                     <div id="kpiLowStock" class="text-xl font-black text-rose-400">0</div>
-                    <span class="text-[10px] text-zinc-500">Below minimum</span>
+                    <span class="text-[11px] text-zinc-400">Below minimum</span>
                 </div>
                 <div class="bg-zinc-900/90 border border-red-500/30 rounded-3xl p-4 space-y-1 shadow-lg">
                     <span class="text-xs text-zinc-400 font-bold flex items-center gap-1.5"><?= Icon::svg('ban', 'w-3.5 h-3.5 text-red-400') ?> Out of Stock</span>
                     <div id="kpiOutOfStock" class="text-xl font-black text-red-500">0</div>
-                    <span class="text-[10px] text-zinc-500">Zero quantity</span>
+                    <span class="text-[11px] text-zinc-400">Zero quantity</span>
                 </div>
                 <div class="bg-zinc-900/90 border border-orange-500/30 rounded-3xl p-4 space-y-1 shadow-lg">
                     <span class="text-xs text-zinc-400 font-bold flex items-center gap-1.5"><?= Icon::svg('clock', 'w-3.5 h-3.5 text-orange-400') ?> Near Expiry</span>
                     <div id="kpiNearExpiry" class="text-xl font-black text-orange-400">0</div>
-                    <span class="text-[10px] text-zinc-500">Within 7 days</span>
+                    <span class="text-[11px] text-zinc-400">Within 7 days</span>
                 </div>
                 <div class="bg-zinc-900/90 border border-zinc-800 rounded-3xl p-4 space-y-1 shadow-lg">
                     <span class="text-xs text-zinc-400 font-bold flex items-center gap-1.5"><?= Icon::svg('alert-circle', 'w-3.5 h-3.5 text-red-400') ?> Expired</span>
                     <div id="kpiExpired" class="text-xl font-black text-red-400">0</div>
-                    <span class="text-[10px] text-zinc-500">Past expiry date</span>
+                    <span class="text-[11px] text-zinc-400">Past expiry date</span>
                 </div>
                 <div class="bg-zinc-900/90 border border-zinc-800 rounded-3xl p-4 space-y-1 shadow-lg">
                     <span class="text-xs text-zinc-400 font-bold flex items-center gap-1.5"><?= Icon::svg('shopping-cart', 'w-3.5 h-3.5 text-blue-400') ?> Pending POs</span>
                     <div id="kpiPendingPOs" class="text-xl font-black text-blue-400">0</div>
-                    <span class="text-[10px] text-zinc-500">Open purchase orders</span>
+                    <span class="text-[11px] text-zinc-400">Open purchase orders</span>
                 </div>
                 <div class="bg-zinc-900/90 border border-zinc-800 rounded-3xl p-4 space-y-1 shadow-lg">
                     <span class="text-xs text-zinc-400 font-bold flex items-center gap-1.5"><?= Icon::svg('flame', 'w-3.5 h-3.5 text-amber-400') ?> Today Consumed</span>
                     <div id="kpiConsumed" class="text-xl font-black text-amber-400">Rs.0</div>
-                    <span class="text-[10px] text-zinc-500">Kitchen order usage</span>
+                    <span class="text-[11px] text-zinc-400">Kitchen order usage</span>
                 </div>
                 <div class="bg-zinc-900/90 border border-zinc-800 rounded-3xl p-4 space-y-1 shadow-lg">
                     <span class="text-xs text-zinc-400 font-bold flex items-center gap-1.5"><?= Icon::svg('arrow-down-left', 'w-3.5 h-3.5 text-emerald-400') ?> Today Purchases</span>
                     <div id="kpiPurchases" class="text-xl font-black text-emerald-400">Rs.0</div>
-                    <span class="text-[10px] text-zinc-500">Goods received</span>
+                    <span class="text-[11px] text-zinc-400">Goods received</span>
                 </div>
                 <div class="bg-zinc-900/90 border border-zinc-800 rounded-3xl p-4 space-y-1 shadow-lg">
                     <span class="text-xs text-zinc-400 font-bold flex items-center gap-1.5"><?= Icon::svg('trash', 'w-3.5 h-3.5 text-rose-400') ?> Today Waste</span>
                     <div id="kpiWaste" class="text-xl font-black text-rose-400">Rs.0</div>
-                    <span class="text-[10px] text-zinc-500">Spoilage loss value</span>
+                    <span class="text-[11px] text-zinc-400">Spoilage loss value</span>
                 </div>
                 <div class="bg-zinc-900/90 border border-zinc-800 rounded-3xl p-4 space-y-1 shadow-lg">
                     <span class="text-xs text-zinc-400 font-bold flex items-center gap-1.5"><?= Icon::svg('refresh-cw', 'w-3.5 h-3.5 text-amber-300') ?> Stock Turnover</span>
                     <div id="kpiTurnover" class="text-xl font-black text-amber-300">0x</div>
-                    <span class="text-[10px] text-zinc-500">Monthly usage ratio</span>
+                    <span class="text-[11px] text-zinc-400">Monthly usage ratio</span>
                 </div>
             </section>
 
@@ -97,7 +97,7 @@ include 'includes/sidebar.php';
                         <h2 class="text-sm font-black text-white flex items-center gap-2">
                             <?= Icon::svg('trending-up', 'w-4 h-4 text-amber-400') ?> Stock Movements (Last 7 Days)
                         </h2>
-                        <span class="text-[10px] text-zinc-500">Inflow vs Outflow</span>
+                        <span class="text-[11px] text-zinc-400">Inflow vs Outflow</span>
                     </div>
                     <div class="h-64 relative">
                         <canvas id="chartStockMovement"></canvas>
@@ -110,7 +110,7 @@ include 'includes/sidebar.php';
                         <h2 class="text-sm font-black text-white flex items-center gap-2">
                             <?= Icon::svg('shopping-cart', 'w-4 h-4 text-amber-400') ?> Monthly Purchases Trend
                         </h2>
-                        <span class="text-[10px] text-zinc-500">Last 6 Months</span>
+                        <span class="text-[11px] text-zinc-400">Last 6 Months</span>
                     </div>
                     <div class="h-64 relative">
                         <canvas id="chartMonthlyPurchases"></canvas>
@@ -123,7 +123,7 @@ include 'includes/sidebar.php';
                         <h2 class="text-sm font-black text-white flex items-center gap-2">
                             <?= Icon::svg('bar-chart-2', 'w-4 h-4 text-amber-400') ?> Inventory Valuation by Category
                         </h2>
-                        <span class="text-[10px] text-zinc-500">Stock Value Distribution</span>
+                        <span class="text-[11px] text-zinc-400">Stock Value Distribution</span>
                     </div>
                     <div class="h-64 relative flex justify-center">
                         <canvas id="chartInventoryValuation"></canvas>
@@ -136,7 +136,7 @@ include 'includes/sidebar.php';
                         <h2 class="text-sm font-black text-white flex items-center gap-2">
                             <?= Icon::svg('chef-hat', 'w-4 h-4 text-amber-400') ?> Top Consumed Ingredients
                         </h2>
-                        <span class="text-[10px] text-zinc-500">Highest Volume Usage</span>
+                        <span class="text-[11px] text-zinc-400">Highest Volume Usage</span>
                     </div>
                     <div class="h-64 relative">
                         <canvas id="chartTopConsumed"></canvas>
@@ -152,10 +152,10 @@ include 'includes/sidebar.php';
                         <h2 class="text-sm font-black text-white flex items-center gap-2">
                             <?= Icon::svg('alert-triangle', 'w-4 h-4 text-rose-400') ?> Low Stock Alerts
                         </h2>
-                        <a href="inventory-items.php" class="text-[10px] text-amber-400 font-bold hover:underline">View All &rarr;</a>
+                        <a href="inventory-items.php" class="text-[11px] text-amber-400 font-bold hover:underline">View All &rarr;</a>
                     </div>
                     <div id="lowStockList" class="space-y-2 max-h-80 overflow-y-auto no-scrollbar">
-                        <div class="text-xs text-zinc-500 text-center py-4">Loading alerts...</div>
+                        <div class="text-xs text-zinc-400 text-center py-4">Loading alerts...</div>
                     </div>
                 </div>
 
@@ -165,10 +165,10 @@ include 'includes/sidebar.php';
                         <h2 class="text-sm font-black text-white flex items-center gap-2">
                             <?= Icon::svg('zap', 'w-4 h-4 text-amber-400') ?> Fast Moving Stock
                         </h2>
-                        <span class="text-[10px] text-zinc-500">High Transaction Frequency</span>
+                        <span class="text-[11px] text-zinc-400">High Transaction Frequency</span>
                     </div>
                     <div id="fastMovingList" class="space-y-2 max-h-80 overflow-y-auto no-scrollbar">
-                        <div class="text-xs text-zinc-500 text-center py-4">Loading fast moving items...</div>
+                        <div class="text-xs text-zinc-400 text-center py-4">Loading fast moving items...</div>
                     </div>
                 </div>
 
@@ -178,10 +178,10 @@ include 'includes/sidebar.php';
                         <h2 class="text-sm font-black text-white flex items-center gap-2">
                             <?= Icon::svg('clock', 'w-4 h-4 text-zinc-400') ?> Slow Moving Stock
                         </h2>
-                        <span class="text-[10px] text-zinc-500">No usage in 30+ days</span>
+                        <span class="text-[11px] text-zinc-400">No usage in 30+ days</span>
                     </div>
                     <div id="slowMovingList" class="space-y-2 max-h-80 overflow-y-auto no-scrollbar">
-                        <div class="text-xs text-zinc-500 text-center py-4">Loading slow moving items...</div>
+                        <div class="text-xs text-zinc-400 text-center py-4">Loading slow moving items...</div>
                     </div>
                 </div>
             </section>
@@ -224,15 +224,15 @@ include 'includes/sidebar.php';
                 // Render Low Stock List
                 const lsl = document.getElementById('lowStockList');
                 if (!d.low_stock_items || d.low_stock_items.length === 0) {
-                    lsl.innerHTML = `<div class="text-xs text-zinc-500 text-center py-6 bg-zinc-950 rounded-2xl border border-zinc-800 inline-flex items-center justify-center gap-1.5 w-full">${RMSIcon.svg('check-circle', 'w-4 h-4 text-emerald-400')} All stock levels healthy</div>`;
+                    lsl.innerHTML = `<div class="text-xs text-zinc-400 text-center py-6 bg-zinc-950 rounded-2xl border border-zinc-800 inline-flex items-center justify-center gap-1.5 w-full">${RMSIcon.svg('check-circle', 'w-4 h-4 text-emerald-400')} All stock levels healthy</div>`;
                 } else {
                     lsl.innerHTML = d.low_stock_items.map(i => {
                         const pct = i.minimum_stock > 0 ? Math.round((i.current_stock / i.minimum_stock) * 100) : 0;
                         const color = pct <= 0 ? 'red' : pct <= 50 ? 'rose' : 'amber';
                         return `<div class="flex items-center justify-between bg-zinc-950 p-2.5 rounded-2xl border border-${color}-500/20 text-xs">
                             <div><span class="font-bold text-white">${i.name}</span>
-                            <div class="text-[10px] text-${color}-400 font-semibold">${parseFloat(i.current_stock).toFixed(1)} / ${parseFloat(i.minimum_stock).toFixed(1)} ${i.unit}</div></div>
-                            <div class="px-2 py-1 rounded-xl bg-${color}-500/10 text-${color}-400 font-black text-[10px]">${pct}%</div>
+                            <div class="text-[11px] text-${color}-400 font-semibold">${parseFloat(i.current_stock).toFixed(1)} / ${parseFloat(i.minimum_stock).toFixed(1)} ${i.unit}</div></div>
+                            <div class="px-2 py-1 rounded-xl bg-${color}-500/10 text-${color}-400 font-black text-[11px]">${pct}%</div>
                         </div>`;
                     }).join('');
                 }
@@ -240,12 +240,12 @@ include 'includes/sidebar.php';
                 // Fast Moving Items
                 const fml = document.getElementById('fastMovingList');
                 if (!d.fast_moving || d.fast_moving.length === 0) {
-                    fml.innerHTML = '<div class="text-xs text-zinc-500 text-center py-6 bg-zinc-950 rounded-2xl border border-zinc-800">No movement history</div>';
+                    fml.innerHTML = '<div class="text-xs text-zinc-400 text-center py-6 bg-zinc-950 rounded-2xl border border-zinc-800">No movement history</div>';
                 } else {
                     fml.innerHTML = d.fast_moving.map(i => `
                         <div class="flex items-center justify-between bg-zinc-950 p-2.5 rounded-2xl border border-zinc-800 text-xs">
                             <div><span class="font-bold text-white">${i.name}</span>
-                            <div class="text-[10px] text-zinc-500">${i.move_count} transactions</div></div>
+                            <div class="text-[11px] text-zinc-400">${i.move_count} transactions</div></div>
                             <span class="font-black text-amber-400 text-xs">${parseFloat(i.total_qty).toFixed(1)}</span>
                         </div>
                     `).join('');
@@ -254,12 +254,12 @@ include 'includes/sidebar.php';
                 // Slow Moving Items
                 const sml = document.getElementById('slowMovingList');
                 if (!d.slow_moving || d.slow_moving.length === 0) {
-                    sml.innerHTML = '<div class="text-xs text-zinc-500 text-center py-6 bg-zinc-950 rounded-2xl border border-zinc-800">No idle stock detected</div>';
+                    sml.innerHTML = '<div class="text-xs text-zinc-400 text-center py-6 bg-zinc-950 rounded-2xl border border-zinc-800">No idle stock detected</div>';
                 } else {
                     sml.innerHTML = d.slow_moving.map(i => `
                         <div class="flex items-center justify-between bg-zinc-950 p-2.5 rounded-2xl border border-zinc-800 text-xs">
                             <div><span class="font-bold text-white">${i.name}</span>
-                            <div class="text-[10px] text-rose-400">Idle for 30+ days</div></div>
+                            <div class="text-[11px] text-rose-400">Idle for 30+ days</div></div>
                             <span class="font-bold text-zinc-400">${parseFloat(i.current_stock).toFixed(1)} ${i.unit}</span>
                         </div>
                     `).join('');

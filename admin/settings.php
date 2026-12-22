@@ -55,7 +55,7 @@ if (!empty($sett['logo'])) {
                 <p class="text-xs text-zinc-400">Configure Restaurant Info, Tax (VAT), Service Charge, Receipts, Loyalty & POS Behavior</p>
             </div>
             <button type="button" id="stickySaveBtn" onclick="saveSettings()"
-                    class="px-4 py-2 rounded-xl bg-amber-500 text-zinc-950 font-black text-xs active:scale-95 shadow-lg shadow-amber-500/20 disabled:opacity-50 disabled:cursor-not-allowed inline-flex items-center gap-1.5">
+                    class="px-4 py-2 rounded-xl bg-amber-500 text-zinc-950 font-black text-xs active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed inline-flex items-center gap-1.5">
                 <?= Icon::svg('check', 'w-3.5 h-3.5') ?> Save Settings
             </button>
         </header>
@@ -95,7 +95,7 @@ if (!empty($sett['logo'])) {
                             <?php if ($logoUrl): ?>
                                 <div class="mt-2 flex items-center gap-2">
                                     <img src="<?= htmlspecialchars($logoUrl) ?>" alt="Logo" class="w-10 h-10 rounded-lg object-cover border border-zinc-700" id="logoPreview">
-                                    <span class="text-[10px] text-zinc-500">Current logo (JPG/PNG/WEBP, max 5MB)</span>
+                                    <span class="text-xs text-zinc-400">Current logo (JPG/PNG/WEBP, max 5MB)</span>
                                 </div>
                             <?php else: ?>
                                 <div class="mt-2 hidden" id="logoPreviewWrap">
@@ -163,7 +163,7 @@ if (!empty($sett['logo'])) {
                 <div class="space-y-4" data-section="2">
                     <h2 class="text-sm font-black text-white border-b border-zinc-800 pb-2">2. Tax (VAT) & Service Charge Configuration</h2>
 
-                    <div class="p-4 rounded-2xl bg-zinc-950 border border-zinc-800 space-y-3">
+                    <div class="p-4 rounded-xl bg-zinc-950/60 space-y-3">
                         <div class="flex items-center justify-between">
                             <span class="font-bold text-white">VAT Calculation Mode</span>
                         </div>
@@ -171,18 +171,18 @@ if (!empty($sett['logo'])) {
                             <label class="flex items-center gap-2 cursor-pointer">
                                 <input type="radio" name="vat_mode" value="exclusive" <?= $sett['vat_mode'] === 'inclusive' ? '' : 'checked' ?> class="w-4 h-4 accent-amber-500">
                                 <span class="text-xs font-bold text-white">Exclusive — Menu prices exclude VAT</span>
-                                <span class="text-[10px] text-zinc-500">VAT is added on top of the bill.</span>
+                                <span class="text-xs text-zinc-400">VAT is added on top of the bill.</span>
                             </label>
                             <label class="flex items-center gap-2 cursor-pointer">
                                 <input type="radio" name="vat_mode" value="inclusive" <?= $sett['vat_mode'] === 'inclusive' ? 'checked' : '' ?> class="w-4 h-4 accent-amber-500">
                                 <span class="text-xs font-bold text-white">Inclusive — Menu prices already include VAT</span>
-                                <span class="text-[10px] text-zinc-500">The embedded VAT is shown separately; customers pay the menu price.</span>
+                                <span class="text-xs text-zinc-400">The embedded VAT is shown separately; customers pay the menu price.</span>
                             </label>
                         </div>
                     </div>
 
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-                        <div class="p-4 rounded-2xl bg-zinc-950 border border-zinc-800 space-y-3">
+                        <div class="p-4 rounded-xl bg-zinc-950/60 space-y-3">
                             <div class="flex items-center justify-between">
                                 <span class="font-bold text-white">Value Added Tax (VAT)</span>
                                 <input type="checkbox" name="tax_enabled" value="1" <?= $sett['tax_enabled'] ? 'checked' : '' ?> class="w-4 h-4 accent-amber-500">
@@ -193,7 +193,7 @@ if (!empty($sett['logo'])) {
                             </div>
                         </div>
 
-                        <div class="p-4 rounded-2xl bg-zinc-950 border border-zinc-800 space-y-3">
+                        <div class="p-4 rounded-xl bg-zinc-950/60 space-y-3">
                             <div class="flex items-center justify-between">
                                 <span class="font-bold text-white">Service Charge</span>
                                 <input type="checkbox" name="service_charge_enabled" value="1" <?= $sett['service_charge_enabled'] ? 'checked' : '' ?> class="w-4 h-4 accent-amber-500">
@@ -212,7 +212,7 @@ if (!empty($sett['logo'])) {
                                 <label class="block text-[11px] font-semibold text-zinc-400 mb-1">Service Charge Amount</label>
                                 <input type="number" step="0.1" min="0" max="100" name="service_charge_amount" value="<?= htmlspecialchars($sett['service_charge_amount']) ?>" class="w-full h-9 bg-zinc-900 border border-zinc-800 rounded-xl px-3 text-white font-bold outline-none focus:border-amber-500">
                             </div>
-                            <p class="text-[10px] text-zinc-500">Applied to the net bill after item, order & loyalty discounts.</p>
+                            <p class="text-xs text-zinc-400">Applied to the net bill after item, order & loyalty discounts.</p>
                         </div>
                     </div>
                 </div>
@@ -228,18 +228,18 @@ if (!empty($sett['logo'])) {
                 <div class="space-y-4" data-section="4">
                     <h2 class="text-sm font-black text-white border-b border-zinc-800 pb-2 flex items-center gap-2"><?= Icon::svg('gift', 'w-4 h-4 text-amber-400') ?> 4. Loyalty Program Settings</h2>
 
-                    <div class="p-4 rounded-2xl bg-zinc-950 border border-zinc-800 space-y-4">
+                    <div class="p-4 rounded-xl bg-zinc-950/60 space-y-4">
                         <div class="flex items-center justify-between">
                             <div>
                                 <span class="font-bold text-white">Enable Loyalty Program</span>
-                                <p class="text-[11px] text-zinc-500">Allow customers to earn and redeem loyalty points</p>
+                                <p class="text-xs text-zinc-400">Allow customers to earn and redeem loyalty points</p>
                             </div>
                             <input type="checkbox" name="loyalty_enabled" value="1" <?= $loyalty['is_enabled'] ? 'checked' : '' ?> class="w-5 h-5 accent-amber-500">
                         </div>
                     </div>
 
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-                        <div class="p-4 rounded-2xl bg-zinc-950 border border-zinc-800 space-y-3">
+                        <div class="p-4 rounded-xl bg-zinc-950/60 space-y-3">
                             <h3 class="text-xs font-bold text-amber-400 uppercase tracking-wider">Point Earning Rate</h3>
                             <div class="flex items-center gap-2">
                                 <span class="font-bold text-white">Customers earn</span>
@@ -248,54 +248,54 @@ if (!empty($sett['logo'])) {
                                 <input type="number" step="0.01" min="0.01" name="earn_spend_amount" id="earnSpendAmount" value="<?= htmlspecialchars($loyalty['earn_spend_amount']) ?>" class="w-24 h-9 bg-zinc-900 border border-zinc-800 rounded-xl px-2 text-white font-bold outline-none focus:border-amber-500 text-center">
                                 <span class="font-bold text-white">spent</span>
                             </div>
-                            <p class="text-[10px] text-zinc-500">Example: <span id="earnExample"><?= htmlspecialchars($loyalty['earning_points']) ?> point per <?= htmlspecialchars($loyalty['earn_spend_amount']) ?> spent</span></p>
+                            <p class="text-xs text-zinc-400">Example: <span id="earnExample"><?= htmlspecialchars($loyalty['earning_points']) ?> point per <?= htmlspecialchars($loyalty['earn_spend_amount']) ?> spent</span></p>
                         </div>
 
-                        <div class="p-4 rounded-2xl bg-zinc-950 border border-zinc-800 space-y-3">
+                        <div class="p-4 rounded-xl bg-zinc-950/60 space-y-3">
                             <h3 class="text-xs font-bold text-amber-400 uppercase tracking-wider">Point Value</h3>
                             <div class="flex items-center gap-2">
                                 <span class="font-bold text-white">1 point =</span>
                                 <input type="number" step="0.01" min="0.01" name="point_value" id="pointValue" value="<?= htmlspecialchars($loyalty['point_value']) ?>" class="w-24 h-9 bg-zinc-900 border border-zinc-800 rounded-xl px-3 text-white font-bold outline-none focus:border-amber-500 text-center">
                                 <span class="font-bold text-white">discount</span>
                             </div>
-                            <p class="text-[10px] text-zinc-500">Monetary value of 1 loyalty point</p>
+                            <p class="text-xs text-zinc-400">Monetary value of 1 loyalty point</p>
                         </div>
                     </div>
 
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-                        <div class="p-4 rounded-2xl bg-zinc-950 border border-zinc-800 space-y-2">
+                        <div class="p-4 rounded-xl bg-zinc-950/60 space-y-2">
                             <h3 class="text-xs font-bold text-amber-400 uppercase tracking-wider">Minimum Redemption</h3>
                             <label class="block text-[11px] font-semibold text-zinc-400">Min points required</label>
                             <input type="number" step="1" min="0" name="min_redemption_points" value="<?= htmlspecialchars($loyalty['min_redemption_points']) ?>" class="w-full h-9 bg-zinc-900 border border-zinc-800 rounded-xl px-3 text-white font-bold outline-none focus:border-amber-500">
-                            <p class="text-[10px] text-zinc-500">Customer must have at least this many points</p>
+                            <p class="text-xs text-zinc-400">Customer must have at least this many points</p>
                         </div>
 
-                        <div class="p-4 rounded-2xl bg-zinc-950 border border-zinc-800 space-y-2">
+                        <div class="p-4 rounded-xl bg-zinc-950/60 space-y-2">
                             <h3 class="text-xs font-bold text-amber-400 uppercase tracking-wider">Max Points Per Bill</h3>
                             <label class="block text-[11px] font-semibold text-zinc-400">Max points redeemable</label>
                             <input type="number" step="1" min="0" name="max_redemption_points" value="<?= htmlspecialchars($loyalty['max_redemption_points']) ?>" class="w-full h-9 bg-zinc-900 border border-zinc-800 rounded-xl px-3 text-white font-bold outline-none focus:border-amber-500">
-                            <p class="text-[10px] text-zinc-500">0 = Unlimited</p>
+                            <p class="text-xs text-zinc-400">0 = Unlimited</p>
                         </div>
 
-                        <div class="p-4 rounded-2xl bg-zinc-950 border border-zinc-800 space-y-2">
+                        <div class="p-4 rounded-xl bg-zinc-950/60 space-y-2">
                             <h3 class="text-xs font-bold text-amber-400 uppercase tracking-wider">Max Bill Discount %</h3>
                             <label class="block text-[11px] font-semibold text-zinc-400">Maximum discount</label>
                             <div class="flex items-center gap-1">
                                 <input type="number" step="1" min="0" max="100" name="max_discount_percent" value="<?= htmlspecialchars($loyalty['max_discount_percent']) ?>" class="w-20 h-9 bg-zinc-900 border border-zinc-800 rounded-xl px-3 text-white font-bold outline-none focus:border-amber-500 text-center">
                                 <span class="font-bold text-white">%</span>
                             </div>
-                            <p class="text-[10px] text-zinc-500">Max loyalty discount as % of bill</p>
+                            <p class="text-xs text-zinc-400">Max loyalty discount as % of bill</p>
                         </div>
 
-                        <div class="p-4 rounded-2xl bg-zinc-950 border border-zinc-800 space-y-2">
+                        <div class="p-4 rounded-xl bg-zinc-950/60 space-y-2">
                             <h3 class="text-xs font-bold text-amber-400 uppercase tracking-wider">Minimum Bill for Redemption</h3>
                             <label class="block text-[11px] font-semibold text-zinc-400">Bill must reach this amount</label>
                             <input type="number" step="0.01" min="0" name="min_bill_amount" value="<?= htmlspecialchars($loyalty['min_bill_amount']) ?>" class="w-full h-9 bg-zinc-900 border border-zinc-800 rounded-xl px-3 text-white font-bold outline-none focus:border-amber-500">
-                            <p class="text-[10px] text-zinc-500">Customers cannot redeem points below this bill value</p>
+                            <p class="text-xs text-zinc-400">Customers cannot redeem points below this bill value</p>
                         </div>
                     </div>
 
-                    <div class="p-4 rounded-2xl bg-zinc-950 border border-zinc-800 space-y-3">
+                    <div class="p-4 rounded-xl bg-zinc-950/60 space-y-3">
                         <h3 class="text-xs font-bold text-amber-400 uppercase tracking-wider">Point Expiration</h3>
                         <div class="space-y-2">
                             <label class="flex items-center gap-2 cursor-pointer">
@@ -309,10 +309,10 @@ if (!empty($sett['logo'])) {
                                 <span class="text-xs font-bold text-white">days</span>
                             </label>
                         </div>
-                        <p class="text-[10px] text-zinc-500">Points earned on a specific date expire after the configured period</p>
+                        <p class="text-xs text-zinc-400">Points earned on a specific date expire after the configured period</p>
                     </div>
 
-                    <div class="p-4 rounded-2xl bg-zinc-950 border border-zinc-800 space-y-3">
+                    <div class="p-4 rounded-xl bg-zinc-950/60 space-y-3">
                         <h3 class="text-xs font-bold text-amber-400 uppercase tracking-wider">Point Calculation Basis</h3>
                         <div class="space-y-2">
                             <label class="flex items-center gap-2 cursor-pointer">
@@ -328,13 +328,13 @@ if (!empty($sett['logo'])) {
                                 <span class="text-xs font-medium text-white">Subtotal + Tax + Service Charge</span>
                             </label>
                         </div>
-                        <p class="text-[10px] text-zinc-500">Tax should normally not generate loyalty points</p>
+                        <p class="text-xs text-zinc-400">Tax should normally not generate loyalty points</p>
                     </div>
                 </div>
 
                 <div class="pt-2">
                     <button type="submit" id="bottomSaveBtn"
-                            class="w-full py-3 rounded-xl bg-amber-500 text-zinc-950 font-black text-xs active:scale-95 shadow-lg shadow-amber-500/20 disabled:opacity-50 disabled:cursor-not-allowed inline-flex items-center justify-center gap-1.5">
+                            class="w-full py-3 rounded-xl bg-amber-500 text-zinc-950 font-black text-xs active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed inline-flex items-center justify-center gap-1.5">
                         <?= Icon::svg('check', 'w-4 h-4') ?> Save Restaurant Settings
                     </button>
                 </div>

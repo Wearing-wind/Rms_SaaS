@@ -61,7 +61,7 @@ if (!$conn) {
                 <div>
                     <div class="flex items-center gap-2">
                         <h1 class="text-lg md:text-xl font-bold tracking-tight text-white">Restaurant Order Management Center</h1>
-                        <span class="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-sky-500/10 border border-sky-500/30 text-sky-400 text-[10px] font-bold uppercase tracking-wider">
+                        <span class="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-sky-500/10 border border-sky-500/30 text-sky-400 text-[11px] font-bold uppercase tracking-wider">
                             <span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span> Live Stream
                         </span>
                     </div>
@@ -73,7 +73,7 @@ if (!$conn) {
                     <button onclick="refreshOrdersStream()" class="h-10 px-3 rounded-2xl bg-zinc-900 border border-zinc-800 text-zinc-300 font-semibold text-xs hover:border-amber-500/40 inline-flex items-center gap-1.5 transition-colors">
                         <?= Icon::svg('refresh', 'w-3.5 h-3.5') ?> Refresh
                     </button>
-                    <a href="../kitchen-dashboard.php" class="h-10 px-4 rounded-2xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold text-xs flex items-center gap-1.5 shadow-lg shadow-amber-500/20 transition-colors">
+                    <a href="../kitchen-dashboard.php" class="h-10 px-4 rounded-2xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold text-xs flex items-center gap-1.5 transition-colors">
                         <?= Icon::svg('chef', 'w-4 h-4') ?> Kitchen Display (KDS)
                     </a>
                 </div>
@@ -132,8 +132,8 @@ if (!$conn) {
                     
                     <!-- Search Input -->
                     <div class="relative flex-1">
-                        <span class="absolute left-3.5 top-3.5 text-zinc-500 pointer-events-none"><?= Icon::svg('search', 'w-4 h-4') ?></span>
-                        <input type="text" id="searchInput" oninput="filterOrdersStream()" placeholder="Search Order ID, Customer Name, Table #..." class="w-full h-11 bg-zinc-950 border border-zinc-800 rounded-2xl pl-10 pr-4 text-xs text-white placeholder-zinc-500 outline-none focus:border-amber-500 font-medium">
+                        <span class="absolute left-3.5 top-3.5 text-zinc-400 pointer-events-none"><?= Icon::svg('search', 'w-4 h-4') ?></span>
+                        <input type="text" id="searchInput" oninput="filterOrdersStream()" placeholder="Search Order ID, Customer Name, Table #..." class="w-full h-11 bg-zinc-950 border border-zinc-800 rounded-2xl pl-10 pr-4 text-xs text-white placeholder-zinc-400 outline-none focus:border-amber-500 font-medium">
                     </div>
 
                     <!-- Status Filter Pills -->
@@ -152,7 +152,7 @@ if (!$conn) {
             <!-- 3. LIVE ORDER CARDS GRID -->
             <section class="space-y-4">
                 <div id="ordersGridContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                    <div class="col-span-full py-12 text-center text-zinc-500 space-y-2">
+                    <div class="col-span-full py-12 text-center text-zinc-400 space-y-2">
                         <div class="w-10 h-10 mx-auto rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center"><?= Icon::svg('clock', 'w-5 h-5') ?></div>
                         <p class="font-semibold text-xs">Loading Live Orders Queue...</p>
                     </div>
@@ -170,7 +170,7 @@ if (!$conn) {
             <div class="flex items-center gap-3">
                 <div id="drawerOrderBadge" class="w-12 h-12 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center font-bold font-mono tabular-nums text-amber-400 text-base">#101</div>
                 <div>
-                    <h3 id="drawerOrderTitle" class="font-bold text-white text-base">Order #101</h3>
+                    <h2 id="drawerOrderTitle" class="font-bold text-white text-base">Order #101</h2>
                     <p id="drawerOrderSubtitle" class="text-xs text-zinc-400">Table 1 • Guest: John Doe</p>
                 </div>
             </div>
@@ -183,15 +183,15 @@ if (!$conn) {
             <!-- Order Status & Time Details -->
             <div class="flex items-center justify-between bg-zinc-950 p-3.5 rounded-2xl border border-zinc-800/80 text-xs">
                 <div>
-                    <span class="text-[10px] font-bold text-zinc-500 uppercase block">Ticket Status</span>
+                    <span class="text-[11px] font-bold text-zinc-400 uppercase block">Ticket Status</span>
                     <div id="drawerStatusText" class="font-bold text-amber-400 mt-0.5">NEW</div>
                 </div>
                 <div>
-                    <span class="text-[10px] font-bold text-zinc-500 uppercase block">Elapsed Time</span>
+                    <span class="text-[11px] font-bold text-zinc-400 uppercase block">Elapsed Time</span>
                     <div id="drawerElapsedText" class="font-bold text-white mt-0.5 font-mono tabular-nums inline-flex items-center gap-1"><?= Icon::svg('clock', 'w-3.5 h-3.5 text-amber-400') ?> 8m ago</div>
                 </div>
                 <div>
-                    <span class="text-[10px] font-bold text-zinc-500 uppercase block">Payment Status</span>
+                    <span class="text-[11px] font-bold text-zinc-400 uppercase block">Payment Status</span>
                     <div id="drawerPaymentStatusText" class="font-bold text-orange-400 mt-0.5">Pending</div>
                 </div>
             </div>
@@ -203,18 +203,18 @@ if (!$conn) {
                     <div class="flex items-center gap-3">
                         <span class="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center"><?= Icon::svg('check', 'w-3 h-3') ?></span>
                         <span class="font-bold text-white">Order Placed</span>
-                        <span id="drawerTimePlaced" class="text-[10px] text-zinc-500 ml-auto font-mono">12:30 PM</span>
+                        <span id="drawerTimePlaced" class="text-[11px] text-zinc-400 ml-auto font-mono">12:30 PM</span>
                     </div>
                     <div class="flex items-center gap-3">
-                        <span id="timelineStepPrepIcon" class="w-5 h-5 rounded-full bg-zinc-800 text-zinc-500 font-bold flex items-center justify-center text-[10px] tabular-nums">2</span>
+                        <span id="timelineStepPrepIcon" class="w-5 h-5 rounded-full bg-zinc-800 text-zinc-400 font-bold flex items-center justify-center text-[11px] tabular-nums">2</span>
                         <span id="timelineStepPrepText" class="font-medium text-zinc-400">Kitchen Preparing</span>
                     </div>
                     <div class="flex items-center gap-3">
-                        <span id="timelineStepReadyIcon" class="w-5 h-5 rounded-full bg-zinc-800 text-zinc-500 font-bold flex items-center justify-center text-[10px] tabular-nums">3</span>
+                        <span id="timelineStepReadyIcon" class="w-5 h-5 rounded-full bg-zinc-800 text-zinc-400 font-bold flex items-center justify-center text-[11px] tabular-nums">3</span>
                         <span id="timelineStepReadyText" class="font-medium text-zinc-400">Ready to Serve</span>
                     </div>
                     <div class="flex items-center gap-3">
-                        <span id="timelineStepCompletedIcon" class="w-5 h-5 rounded-full bg-zinc-800 text-zinc-500 font-bold flex items-center justify-center text-[10px] tabular-nums">4</span>
+                        <span id="timelineStepCompletedIcon" class="w-5 h-5 rounded-full bg-zinc-800 text-zinc-400 font-bold flex items-center justify-center text-[11px] tabular-nums">4</span>
                         <span id="timelineStepCompletedText" class="font-medium text-zinc-400">Served &amp; Completed</span>
                     </div>
                 </div>
@@ -224,7 +224,7 @@ if (!$conn) {
             <div class="space-y-2">
                 <h4 class="text-xs font-bold text-zinc-400 uppercase tracking-wider">Itemized Line Items</h4>
                 <div id="drawerLinesList" class="space-y-2">
-                    <div class="text-center py-6 text-xs text-zinc-500 bg-zinc-950 rounded-2xl border border-zinc-800">
+                    <div class="text-center py-6 text-xs text-zinc-400 bg-zinc-950 rounded-2xl border border-zinc-800">
                         No order items loaded
                     </div>
                 </div>
@@ -256,7 +256,7 @@ if (!$conn) {
             <div class="space-y-2">
                 <h4 class="text-xs font-bold text-zinc-400 uppercase tracking-wider">Update Status Action</h4>
                 <div class="grid grid-cols-2 gap-2">
-                    <button onclick="updateOrderStatusFromDrawer('preparing')" class="h-11 rounded-2xl bg-amber-500 text-zinc-950 font-bold text-xs shadow-lg shadow-amber-500/20 active:scale-95 inline-flex items-center justify-center gap-1.5">
+                    <button onclick="updateOrderStatusFromDrawer('preparing')" class="h-11 rounded-2xl bg-amber-500 text-zinc-950 font-bold text-xs active:scale-95 inline-flex items-center justify-center gap-1.5">
                         <?= Icon::svg('flame', 'w-4 h-4') ?> Mark Preparing
                     </button>
                     <button onclick="updateOrderStatusFromDrawer('ready')" class="h-11 rounded-2xl bg-emerald-500 text-zinc-950 font-bold text-xs shadow-lg shadow-emerald-500/20 active:scale-95 inline-flex items-center justify-center gap-1.5">
@@ -281,19 +281,19 @@ if (!$conn) {
 
     <!-- MOBILE BOTTOM NAVIGATION -->
     <nav class="md:hidden fixed bottom-0 left-0 right-0 z-40 max-w-md mx-auto bg-zinc-950/90 backdrop-blur-xl border-t border-zinc-800/80 flex justify-around items-center h-16 rounded-t-2xl px-2">
-        <a href="index.php" class="flex flex-col items-center gap-1 text-zinc-400 font-semibold text-[10px]">
+        <a href="index.php" class="flex flex-col items-center gap-1 text-zinc-400 font-semibold text-[11px]">
             <?= Icon::svg('chart', 'w-5 h-5') ?>
             <span>Dashboard</span>
         </a>
-        <a href="orders.php" class="flex flex-col items-center gap-1 text-amber-500 font-bold text-[10px]">
+        <a href="orders.php" class="flex flex-col items-center gap-1 text-amber-500 font-bold text-[11px]">
             <?= Icon::svg('clipboard-list', 'w-5 h-5') ?>
             <span>Orders</span>
         </a>
-        <a href="tables.php" class="flex flex-col items-center gap-1 text-zinc-400 font-semibold text-[10px]">
+        <a href="tables.php" class="flex flex-col items-center gap-1 text-zinc-400 font-semibold text-[11px]">
             <?= Icon::svg('map-pin', 'w-5 h-5') ?>
             <span>Tables</span>
         </a>
-        <a href="menu-items.php" class="flex flex-col items-center gap-1 text-zinc-400 font-semibold text-[10px]">
+        <a href="menu-items.php" class="flex flex-col items-center gap-1 text-zinc-400 font-semibold text-[11px]">
             <?= Icon::svg('utensils', 'w-5 h-5') ?>
             <span>Menu</span>
         </a>
@@ -368,10 +368,10 @@ if (!$conn) {
 
             if (filtered.length === 0) {
                 container.innerHTML = `
-                    <div class="col-span-full bg-zinc-900/80 border border-zinc-800 rounded-3xl p-12 text-center text-zinc-500 space-y-2">
+                    <div class="col-span-full bg-zinc-900/80 border border-zinc-800 rounded-3xl p-12 text-center text-zinc-400 space-y-2">
                         <div class="w-12 h-12 mx-auto rounded-2xl bg-zinc-800/80 text-zinc-400 flex items-center justify-center">${RMSIcon.svg('clipboard-list', 'w-6 h-6')}</div>
                         <h4 class="font-bold text-sm text-zinc-300">No orders match filter status</h4>
-                        <p class="text-xs text-zinc-500">Waiting for incoming customer tickets</p>
+                        <p class="text-xs text-zinc-400">Waiting for incoming customer tickets</p>
                     </div>
                 `;
                 return;
@@ -383,20 +383,20 @@ if (!$conn) {
                 const isOverdue = (o.is_delayed == 1);
 
                 let cardBorder = 'border-white/10 bg-[#0D0F17]';
-                let statusBadge = '<span class="px-2.5 py-0.5 rounded-full bg-sky-500/10 border border-sky-500/30 text-sky-400 font-mono font-semibold text-[10px]">NEW</span>';
+                let statusBadge = '<span class="px-2.5 py-0.5 rounded-full bg-sky-500/10 border border-sky-500/30 text-sky-400 font-mono font-semibold text-[11px]">NEW</span>';
 
                 if (o.status === 'preparing') {
                     cardBorder = 'border-amber-500/40 bg-gradient-to-b from-[#19140E] to-[#0D0F17]';
-                    statusBadge = '<span class="px-2.5 py-0.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 font-mono font-semibold text-[10px]">COOKING</span>';
+                    statusBadge = '<span class="px-2.5 py-0.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 font-mono font-semibold text-[11px]">COOKING</span>';
                 } else if (o.status === 'ready') {
                     cardBorder = 'border-emerald-500/40 bg-gradient-to-b from-[#0F1D1A] to-[#0D0F17]';
-                    statusBadge = '<span class="px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 font-mono font-semibold text-[10px]">READY</span>';
+                    statusBadge = '<span class="px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 font-mono font-semibold text-[11px]">READY</span>';
                 } else if (o.status === 'completed') {
                     cardBorder = 'border-white/5 bg-[#0D0F17] opacity-80';
-                    statusBadge = '<span class="px-2.5 py-0.5 rounded-full bg-white/[0.05] border border-white/10 text-zinc-400 font-mono font-semibold text-[10px]">SERVED</span>';
+                    statusBadge = '<span class="px-2.5 py-0.5 rounded-full bg-white/[0.05] border border-white/10 text-zinc-400 font-mono font-semibold text-[11px]">SERVED</span>';
                 } else if (o.status === 'cancelled') {
                     cardBorder = 'border-rose-500/20 bg-[#140E12] opacity-70';
-                    statusBadge = '<span class="px-2.5 py-0.5 rounded-full bg-rose-500/10 text-rose-400 font-mono font-semibold text-[10px]">CANCELLED</span>';
+                    statusBadge = '<span class="px-2.5 py-0.5 rounded-full bg-rose-500/10 text-rose-400 font-mono font-semibold text-[11px]">CANCELLED</span>';
                 }
 
                 if (isOverdue) {
@@ -406,7 +406,7 @@ if (!$conn) {
                 return `
                     <div onclick="openOrderDrawer(${Number(o.id)})" class="border ${cardBorder} rounded-2xl p-5 space-y-3.5 cursor-pointer hover:border-amber-500/80 transition-all duration-150 shadow-xl relative group transform hover:-translate-y-1">
                         
-                        ${isOverdue ? `<div class="absolute -top-2.5 right-4 bg-rose-600 text-white font-mono font-bold text-[10px] px-2.5 py-0.5 rounded-full shadow-lg inline-flex items-center gap-1">${RMSIcon.svg('alert-triangle', 'w-3 h-3')} OVERDUE: Est 15m / Act ${mins}m</div>` : ''}
+                        ${isOverdue ? `<div class="absolute -top-2.5 right-4 bg-rose-600 text-white font-mono font-bold text-[11px] px-2.5 py-0.5 rounded-full shadow-lg inline-flex items-center gap-1">${RMSIcon.svg('alert-triangle', 'w-3 h-3')} OVERDUE: Est 15m / Act ${mins}m</div>` : ''}
 
                         <!-- Ticket Header -->
                         <div class="flex items-center justify-between border-b border-white/[0.06] pb-3">
@@ -425,7 +425,7 @@ if (!$conn) {
                                     <span class="font-mono text-zinc-400 tabular-nums">${formatPrice(i.price * i.quantity)}</span>
                                 </div>
                             `).join('')}
-                            ${items.length > 3 ? `<div class="text-[10px] text-zinc-500 italic">+${items.length - 3} more items...</div>` : ''}
+                            ${items.length > 3 ? `<div class="text-[11px] text-zinc-400 italic">+${items.length - 3} more items...</div>` : ''}
                         </div>
 
                         ${o.notes ? `<div class="bg-amber-500/10 border border-amber-500/20 p-2.5 rounded-xl text-xs text-amber-300 truncate flex items-center gap-1.5">${RMSIcon.svg('file-text', 'w-3.5 h-3.5 shrink-0')} <span><strong>Notes:</strong> ${escOrder(o.notes)}</span></div>` : ''}
@@ -461,13 +461,13 @@ if (!$conn) {
                     <div class="flex justify-between items-center bg-zinc-950 p-2.5 rounded-xl border border-zinc-800 text-xs">
                         <div>
                             <span class="font-bold text-white">${i.quantity}x ${i.item_name}</span>
-                            <div class="text-[10px] text-zinc-500">Unit: ${formatPrice(i.price)}</div>
+                            <div class="text-[11px] text-zinc-400">Unit: ${formatPrice(i.price)}</div>
                         </div>
                         <span class="font-black text-amber-400">${formatPrice(i.price * i.quantity)}</span>
                     </div>
                 `).join('');
             } else {
-                itemsContainer.innerHTML = `<div class="text-center py-6 text-xs text-zinc-500 bg-zinc-950 rounded-2xl border border-zinc-800">No items loaded</div>`;
+                itemsContainer.innerHTML = `<div class="text-center py-6 text-xs text-zinc-400 bg-zinc-950 rounded-2xl border border-zinc-800">No items loaded</div>`;
             }
 
             const notesBox = document.getElementById('drawerNotesBox');

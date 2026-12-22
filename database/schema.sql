@@ -317,6 +317,7 @@ CREATE TABLE IF NOT EXISTS `order_items` (
     `notes` TEXT DEFAULT NULL,
     `status` ENUM('pending', 'cooking', 'ready', 'served', 'cancelled') DEFAULT 'pending',
     `is_ncr` TINYINT(1) DEFAULT 0,
+    `ncr_amount` DECIMAL(10,2) DEFAULT 0.00,
     `ncr_reason` VARCHAR(255) DEFAULT NULL,
     `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     INDEX `idx_order_item_link` (`order_id`, `menu_item_id`),

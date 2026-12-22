@@ -118,7 +118,7 @@ $tx_stmt->close();
                 <h1 class="text-lg md:text-xl font-black text-white">Billing &amp; Sales Dashboard</h1>
                 <p class="text-xs text-zinc-400">Authoritative Financial Metrics, Daily Sales, Payment Gateways &amp; Ledger</p>
             </div>
-            <a href="tables.php" class="px-4 py-2 rounded-xl bg-amber-500 text-zinc-950 font-black text-xs active:scale-95 shadow-lg shadow-amber-500/20 inline-flex items-center gap-1.5">
+            <a href="tables.php" class="px-4 py-2 rounded-xl bg-amber-500 text-zinc-950 font-black text-xs active:scale-95 inline-flex items-center gap-1.5">
                 <?= Icon::svg('zap', 'w-3.5 h-3.5') ?> Floor &amp; Tables Billing &rarr;
             </a>
         </header>
@@ -157,12 +157,12 @@ $tx_stmt->close();
             <div class="bg-zinc-900 border border-zinc-800 rounded-3xl p-5 space-y-4">
                 <div class="flex items-center justify-between">
                     <h2 class="text-sm font-black text-white">Recent Payment Transactions</h2>
-                    <span class="text-xs font-bold text-zinc-500">Realtime Payment Gateway Ledger</span>
+                    <span class="text-xs font-bold text-zinc-400">Realtime Payment Gateway Ledger</span>
                 </div>
                 <div class="overflow-x-auto">
                     <table class="w-full text-left text-xs">
                         <thead>
-                            <tr class="border-b border-zinc-800 text-zinc-500 uppercase tracking-wider font-extrabold text-[10px]">
+                            <tr class="border-b border-zinc-800 text-zinc-400 uppercase tracking-wider font-extrabold text-[11px]">
                                 <th class="py-2.5 px-3">Transaction Ref</th>
                                 <th class="py-2.5 px-3">Order ID</th>
                                 <th class="py-2.5 px-3">Gateway / Method</th>
@@ -174,7 +174,7 @@ $tx_stmt->close();
                         <tbody class="divide-y divide-zinc-800/60 font-medium text-zinc-300">
                             <?php if (empty($transactions)): ?>
                                 <tr>
-                                    <td colspan="6" class="py-8 text-center text-zinc-500">No payment transactions recorded today.</td>
+                                    <td colspan="6" class="py-8 text-center text-zinc-400">No payment transactions recorded today.</td>
                                 </tr>
                             <?php else: ?>
                                 <?php foreach ($transactions as $tx): ?>
@@ -184,7 +184,7 @@ $tx_stmt->close();
                                         <td class="py-3 px-3 uppercase font-bold text-white"><?= htmlspecialchars($tx['gateway_name']) ?></td>
                                         <td class="py-3 px-3 font-black text-emerald-400">Rs. <?= number_format($tx['amount'], 2) ?></td>
                                         <td class="py-3 px-3">
-                                            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold <?= $tx['status'] === 'paid' ? 'bg-emerald-500/20 text-emerald-400' : 'bg-rose-500/20 text-rose-400' ?>">
+                                            <span class="px-2 py-0.5 rounded-full text-[11px] font-bold <?= $tx['status'] === 'paid' ? 'bg-emerald-500/20 text-emerald-400' : 'bg-rose-500/20 text-rose-400' ?>">
                                                 <?= ucfirst($tx['status']) ?>
                                             </span>
                                         </td>

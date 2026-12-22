@@ -1329,8 +1329,11 @@ $base_url = $scheme . $host . str_replace('/admin', '', $uri_dir);
 
             fetch('../api/table-payment.php?action=search_customer', {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-                body: 'phone=' + encodeURIComponent(phone),
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                    'X-CSRF-Token': window.csrfToken || ''
+                },
+                body: 'phone=' + encodeURIComponent(phone) + '&csrf_token=' + encodeURIComponent(window.csrfToken || ''),
                 credentials: 'same-origin'
             })
             .then(r => r.json())
@@ -1363,8 +1366,11 @@ $base_url = $scheme . $host . str_replace('/admin', '', $uri_dir);
 
             fetch('../api/table-payment.php?action=create_customer', {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-                body: 'phone=' + encodeURIComponent(phone) + '&name=' + encodeURIComponent(name) + '&email=' + encodeURIComponent(email),
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                    'X-CSRF-Token': window.csrfToken || ''
+                },
+                body: 'phone=' + encodeURIComponent(phone) + '&name=' + encodeURIComponent(name) + '&email=' + encodeURIComponent(email) + '&csrf_token=' + encodeURIComponent(window.csrfToken || ''),
                 credentials: 'same-origin'
             })
             .then(r => r.json())
@@ -1436,8 +1442,11 @@ $base_url = $scheme . $host . str_replace('/admin', '', $uri_dir);
         function fetchLoyaltyInfo(customerId) {
             fetch('../api/table-payment.php?action=get_loyalty', {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-                body: 'customer_id=' + customerId,
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                    'X-CSRF-Token': window.csrfToken || ''
+                },
+                body: 'customer_id=' + customerId + '&csrf_token=' + encodeURIComponent(window.csrfToken || ''),
                 credentials: 'same-origin'
             })
             .then(r => r.json())
@@ -1500,8 +1509,11 @@ $base_url = $scheme . $host . str_replace('/admin', '', $uri_dir);
             // 1. Ask the server to authoritatively validate + cap the redemption
             fetch('../api/table-payment.php?action=apply_loyalty', {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-                body: 'customer_id=' + currentCustomerId + '&points=' + points + '&order_id=' + orderId,
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                    'X-CSRF-Token': window.csrfToken || ''
+                },
+                body: 'customer_id=' + currentCustomerId + '&points=' + points + '&order_id=' + orderId + '&csrf_token=' + encodeURIComponent(window.csrfToken || ''),
                 credentials: 'same-origin'
             })
             .then(r => r.json())

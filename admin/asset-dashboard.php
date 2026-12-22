@@ -14,14 +14,14 @@ include 'includes/sidebar.php';
                 <div>
                     <div class="flex items-center gap-2">
                         <h1 class="text-lg md:text-xl font-black text-white flex items-center gap-2"><?= Icon::svg('building', 'w-5 h-5 text-amber-400') ?> Asset Dashboard</h1>
-                        <span class="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-[10px] font-black uppercase tracking-wider">
+                        <span class="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-[11px] font-black uppercase tracking-wider">
                             <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Live Assets
                         </span>
                     </div>
                     <p class="text-xs text-zinc-400 hidden sm:block">Realtime asset register, maintenance alerts, warranty tracking, and net book valuations</p>
                 </div>
                 <div class="flex items-center gap-2">
-                    <a href="assets.php" class="h-10 px-4 rounded-2xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-black text-xs flex items-center gap-1.5 shadow-lg shadow-amber-500/20 transition-all">
+                    <a href="assets.php" class="h-10 px-4 rounded-2xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-black text-xs flex items-center gap-1.5 transition-all">
                         <span>+</span> Register New Asset
                     </a>
                 </div>
@@ -35,42 +35,42 @@ include 'includes/sidebar.php';
                 <div class="bg-zinc-900/90 border border-amber-500/30 rounded-3xl p-4 space-y-1.5 col-span-2 shadow-xl">
                     <span class="text-xs text-zinc-400 font-bold flex items-center gap-1.5"><?= Icon::svg('dollar-sign', 'w-3.5 h-3.5 text-amber-400') ?> Net Book Value</span>
                     <div id="kpiBookValue" class="text-2xl md:text-3xl font-black text-amber-400">Rs.0</div>
-                    <p class="text-[10px] text-zinc-500">Current depreciated value of active assets</p>
+                    <p class="text-[11px] text-zinc-400">Current depreciated value of active assets</p>
                 </div>
                 <div class="bg-zinc-900/90 border border-zinc-800 rounded-3xl p-4 space-y-1 shadow-lg">
                     <span class="text-xs text-zinc-400 font-bold flex items-center gap-1.5"><?= Icon::svg('building', 'w-3.5 h-3.5 text-zinc-400') ?> Total Assets</span>
                     <div id="kpiTotalAssets" class="text-xl font-black text-white">0</div>
-                    <span class="text-[10px] text-zinc-500">Registered equipment</span>
+                    <span class="text-[11px] text-zinc-400">Registered equipment</span>
                 </div>
                 <div class="bg-zinc-900/90 border border-zinc-800 rounded-3xl p-4 space-y-1 shadow-lg">
                     <span class="text-xs text-zinc-400 font-bold flex items-center gap-1.5"><?= Icon::svg('banknote', 'w-3.5 h-3.5 text-emerald-400') ?> Total Purchase Cost</span>
                     <div id="kpiTotalCost" class="text-xl font-black text-emerald-400">Rs.0</div>
-                    <span class="text-[10px] text-zinc-500">Original acquisition cost</span>
+                    <span class="text-[11px] text-zinc-400">Original acquisition cost</span>
                 </div>
                 <div class="bg-zinc-900/90 border border-zinc-800 rounded-3xl p-4 space-y-1 shadow-lg">
                     <span class="text-xs text-zinc-400 font-bold flex items-center gap-1.5"><?= Icon::svg('trending-down', 'w-3.5 h-3.5 text-rose-400') ?> Accum. Depreciation</span>
                     <div id="kpiAccumDep" class="text-xl font-black text-rose-400">Rs.0</div>
-                    <span class="text-[10px] text-zinc-500">Total written off</span>
+                    <span class="text-[11px] text-zinc-400">Total written off</span>
                 </div>
                 <div class="bg-zinc-900/90 border border-emerald-500/30 rounded-3xl p-4 space-y-1 shadow-lg">
                     <span class="text-xs text-zinc-400 font-bold flex items-center gap-1.5"><?= Icon::svg('check-circle', 'w-3.5 h-3.5 text-emerald-400') ?> Active / In Use</span>
                     <div id="kpiActiveAssets" class="text-xl font-black text-emerald-400">0</div>
-                    <span class="text-[10px] text-zinc-500">Operational status</span>
+                    <span class="text-[11px] text-zinc-400">Operational status</span>
                 </div>
                 <div class="bg-zinc-900/90 border border-amber-500/30 rounded-3xl p-4 space-y-1 shadow-lg">
                     <span class="text-xs text-zinc-400 font-bold flex items-center gap-1.5"><?= Icon::svg('wrench', 'w-3.5 h-3.5 text-amber-400') ?> In Maintenance</span>
                     <div id="kpiInMaintenance" class="text-xl font-black text-amber-400">0</div>
-                    <span class="text-[10px] text-zinc-500">Under service/repair</span>
+                    <span class="text-[11px] text-zinc-400">Under service/repair</span>
                 </div>
                 <div class="bg-zinc-900/90 border border-orange-500/30 rounded-3xl p-4 space-y-1 shadow-lg">
                     <span class="text-xs text-zinc-400 font-bold flex items-center gap-1.5"><?= Icon::svg('shield', 'w-3.5 h-3.5 text-orange-400') ?> Expiring Warranty</span>
                     <div id="kpiExpiringWarranty" class="text-xl font-black text-orange-400">0</div>
-                    <span class="text-[10px] text-zinc-500">Within 30 days</span>
+                    <span class="text-[11px] text-zinc-400">Within 30 days</span>
                 </div>
                 <div class="bg-zinc-900/90 border border-zinc-800 rounded-3xl p-4 space-y-1 shadow-lg col-span-2 sm:col-span-1">
                     <span class="text-xs text-zinc-400 font-bold flex items-center gap-1.5"><?= Icon::svg('wrench', 'w-3.5 h-3.5 text-blue-400') ?> Month Maint. Cost</span>
                     <div id="kpiMaintCost" class="text-xl font-black text-blue-400">Rs.0</div>
-                    <span class="text-[10px] text-zinc-500">Servicing expense</span>
+                    <span class="text-[11px] text-zinc-400">Servicing expense</span>
                 </div>
             </section>
 
@@ -82,7 +82,7 @@ include 'includes/sidebar.php';
                         <h2 class="text-sm font-black text-white flex items-center gap-2">
                             <?= Icon::svg('bar-chart-2', 'w-4 h-4 text-amber-400') ?> Asset Status Breakdown
                         </h2>
-                        <span class="text-[10px] text-zinc-500">Current Operational State</span>
+                        <span class="text-[11px] text-zinc-400">Current Operational State</span>
                     </div>
                     <div class="h-64 relative flex justify-center">
                         <canvas id="chartAssetStatus"></canvas>
@@ -95,7 +95,7 @@ include 'includes/sidebar.php';
                         <h2 class="text-sm font-black text-white flex items-center gap-2">
                             <?= Icon::svg('building', 'w-4 h-4 text-amber-400') ?> Category Net Book Value
                         </h2>
-                        <span class="text-[10px] text-zinc-500">Asset Distribution by Category</span>
+                        <span class="text-[11px] text-zinc-400">Asset Distribution by Category</span>
                     </div>
                     <div class="h-64 relative">
                         <canvas id="chartAssetCategories"></canvas>
@@ -111,10 +111,10 @@ include 'includes/sidebar.php';
                         <h2 class="text-sm font-black text-white flex items-center gap-2">
                             <?= Icon::svg('wrench', 'w-4 h-4 text-amber-400') ?> Upcoming Scheduled Maintenance
                         </h2>
-                        <a href="asset-maintenance.php" class="text-[10px] text-amber-400 font-bold hover:underline">View All &rarr;</a>
+                        <a href="asset-maintenance.php" class="text-[11px] text-amber-400 font-bold hover:underline">View All &rarr;</a>
                     </div>
                     <div id="maintList" class="space-y-2 max-h-80 overflow-y-auto no-scrollbar">
-                        <div class="text-xs text-zinc-500 text-center py-4">Loading maintenance schedule...</div>
+                        <div class="text-xs text-zinc-400 text-center py-4">Loading maintenance schedule...</div>
                     </div>
                 </div>
 
@@ -124,10 +124,10 @@ include 'includes/sidebar.php';
                         <h2 class="text-sm font-black text-white flex items-center gap-2">
                             <?= Icon::svg('truck', 'w-4 h-4 text-amber-400') ?> Recent Asset Transfers
                         </h2>
-                        <a href="asset-transfers.php" class="text-[10px] text-amber-400 font-bold hover:underline">View All &rarr;</a>
+                        <a href="asset-transfers.php" class="text-[11px] text-amber-400 font-bold hover:underline">View All &rarr;</a>
                     </div>
                     <div id="transferList" class="space-y-2 max-h-80 overflow-y-auto no-scrollbar">
-                        <div class="text-xs text-zinc-500 text-center py-4">Loading transfer history...</div>
+                        <div class="text-xs text-zinc-400 text-center py-4">Loading transfer history...</div>
                     </div>
                 </div>
             </section>
@@ -168,17 +168,17 @@ include 'includes/sidebar.php';
                 const escDash = s => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
                 const ml = document.getElementById('maintList');
                 if (!d.upcoming_maintenance || d.upcoming_maintenance.length === 0) {
-                    ml.innerHTML = `<div class="text-xs text-zinc-500 text-center py-6 bg-zinc-950 rounded-2xl border border-zinc-800 flex items-center justify-center gap-1.5">${RMSIcon.svg('check-circle', 'w-4 h-4 text-emerald-400')} No upcoming maintenance work orders</div>`;
+                    ml.innerHTML = `<div class="text-xs text-zinc-400 text-center py-6 bg-zinc-950 rounded-2xl border border-zinc-800 flex items-center justify-center gap-1.5">${RMSIcon.svg('check-circle', 'w-4 h-4 text-emerald-400')} No upcoming maintenance work orders</div>`;
                 } else {
                     ml.innerHTML = d.upcoming_maintenance.map(m => `
                         <div class="flex items-center justify-between bg-zinc-950 p-2.5 rounded-2xl border border-zinc-800 text-xs tabular-nums">
                             <div>
                                 <span class="font-bold text-white">${escDash(m.asset_name)}</span>
-                                <div class="text-[10px] text-zinc-500">${escDash((m.type||'').toUpperCase())} · Tech: ${escDash(m.technician)||'Unassigned'}</div>
+                                <div class="text-[11px] text-zinc-400">${escDash((m.type||'').toUpperCase())} · Tech: ${escDash(m.technician)||'Unassigned'}</div>
                             </div>
                             <div class="text-right">
                                 <div class="text-xs font-black text-amber-400 inline-flex items-center gap-1 justify-end">${RMSIcon.svg('calendar', 'w-3 h-3')} ${escDash(m.service_date)}</div>
-                                <div class="text-[10px] text-zinc-500">Cost: ${fmt(m.cost)}</div>
+                                <div class="text-[11px] text-zinc-400">Cost: ${fmt(m.cost)}</div>
                             </div>
                         </div>
                     `).join('');
@@ -187,15 +187,15 @@ include 'includes/sidebar.php';
                 // Recent Transfers List
                 const tl = document.getElementById('transferList');
                 if (!d.recent_transfers || d.recent_transfers.length === 0) {
-                    tl.innerHTML = '<div class="text-xs text-zinc-500 text-center py-6 bg-zinc-950 rounded-2xl border border-zinc-800">No asset location transfers logged</div>';
+                    tl.innerHTML = '<div class="text-xs text-zinc-400 text-center py-6 bg-zinc-950 rounded-2xl border border-zinc-800">No asset location transfers logged</div>';
                 } else {
                     tl.innerHTML = d.recent_transfers.map(t => `
                         <div class="flex items-center justify-between bg-zinc-950 p-2.5 rounded-2xl border border-zinc-800 text-xs tabular-nums">
                             <div>
                                 <span class="font-bold text-white">${escDash(t.asset_name)} (${escDash(t.asset_code)})</span>
-                                <div class="text-[10px] text-zinc-400">${escDash(t.from_location)||'?'} &rarr; <strong class="text-amber-400">${escDash(t.to_location)||'?'}</strong></div>
+                                <div class="text-[11px] text-zinc-400">${escDash(t.from_location)||'?'} &rarr; <strong class="text-amber-400">${escDash(t.to_location)||'?'}</strong></div>
                             </div>
-                            <span class="text-[10px] text-zinc-500 inline-flex items-center gap-1">${RMSIcon.svg('calendar', 'w-3 h-3')} ${escDash(t.transfer_date)}</span>
+                            <span class="text-[11px] text-zinc-400 inline-flex items-center gap-1">${RMSIcon.svg('calendar', 'w-3 h-3')} ${escDash(t.transfer_date)}</span>
                         </div>
                     `).join('');
                 }

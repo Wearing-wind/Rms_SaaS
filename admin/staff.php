@@ -296,7 +296,7 @@ $currentPage = 'staff';
                 <button onclick="document.getElementById('clockModal').classList.remove('hidden')" class="px-3.5 py-2 rounded-xl bg-zinc-800 border border-zinc-700 text-zinc-200 font-bold text-xs hover:border-amber-500 inline-flex items-center gap-1.5">
                     <?= Icon::svg('clock', 'w-3.5 h-3.5 text-amber-400') ?> Clock In / Out
                 </button>
-                <button onclick="document.getElementById('addEmployeeModal').classList.remove('hidden')" class="px-4 py-2 rounded-xl bg-amber-500 text-zinc-950 font-black text-xs active:scale-95 shadow-lg shadow-amber-500/20 inline-flex items-center gap-1.5">
+                <button onclick="document.getElementById('addEmployeeModal').classList.remove('hidden')" class="px-4 py-2 rounded-xl bg-amber-500 text-zinc-950 font-black text-xs active:scale-95 inline-flex items-center gap-1.5">
                     <?= Icon::svg('user', 'w-3.5 h-3.5') ?> Add Employee
                 </button>
             </div>
@@ -315,27 +315,27 @@ $currentPage = 'staff';
             <!-- HR Metrics Summary Cards -->
             <div class="grid grid-cols-2 md:grid-cols-6 gap-3 tabular-nums">
                 <div class="p-4 rounded-2xl bg-zinc-900 border border-zinc-800 text-center">
-                    <div class="text-[10px] font-extrabold uppercase tracking-wider text-zinc-500">Total Staff</div>
+                    <div class="text-[11px] font-extrabold uppercase tracking-wider text-zinc-400">Total Staff</div>
                     <div class="text-xl font-black text-white mt-1"><?= $metrics['total_employees'] ?></div>
                     <div class="text-[11px] text-zinc-400 font-semibold mt-0.5"><?= $metrics['active_employees'] ?> Active</div>
                 </div>
                 <div class="p-4 rounded-2xl bg-zinc-900 border border-zinc-800 text-center">
-                    <div class="text-[10px] font-extrabold uppercase tracking-wider text-zinc-500">On Leave Today</div>
+                    <div class="text-[11px] font-extrabold uppercase tracking-wider text-zinc-400">On Leave Today</div>
                     <div class="text-xl font-black text-amber-400 mt-1"><?= $metrics['on_leave_today'] ?></div>
                     <div class="text-[11px] text-zinc-400 font-semibold mt-0.5">Approved Absences</div>
                 </div>
                 <div class="p-4 rounded-2xl bg-zinc-900 border border-zinc-800 text-center">
-                    <div class="text-[10px] font-extrabold uppercase tracking-wider text-zinc-500">Today Attendance</div>
+                    <div class="text-[11px] font-extrabold uppercase tracking-wider text-zinc-400">Today Attendance</div>
                     <div class="text-xl font-black text-emerald-400 mt-1"><?= $metrics['today_attendance'] ?></div>
                     <div class="text-[11px] text-zinc-400 font-semibold mt-0.5"><?= $metrics['currently_working'] ?> Currently On Shift</div>
                 </div>
                 <div class="p-4 rounded-2xl bg-zinc-900 border border-zinc-800 text-center">
-                    <div class="text-[10px] font-extrabold uppercase tracking-wider text-zinc-500">Late Today</div>
+                    <div class="text-[11px] font-extrabold uppercase tracking-wider text-zinc-400">Late Today</div>
                     <div class="text-xl font-black text-rose-400 mt-1"><?= $metrics['late_today'] ?></div>
                     <div class="text-[11px] text-zinc-400 font-semibold mt-0.5">Past Grace Period</div>
                 </div>
                 <div class="p-4 rounded-2xl bg-zinc-900 border border-zinc-800 text-center col-span-2">
-                    <div class="text-[10px] font-extrabold uppercase tracking-wider text-zinc-500">Month Payroll Expense</div>
+                    <div class="text-[11px] font-extrabold uppercase tracking-wider text-zinc-400">Month Payroll Expense</div>
                     <div class="text-xl font-black text-amber-400 mt-1">
                         <?php if ($canManageSalary): ?>
                             NPR <?= number_format($metrics['month_payroll'], 2) ?>
@@ -369,7 +369,7 @@ $currentPage = 'staff';
                     <!-- Filters -->
                     <form method="GET" class="bg-zinc-900 border border-zinc-800 rounded-2xl p-4 flex flex-wrap items-center gap-3 text-xs">
                         <input type="hidden" name="tab" value="employees">
-                        <input type="text" name="search" value="<?= htmlspecialchars($empFilters['search']) ?>" placeholder="Search name, EMP ID, email, phone..." class="h-9 bg-zinc-950 border border-zinc-800 rounded-xl px-3 text-white placeholder-zinc-500 outline-none focus:border-amber-500 flex-1 min-w-[200px]">
+                        <input type="text" name="search" value="<?= htmlspecialchars($empFilters['search']) ?>" placeholder="Search name, EMP ID, email, phone..." class="h-9 bg-zinc-950 border border-zinc-800 rounded-xl px-3 text-white placeholder-zinc-400 outline-none focus:border-amber-500 flex-1 min-w-[200px]">
                         <select name="department" class="h-9 bg-zinc-950 border border-zinc-800 rounded-xl px-3 text-white outline-none">
                             <option value="">All Departments</option>
                             <option value="Operations" <?= $empFilters['department'] === 'Operations' ? 'selected' : '' ?>>Operations</option>
@@ -393,7 +393,7 @@ $currentPage = 'staff';
                     <div class="bg-zinc-900 border border-zinc-800 rounded-3xl p-5 overflow-x-auto">
                         <table class="w-full text-left text-xs">
                             <thead>
-                                <tr class="border-b border-zinc-800 text-zinc-500 uppercase tracking-wider font-extrabold text-[10px]">
+                                <tr class="border-b border-zinc-800 text-zinc-400 uppercase tracking-wider font-extrabold text-[11px]">
                                     <th class="py-2.5 px-3">EMP Code</th>
                                     <th class="py-2.5 px-3">Full Name</th>
                                     <th class="py-2.5 px-3">Department &amp; Title</th>
@@ -409,25 +409,25 @@ $currentPage = 'staff';
                                         <td class="py-3 px-3 text-amber-400 font-mono font-bold"><?= htmlspecialchars($emp['emp_code']) ?></td>
                                         <td class="py-3 px-3">
                                             <div class="font-extrabold text-white"><?= htmlspecialchars($emp['full_name']) ?></div>
-                                            <div class="text-[11px] text-zinc-500"><?= htmlspecialchars($emp['phone'] ?: $emp['email']) ?></div>
+                                            <div class="text-[11px] text-zinc-400"><?= htmlspecialchars($emp['phone'] ?: $emp['email']) ?></div>
                                         </td>
                                         <td class="py-3 px-3">
                                             <div class="font-semibold text-zinc-200"><?= htmlspecialchars($emp['designation']) ?></div>
-                                            <div class="text-[11px] text-zinc-500"><?= htmlspecialchars($emp['department']) ?></div>
+                                            <div class="text-[11px] text-zinc-400"><?= htmlspecialchars($emp['department']) ?></div>
                                         </td>
                                         <td class="py-3 px-3">
-                                            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider <?= $emp['employment_status'] === 'Active' ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20' : 'bg-rose-500/10 text-rose-400 border border-rose-500/20' ?>">
+                                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-black uppercase tracking-wider <?= $emp['employment_status'] === 'Active' ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20' : 'bg-rose-500/10 text-rose-400 border border-rose-500/20' ?>">
                                                 <?= htmlspecialchars($emp['employment_status']) ?>
                                             </span>
-                                            <div class="text-[11px] text-zinc-500 mt-0.5"><?= htmlspecialchars($emp['employment_type']) ?></div>
+                                            <div class="text-[11px] text-zinc-400 mt-0.5"><?= htmlspecialchars($emp['employment_type']) ?></div>
                                         </td>
                                         <td class="py-3 px-3">
                                             <?php if (!empty($emp['system_email'])): ?>
-                                                <span class="px-2 py-0.5 rounded bg-zinc-800 border border-zinc-700 text-amber-400 font-bold text-[10px] inline-flex items-center gap-1">
+                                                <span class="px-2 py-0.5 rounded bg-zinc-800 border border-zinc-700 text-amber-400 font-bold text-[11px] inline-flex items-center gap-1">
                                                     <?= Icon::svg('mail', 'w-3 h-3') ?> <?= htmlspecialchars($emp['system_email']) ?> (<?= htmlspecialchars($emp['system_role']) ?>)
                                                 </span>
                                             <?php else: ?>
-                                                <span class="text-zinc-500 italic text-[11px]">No Login Account</span>
+                                                <span class="text-zinc-400 italic text-[11px]">No Login Account</span>
                                             <?php endif; ?>
                                         </td>
                                         <td class="py-3 px-3 font-mono font-bold text-white">
@@ -461,15 +461,15 @@ $currentPage = 'staff';
                                         <span><?= htmlspecialchars($st['shift_name']) ?></span>
                                         <span class="text-amber-400 font-mono"><?= date('H:i', strtotime($st['start_time'])) ?> – <?= date('H:i', strtotime($st['end_time'])) ?></span>
                                     </div>
-                                    <div class="text-zinc-500 text-[11px] flex justify-between items-center border-t border-zinc-800/60 pt-2">
+                                    <div class="text-zinc-400 text-[11px] flex justify-between items-center border-t border-zinc-800/60 pt-2">
                                         <span>Break: <?= $st['break_duration_mins'] ?>m &middot; Grace: <?= $st['grace_period_mins'] ?>m &middot; OT: <?= round($st['overtime_threshold_mins']/60, 1) ?>h</span>
                                         <div class="flex items-center gap-1.5">
-                                            <button type="button" onclick="editShift(<?= htmlspecialchars(json_encode($st)) ?>)" class="px-2 py-0.5 rounded bg-zinc-800 hover:bg-zinc-700 text-amber-400 font-bold text-[10px] inline-flex items-center gap-1"><?= Icon::svg('edit', 'w-3 h-3') ?> Edit</button>
+                                            <button type="button" onclick="editShift(<?= htmlspecialchars(json_encode($st)) ?>)" class="px-2 py-0.5 rounded bg-zinc-800 hover:bg-zinc-700 text-amber-400 font-bold text-[11px] inline-flex items-center gap-1"><?= Icon::svg('edit', 'w-3 h-3') ?> Edit</button>
                                             <form method="POST" onsubmit="return confirm('Are you sure you want to delete this shift template?')" class="inline">
                                                 <?= CSRF::getField() ?>
                                                 <input type="hidden" name="action" value="delete_shift">
                                                 <input type="hidden" name="shift_template_id" value="<?= $st['id'] ?>">
-                                                <button type="submit" class="px-2 py-0.5 rounded bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 font-bold text-[10px] inline-flex items-center gap-1"><?= Icon::svg('trash', 'w-3 h-3') ?> Delete</button>
+                                                <button type="submit" class="px-2 py-0.5 rounded bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 font-bold text-[11px] inline-flex items-center gap-1"><?= Icon::svg('trash', 'w-3 h-3') ?> Delete</button>
                                             </form>
                                         </div>
                                     </div>
@@ -535,7 +535,7 @@ $currentPage = 'staff';
                     <div class="bg-zinc-900 border border-zinc-800 rounded-3xl p-5 overflow-x-auto">
                         <table class="w-full text-left text-xs">
                             <thead>
-                                <tr class="border-b border-zinc-800 text-zinc-500 uppercase tracking-wider font-extrabold text-[10px]">
+                                <tr class="border-b border-zinc-800 text-zinc-400 uppercase tracking-wider font-extrabold text-[11px]">
                                     <th class="py-2.5 px-3">Date</th>
                                     <th class="py-2.5 px-3">Employee</th>
                                     <th class="py-2.5 px-3">Clock In</th>
@@ -557,7 +557,7 @@ $currentPage = 'staff';
                                         <td class="py-3 px-3 font-mono text-amber-400"><?= number_format((float)$att['overtime_hours'], 2) ?> hrs</td>
                                         <td class="py-3 px-3 font-mono text-rose-400"><?= $att['late_mins'] ?> m</td>
                                         <td class="py-3 px-3">
-                                            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase <?= $att['status'] === 'Late' ? 'bg-amber-500/10 text-amber-400' : 'bg-emerald-500/10 text-emerald-400' ?>">
+                                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-black uppercase <?= $att['status'] === 'Late' ? 'bg-amber-500/10 text-amber-400' : 'bg-emerald-500/10 text-emerald-400' ?>">
                                                 <?= $att['status'] ?>
                                             </span>
                                         </td>
@@ -595,7 +595,7 @@ $currentPage = 'staff';
                             <div class="overflow-x-auto">
                                 <table class="w-full text-left text-xs">
                                     <thead>
-                                        <tr class="border-b border-zinc-800 text-zinc-500 uppercase tracking-wider font-extrabold text-[10px]">
+                                        <tr class="border-b border-zinc-800 text-zinc-400 uppercase tracking-wider font-extrabold text-[11px]">
                                             <th class="py-2.5 px-3">Period Name</th>
                                             <th class="py-2.5 px-3">Start – End Date</th>
                                             <th class="py-2.5 px-3">Total Gross</th>
@@ -612,7 +612,7 @@ $currentPage = 'staff';
                                                 <td class="py-3 px-3 font-mono">NPR <?= number_format((float)$pp['total_gross'], 2) ?></td>
                                                 <td class="py-3 px-3 font-mono font-bold text-amber-400">NPR <?= number_format((float)$pp['total_net'], 2) ?></td>
                                                 <td class="py-3 px-3">
-                                                    <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase <?= $pp['status'] === 'Paid' ? 'bg-emerald-500/10 text-emerald-400' : 'bg-amber-500/10 text-amber-400' ?>">
+                                                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-black uppercase <?= $pp['status'] === 'Paid' ? 'bg-emerald-500/10 text-emerald-400' : 'bg-amber-500/10 text-amber-400' ?>">
                                                         <?= $pp['status'] ?>
                                                     </span>
                                                 </td>
@@ -654,7 +654,7 @@ $currentPage = 'staff';
                             <div class="overflow-x-auto">
                                 <table class="w-full text-left text-xs">
                                     <thead>
-                                        <tr class="border-b border-zinc-800 text-zinc-500 uppercase tracking-wider font-extrabold text-[10px]">
+                                        <tr class="border-b border-zinc-800 text-zinc-400 uppercase tracking-wider font-extrabold text-[11px]">
                                             <th class="py-2.5 px-3">Date</th>
                                             <th class="py-2.5 px-3">Employee</th>
                                             <th class="py-2.5 px-3">Advance Amount</th>
@@ -672,7 +672,7 @@ $currentPage = 'staff';
                                                 <td class="py-3 px-3 font-mono text-emerald-400">NPR <?= number_format((float)$sa['repaid_amount'], 2) ?></td>
                                                 <td class="py-3 px-3 text-zinc-400"><?= htmlspecialchars($sa['reason']) ?></td>
                                                 <td class="py-3 px-3">
-                                                    <span class="px-2 py-0.5 rounded text-[10px] font-bold <?= $sa['status'] === 'Repaid' ? 'bg-emerald-500/10 text-emerald-400' : 'bg-amber-500/10 text-amber-400' ?>"><?= $sa['status'] ?></span>
+                                                    <span class="px-2 py-0.5 rounded text-[11px] font-bold <?= $sa['status'] === 'Repaid' ? 'bg-emerald-500/10 text-emerald-400' : 'bg-amber-500/10 text-amber-400' ?>"><?= $sa['status'] ?></span>
                                                 </td>
                                             </tr>
                                         <?php endforeach; ?>
@@ -906,7 +906,7 @@ $currentPage = 'staff';
                                 <div class="p-2 rounded bg-zinc-950 flex justify-between">
                                     <span>Effective: <?= $sh['effective_date'] ?></span>
                                     <span class="text-amber-400 font-bold">NPR <?= number_format((float)$sh['base_salary'], 2) ?></span>
-                                    <span class="text-zinc-500">(<?= htmlspecialchars($sh['reason']) ?>)</span>
+                                    <span class="text-zinc-400">(<?= htmlspecialchars($sh['reason']) ?>)</span>
                                 </div>
                             <?php endforeach; ?>
                         </div>

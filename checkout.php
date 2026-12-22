@@ -52,12 +52,12 @@ $csrfToken = CSRF::generateToken();
       }
     </script>
     <style>
-        body { overscroll-behavior-y: contain; -webkit-tap-highlight-color: transparent; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif; }
+        body { overscroll-behavior-y: contain; -webkit-tap-highlight-color: transparent; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif; background-color: #09090b !important; color: #f4f4f5; }
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     </style>
 </head>
-<body class="min-h-full pb-24 lg:pb-12 font-sans antialiased selection:bg-amber-500 selection:text-zinc-950">
+<body class="min-h-full bg-zinc-950 text-zinc-100 pb-24 lg:pb-12 font-sans antialiased selection:bg-amber-500 selection:text-zinc-950">
 
     <!-- Top Header -->
     <header class="sticky top-0 z-40 bg-zinc-950/85 backdrop-blur-xl border-b border-zinc-800/80 px-4 py-3.5">
@@ -76,7 +76,7 @@ $csrfToken = CSRF::generateToken();
     <!-- Main Adaptive Container -->
     <main class="max-w-4xl mx-auto px-4 pt-4 space-y-6">
 
-        <div class="text-center md:text-left">
+        <div class="text-center md:text-left pt-2">
             <h1 class="text-xl md:text-2xl font-bold tracking-tight text-white">Review Your Order</h1>
             <p class="text-xs text-zinc-400 mt-1">Verify items before sending to the kitchen for Table <?php echo htmlspecialchars($table_num); ?></p>
         </div>
@@ -86,10 +86,10 @@ $csrfToken = CSRF::generateToken();
 
             <!-- Left Side: Order Items Breakdown -->
             <section class="bg-zinc-900/90 border border-zinc-800/80 rounded-3xl p-5 shadow-2xl space-y-4">
-                <h3 class="text-sm font-bold text-white flex items-center gap-2 border-b border-zinc-800 pb-3">
+                <h2 class="text-sm font-bold text-white flex items-center gap-2 border-b border-zinc-800 pb-3">
                     <span class="text-amber-400 inline-flex items-center"><?= Icon::svg('shopping-cart', 'w-4 h-4') ?></span>
                     <span>Selected Order Items</span>
-                </h3>
+                </h2>
 
                 <div id="checkoutItemsList" class="cart-items space-y-3 max-h-[350px] overflow-y-auto pr-1">
                     <!-- Rendered dynamically by JS -->
@@ -113,14 +113,14 @@ $csrfToken = CSRF::generateToken();
 
             <!-- Right Side: Special Requests & Send Order -->
             <section class="bg-zinc-900/90 border border-zinc-800/80 rounded-3xl p-5 shadow-2xl space-y-5">
-                <h3 class="text-sm font-bold text-white flex items-center gap-2 border-b border-zinc-800 pb-3">
+                <h2 class="text-sm font-bold text-white flex items-center gap-2 border-b border-zinc-800 pb-3">
                     <span class="text-amber-400 inline-flex items-center"><?= Icon::svg('file-text', 'w-4 h-4') ?></span>
                     <span>Special Cooking Instructions</span>
-                </h3>
+                </h2>
 
                 <div>
                     <label class="block text-xs font-semibold text-zinc-300 mb-1.5">Cooking Notes / Allergy Requests (Optional)</label>
-                    <textarea id="orderNotes" rows="3" placeholder="e.g. Less sugar in coffee, extra crispy fries, no onion..." class="w-full bg-zinc-950 border border-zinc-800 rounded-2xl p-3.5 text-xs text-white placeholder-zinc-500 outline-none focus:border-amber-500 resize-none"></textarea>
+                    <textarea id="orderNotes" rows="3" placeholder="e.g. Less sugar in coffee, extra crispy fries, no onion..." class="w-full bg-zinc-950 border border-zinc-800 rounded-2xl p-3.5 text-xs text-white placeholder-zinc-400 outline-none focus:border-amber-500 resize-none"></textarea>
                 </div>
 
                 <div class="bg-amber-500/10 border border-amber-500/20 p-3.5 rounded-2xl text-xs text-amber-300 space-y-1">
@@ -128,11 +128,11 @@ $csrfToken = CSRF::generateToken();
                         <?= Icon::svg('bolt', 'w-4 h-4') ?>
                         <span>Fast Order Delivery</span>
                     </div>
-                    <p class="text-[11px] text-zinc-400 leading-relaxed">Once confirmed, your order tickets go straight to the kitchen display. Payment options are available anytime after placing your order.</p>
+                    <p class="text-xs text-zinc-300 leading-relaxed">Once confirmed, your order tickets go straight to the kitchen display. Payment options are available anytime after placing your order.</p>
                 </div>
 
                 <!-- Confirm Order Button -->
-                <button id="confirmOrderBtn" onclick="submitOrder()" class="h-14 w-full rounded-2xl bg-gradient-to-r from-amber-500 to-amber-600 text-zinc-950 font-bold text-sm active:scale-95 shadow-xl shadow-amber-500/20 flex items-center justify-center gap-2 transition-transform">
+                <button id="confirmOrderBtn" onclick="submitOrder()" class="h-14 w-full rounded-2xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold text-sm active:scale-95 flex items-center justify-center gap-2 transition-colors">
                     <?= Icon::svg('rocket', 'w-4 h-4') ?>
                     <span>Place Order &amp; Send to Kitchen</span>
                 </button>

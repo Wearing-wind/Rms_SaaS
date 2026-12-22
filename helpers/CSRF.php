@@ -34,6 +34,25 @@ class CSRF {
         
         if ($token === null) {
             $token = $_POST['csrf_token'] ?? $_SERVER['HTTP_X_CSRF_TOKEN'] ?? null;
+
+            if (empty($token) && function_exists('getallheaders')) {
+                foreach (getallheaders() as $hKey => $hVal) {
+                    if (strcasecmp($hKey, 'X-CSRF-Token') === 0 || strcasecmp($hKey, 'X-XSRF-Token') === 0) {
+                        $token = $hVal;
+                        break;
+                    }
+                }
+            }
+
+            if (empty($token) && isset($_SERVER['CONTENT_TYPE']) && stripos($_SERVER['CONTENT_TYPE'], 'application/json') !== false) {
+                $rawBody = file_get_contents('php://input');
+                if ($rawBody !== false && $rawBody !== '') {
+                    $decoded = json_decode($rawBody, true);
+                    if (is_array($decoded) && !empty($decoded['csrf_token'])) {
+                        $token = $decoded['csrf_token'];
+                    }
+                }
+            }
         }
 
         if (empty($token) || empty($_SESSION['csrf_token'])) {

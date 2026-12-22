@@ -68,7 +68,7 @@ if ($res) {
                 <h1 class="text-lg md:text-xl font-black text-white">Customer CRM &amp; Loyalty Ledger</h1>
                 <p class="text-xs text-zinc-400">Customer Profiles, Visit History, Total Spending &amp; Loyalty Rewards</p>
             </div>
-            <button onclick="document.getElementById('addCustModal').classList.remove('hidden')" class="px-4 py-2 rounded-xl bg-amber-500 text-zinc-950 font-black text-xs active:scale-95 shadow-lg shadow-amber-500/20 inline-flex items-center gap-1.5">
+            <button onclick="document.getElementById('addCustModal').classList.remove('hidden')" class="px-4 py-2 rounded-xl bg-amber-500 text-zinc-950 font-black text-xs active:scale-95 inline-flex items-center gap-1.5">
                 <?= Icon::svg('user', 'w-3.5 h-3.5') ?> Add Customer
             </button>
         </header>
@@ -86,15 +86,15 @@ if ($res) {
                 <div class="flex items-center justify-between">
                     <form method="GET" class="relative max-w-sm w-full">
                         <input type="text" name="q" value="<?= htmlspecialchars($search) ?>" placeholder="Search customer name or phone..." class="w-full h-10 bg-zinc-950 border border-zinc-800 rounded-xl pl-9 pr-4 text-xs text-white outline-none focus:border-amber-500">
-                        <span class="absolute left-3 top-3 text-zinc-500 pointer-events-none"><?= Icon::svg('search', 'w-3.5 h-3.5') ?></span>
+                        <span class="absolute left-3 top-3 text-zinc-400 pointer-events-none"><?= Icon::svg('search', 'w-3.5 h-3.5') ?></span>
                     </form>
-                    <span class="text-xs text-zinc-500 font-bold tabular-nums">Total: <?= count($customers) ?> Customers</span>
+                    <span class="text-xs text-zinc-400 font-bold tabular-nums">Total: <?= count($customers) ?> Customers</span>
                 </div>
 
                 <div class="overflow-x-auto">
                     <table class="w-full text-left text-xs">
                         <thead>
-                            <tr class="border-b border-zinc-800 text-zinc-500 uppercase tracking-wider font-extrabold text-[10px]">
+                            <tr class="border-b border-zinc-800 text-zinc-400 uppercase tracking-wider font-extrabold text-[11px]">
                                 <th class="py-2.5 px-3">Customer Name</th>
                                 <th class="py-2.5 px-3">Phone</th>
                                 <th class="py-2.5 px-3">Tier</th>
@@ -106,14 +106,14 @@ if ($res) {
                         </thead>
                         <tbody class="divide-y divide-zinc-800/60 font-medium text-zinc-300 tabular-nums">
                             <?php if (empty($customers)): ?>
-                                <tr><td colspan="7" class="py-8 text-center text-zinc-500">No customers found.</td></tr>
+                                <tr><td colspan="7" class="py-8 text-center text-zinc-400">No customers found.</td></tr>
                             <?php else: ?>
                                 <?php foreach ($customers as $c): ?>
                                     <tr class="hover:bg-zinc-800/40">
                                         <td class="py-3 px-3 font-bold text-white"><?= htmlspecialchars($c['name']) ?></td>
                                         <td class="py-3 px-3 font-mono text-amber-400"><?= htmlspecialchars($c['phone']) ?></td>
                                         <td class="py-3 px-3">
-                                            <span class="px-2 py-0.5 rounded text-[10px] font-black uppercase bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
+                                            <span class="px-2 py-0.5 rounded text-[11px] font-black uppercase bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
                                                 <?= htmlspecialchars($c['tier'] ?: 'Bronze') ?>
                                             </span>
                                         </td>

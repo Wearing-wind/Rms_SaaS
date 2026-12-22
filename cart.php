@@ -49,10 +49,10 @@ $table_num = htmlspecialchars($_SESSION['customer_table_id']);
       }
     </script>
     <style>
-        body { overscroll-behavior-y: contain; -webkit-tap-highlight-color: transparent; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif; }
+        body { overscroll-behavior-y: contain; -webkit-tap-highlight-color: transparent; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif; background-color: #09090b !important; color: #f4f4f5; }
     </style>
 </head>
-<body class="min-h-full pb-24 font-sans antialiased selection:bg-amber-500 selection:text-zinc-950">
+<body class="min-h-full bg-zinc-950 text-zinc-100 pb-24 font-sans antialiased selection:bg-amber-500 selection:text-zinc-950">
 
     <!-- Sticky Mobile Header -->
     <header class="sticky top-0 z-40 bg-zinc-950/85 backdrop-blur-xl border-b border-zinc-800/80 px-4 py-3.5">

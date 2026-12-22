@@ -142,7 +142,7 @@ if ($e_res) {
                 <h1 class="text-lg md:text-xl font-black text-white">Expense Management &amp; P&amp;L</h1>
                 <p class="text-xs text-zinc-400">Track Restaurant Operating Expenses, Supplier Payments &amp; Net Result</p>
             </div>
-            <button onclick="document.getElementById('addExpModal').classList.remove('hidden')" class="px-4 py-2 rounded-xl bg-amber-500 text-zinc-950 font-black text-xs active:scale-95 shadow-lg shadow-amber-500/20 inline-flex items-center gap-1.5">
+            <button onclick="document.getElementById('addExpModal').classList.remove('hidden')" class="px-4 py-2 rounded-xl bg-amber-500 text-zinc-950 font-black text-xs active:scale-95 inline-flex items-center gap-1.5">
                 <?= Icon::svg('dollar-sign', 'w-3.5 h-3.5') ?> Add Expense
             </button>
         </header>
@@ -176,13 +176,13 @@ if ($e_res) {
             <div class="bg-zinc-900 border border-zinc-800 rounded-3xl p-5 space-y-4">
                 <div class="flex items-center justify-between">
                     <h2 class="text-sm font-black text-white">Expense Ledger</h2>
-                    <span class="text-xs text-zinc-500 font-bold">Total Entries: <?= count($expenses) ?></span>
+                    <span class="text-xs text-zinc-400 font-bold">Total Entries: <?= count($expenses) ?></span>
                 </div>
 
                 <div class="overflow-x-auto">
                     <table class="w-full text-left text-xs">
                         <thead>
-                            <tr class="border-b border-zinc-800 text-zinc-500 uppercase tracking-wider font-extrabold text-[10px]">
+                            <tr class="border-b border-zinc-800 text-zinc-400 uppercase tracking-wider font-extrabold text-[11px]">
                                 <th class="py-2.5 px-3">Date</th>
                                 <th class="py-2.5 px-3">Category</th>
                                 <th class="py-2.5 px-3">Title / Description</th>
@@ -193,7 +193,7 @@ if ($e_res) {
                         </thead>
                         <tbody class="divide-y divide-zinc-800/60 font-medium text-zinc-300">
                             <?php if (empty($expenses)): ?>
-                                <tr><td colspan="6" class="py-8 text-center text-zinc-500">No expenses recorded yet.</td></tr>
+                                <tr><td colspan="6" class="py-8 text-center text-zinc-400">No expenses recorded yet.</td></tr>
                             <?php else: ?>
                                 <?php foreach ($expenses as $ex):
                                     $catVal = $ex['category'] ?? $ex['category_name'] ?? 'General';
@@ -203,13 +203,13 @@ if ($e_res) {
                                     <tr class="hover:bg-zinc-800/40">
                                         <td class="py-3 px-3 font-mono text-zinc-400"><?= date('Y-m-d', strtotime($ex['expense_date'])) ?></td>
                                         <td class="py-3 px-3">
-                                            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-zinc-800 text-amber-400">
+                                            <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-zinc-800 text-amber-400">
                                                 <?= htmlspecialchars($catVal) ?>
                                             </span>
                                         </td>
                                         <td class="py-3 px-3 font-bold text-white"><?= htmlspecialchars($titleVal) ?></td>
                                         <td class="py-3 px-3 text-zinc-400"><?= htmlspecialchars($vendorVal ?: 'N/A') ?></td>
-                                        <td class="py-3 px-3 uppercase text-[10px] font-bold text-zinc-400"><?= htmlspecialchars($ex['payment_method'] ?? 'cash') ?></td>
+                                        <td class="py-3 px-3 uppercase text-[11px] font-bold text-zinc-400"><?= htmlspecialchars($ex['payment_method'] ?? 'cash') ?></td>
                                         <td class="py-3 px-3 font-black text-rose-400">Rs. <?= number_format((float)($ex['amount'] ?? 0), 2) ?></td>
                                     </tr>
                                 <?php endforeach; ?>

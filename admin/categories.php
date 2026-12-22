@@ -160,7 +160,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
                 <div>
                     <div class="flex items-center gap-2">
                         <h1 class="text-lg md:text-xl font-bold tracking-tight text-white">Menu Category &amp; Hierarchy System</h1>
-                        <span class="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-[10px] font-bold uppercase tracking-wider">
+                        <span class="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-[11px] font-bold uppercase tracking-wider">
                             <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Live Catalog
                         </span>
                     </div>
@@ -169,7 +169,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
 
                 <!-- Action Controls -->
                 <div class="flex items-center gap-2 shrink-0">
-                    <button onclick="openCreateCategoryModal()" class="h-10 px-4 rounded-2xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold text-xs flex items-center gap-1.5 transition-colors active:scale-95 shadow-lg shadow-amber-500/20">
+                    <button onclick="openCreateCategoryModal()" class="h-10 px-4 rounded-2xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold text-xs flex items-center gap-1.5 transition-colors active:scale-95">
                         <?= Icon::svg('plus', 'w-4 h-4') ?> Create Category
                     </button>
                     <button onclick="refreshCategoriesStream()" class="h-10 px-3 rounded-2xl bg-zinc-900 border border-zinc-800 text-zinc-300 font-semibold text-xs hover:border-amber-500/40 inline-flex items-center gap-1.5 transition-colors">
@@ -234,8 +234,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
                     
                     <!-- Search Input -->
                     <div class="relative flex-1">
-                        <span class="absolute left-3.5 top-3.5 text-zinc-500 pointer-events-none"><?= Icon::svg('search', 'w-4 h-4') ?></span>
-                        <input type="text" id="searchInput" oninput="filterCategoriesGrid()" placeholder="Search Category Name, Description..." class="w-full h-11 bg-zinc-950 border border-zinc-800 rounded-2xl pl-10 pr-4 text-xs text-white placeholder-zinc-500 outline-none focus:border-amber-500 font-medium">
+                        <span class="absolute left-3.5 top-3.5 text-zinc-400 pointer-events-none"><?= Icon::svg('search', 'w-4 h-4') ?></span>
+                        <input type="text" id="searchInput" oninput="filterCategoriesGrid()" placeholder="Search Category Name, Description..." class="w-full h-11 bg-zinc-950 border border-zinc-800 rounded-2xl pl-10 pr-4 text-xs text-white placeholder-zinc-400 outline-none focus:border-amber-500 font-medium">
                     </div>
 
                     <!-- Status Filters -->
@@ -251,7 +251,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
             <!-- 3. RICH CATEGORIES CARDS GRID -->
             <section class="space-y-4">
                 <div id="categoriesGridContainer" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-                    <div class="col-span-full py-12 text-center text-zinc-500 space-y-2">
+                    <div class="col-span-full py-12 text-center text-zinc-400 space-y-2">
                         <div class="w-10 h-10 mx-auto rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center"><?= Icon::svg('clock', 'w-5 h-5') ?></div>
                         <p class="font-semibold text-xs">Loading Categories Catalog...</p>
                     </div>
@@ -282,20 +282,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
             <!-- Category Overview Cards -->
             <div class="grid grid-cols-2 gap-2 text-xs">
                 <div class="bg-zinc-950 p-3 rounded-2xl border border-zinc-800">
-                    <span class="text-[10px] font-bold text-zinc-500 block uppercase">Sales Today</span>
+                    <span class="text-[11px] font-bold text-zinc-400 block uppercase">Sales Today</span>
                     <span id="drawerSalesToday" class="font-bold text-amber-400 text-sm font-mono tabular-nums">Rs.0</span>
                 </div>
                 <div class="bg-zinc-950 p-3 rounded-2xl border border-zinc-800">
-                    <span class="text-[10px] font-bold text-zinc-500 block uppercase">Orders Today</span>
+                    <span class="text-[11px] font-bold text-zinc-400 block uppercase">Orders Today</span>
                     <span id="drawerOrdersToday" class="font-bold text-white text-sm font-mono tabular-nums">0</span>
                 </div>
             </div>
 
             <!-- ASSIGNED MENU ITEMS LIST -->
             <div class="space-y-2">
-                <h4 class="text-xs font-bold text-zinc-400 uppercase tracking-wider">Assigned Menu Items</h4>
+                <h2 class="text-xs font-bold text-zinc-400 uppercase tracking-wider">Assigned Menu Items</h2>
                 <div id="drawerItemsList" class="space-y-2">
-                    <div class="text-center py-6 text-xs text-zinc-500 bg-zinc-950 rounded-2xl border border-zinc-800">
+                    <div class="text-center py-6 text-xs text-zinc-400 bg-zinc-950 rounded-2xl border border-zinc-800">
                         No menu items in this category
                     </div>
                 </div>
@@ -364,7 +364,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
 
                 <div class="flex gap-2 pt-2 border-t border-zinc-800">
                     <button type="button" onclick="closeCategoryModal()" class="w-1/3 h-11 rounded-2xl bg-zinc-800 font-semibold text-xs text-zinc-300">Cancel</button>
-                    <button type="submit" class="w-2/3 h-11 rounded-2xl bg-amber-500 text-zinc-950 font-bold text-xs active:scale-95 shadow-lg shadow-amber-500/20">Save Category</button>
+                    <button type="submit" class="w-2/3 h-11 rounded-2xl bg-amber-500 text-zinc-950 font-bold text-xs active:scale-95">Save Category</button>
                 </div>
             </form>
         </div>
@@ -372,19 +372,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
 
     <!-- MOBILE BOTTOM NAVIGATION -->
     <nav class="md:hidden fixed bottom-0 left-0 right-0 z-40 max-w-md mx-auto bg-zinc-950/90 backdrop-blur-xl border-t border-zinc-800/80 flex justify-around items-center h-16 rounded-t-2xl px-2">
-        <a href="index.php" class="flex flex-col items-center gap-1 text-zinc-400 font-semibold text-[10px]">
+        <a href="index.php" class="flex flex-col items-center gap-1 text-zinc-400 font-semibold text-[11px]">
             <?= Icon::svg('chart', 'w-5 h-5') ?>
             <span>Dashboard</span>
         </a>
-        <a href="categories.php" class="flex flex-col items-center gap-1 text-amber-500 font-bold text-[10px]">
+        <a href="categories.php" class="flex flex-col items-center gap-1 text-amber-500 font-bold text-[11px]">
             <?= Icon::svg('tag', 'w-5 h-5') ?>
             <span>Categories</span>
         </a>
-        <a href="menu-items.php" class="flex flex-col items-center gap-1 text-zinc-400 font-semibold text-[10px]">
+        <a href="menu-items.php" class="flex flex-col items-center gap-1 text-zinc-400 font-semibold text-[11px]">
             <?= Icon::svg('utensils', 'w-5 h-5') ?>
             <span>Menu</span>
         </a>
-        <a href="orders.php" class="flex flex-col items-center gap-1 text-zinc-400 font-semibold text-[10px]">
+        <a href="orders.php" class="flex flex-col items-center gap-1 text-zinc-400 font-semibold text-[11px]">
             <?= Icon::svg('clipboard-list', 'w-5 h-5') ?>
             <span>Orders</span>
         </a>
@@ -460,10 +460,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
 
             if (filtered.length === 0) {
                 container.innerHTML = `
-                    <div class="col-span-full bg-zinc-900/80 border border-zinc-800 rounded-3xl p-12 text-center text-zinc-500 space-y-2">
+                    <div class="col-span-full bg-zinc-900/80 border border-zinc-800 rounded-3xl p-12 text-center text-zinc-400 space-y-2">
                         <div class="w-12 h-12 mx-auto rounded-2xl bg-zinc-800/80 text-zinc-400 flex items-center justify-center">${RMSIcon.svg('tag', 'w-6 h-6')}</div>
-                        <h4 class="font-bold text-sm text-zinc-300">No categories match active filters</h4>
-                        <p class="text-xs text-zinc-500">Try clearing search or active filters</p>
+                        <h2 class="font-bold text-sm text-zinc-300">No categories match active filters</h2>
+                        <p class="text-xs text-zinc-400">Try clearing search or active filters</p>
                     </div>
                 `;
                 return;
@@ -481,11 +481,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
                                 <div class="flex items-center gap-3 min-w-0">
                                     <span class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-400 flex items-center justify-center shrink-0">${RMSIcon.fromLegacy(c.icon, 'w-5 h-5', 'utensils')}</span>
                                     <div class="min-w-0">
-                                        <h4 class="font-bold text-white text-base truncate">${escCat(c.name)}</h4>
-                                        ${c.parent_name ? `<span class="text-[10px] text-amber-400 font-semibold inline-flex items-center gap-1">${RMSIcon.svg('layers', 'w-3 h-3')} ${escCat(c.parent_name)}</span>` : ''}
+                                        <h2 class="font-bold text-white text-base truncate">${escCat(c.name)}</h2>
+                                        ${c.parent_name ? `<span class="text-[11px] text-amber-400 font-semibold inline-flex items-center gap-1">${RMSIcon.svg('layers', 'w-3 h-3')} ${escCat(c.parent_name)}</span>` : ''}
                                     </div>
                                 </div>
-                                <span class="px-2.5 py-0.5 rounded-full ${isHidden ? 'bg-zinc-800 text-zinc-400' : 'bg-emerald-500/10 border border-emerald-500/30 text-emerald-400'} font-semibold text-[10px] inline-flex items-center gap-1 shrink-0">
+                                <span class="px-2.5 py-0.5 rounded-full ${isHidden ? 'bg-zinc-800 text-zinc-400' : 'bg-emerald-500/10 border border-emerald-500/30 text-emerald-400'} font-semibold text-[11px] inline-flex items-center gap-1 shrink-0">
                                     <span class="w-1.5 h-1.5 rounded-full ${isHidden ? 'bg-zinc-400' : 'bg-emerald-400'}"></span> ${isHidden ? 'Hidden' : 'Active'}
                                 </span>
                             </div>
@@ -495,13 +495,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
 
                         <!-- Info Grid & Actions -->
                         <div class="space-y-3 pt-2 border-t border-zinc-800">
-                            <div class="grid grid-cols-2 gap-2 text-xs">
-                                <div class="bg-zinc-950 p-2 rounded-xl border border-zinc-800/60">
-                                    <span class="text-[10px] font-bold text-zinc-500 block">Menu Items</span>
+                            <div class="grid grid-cols-2 gap-2 text-xs pt-2 border-t border-zinc-800/60">
+                                <div class="py-1">
+                                    <span class="text-[11px] font-bold text-zinc-400 block">Menu Items</span>
                                     <span class="font-bold text-white font-mono tabular-nums">${Number(c.item_count || 0)} Items</span>
                                 </div>
-                                <div class="bg-zinc-950 p-2 rounded-xl border border-zinc-800/60">
-                                    <span class="text-[10px] font-bold text-zinc-500 block">Sales Today</span>
+                                <div class="py-1">
+                                    <span class="text-[11px] font-bold text-zinc-400 block">Sales Today</span>
                                     <span class="font-bold text-amber-400 font-mono tabular-nums">${formatPrice(c.revenue_today || 0)}</span>
                                 </div>
                             </div>
@@ -541,7 +541,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
                     </div>
                 `).join('');
             } else {
-                itemsContainer.innerHTML = `<div class="text-center py-6 text-xs text-zinc-500 bg-zinc-950 rounded-2xl border border-zinc-800">No items in this category</div>`;
+                itemsContainer.innerHTML = `<div class="text-center py-6 text-xs text-zinc-400 bg-zinc-950 rounded-2xl border border-zinc-800">No items in this category</div>`;
             }
 
             document.getElementById('categoryDrawer').classList.remove('translate-x-full');

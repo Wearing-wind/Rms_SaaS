@@ -6,8 +6,10 @@ require_once __DIR__ . '/../config.php';
 require_once __DIR__ . '/../helpers/LoyaltyService.php';
 require_once __DIR__ . '/../helpers/OrderService.php';
 
-// Release session lock for concurrent polling
-session_write_close();
+// Release session lock for concurrent read-only GET polling only
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    session_write_close();
+}
 
 // Staff authentication with tenant context
 $tenantId = (int)AuthorizationService::requireStaffApi();

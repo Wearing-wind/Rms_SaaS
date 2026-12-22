@@ -100,7 +100,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
                 <div>
                     <div class="flex items-center gap-2">
                         <h1 class="text-lg md:text-xl font-black text-white flex items-center gap-2"><?= Icon::svg('credit-card', 'w-5 h-5 text-amber-400') ?> Nepal Payment Gateway Suite</h1>
-                        <span class="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-[10px] font-black uppercase tracking-wider">
+                        <span class="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-[11px] font-black uppercase tracking-wider">
                             <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> 5 Official APIs
                         </span>
                     </div>
@@ -171,11 +171,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
                         <div class="flex items-center gap-2.5">
                             <span class="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 font-black text-xs flex items-center justify-center">eS</span>
                             <div>
-                                <h3 class="font-black text-white text-base">eSewa ePay</h3>
-                                <p class="text-[10px] text-zinc-400 font-medium">Nepal #1 Digital Wallet</p>
+                                <h2 class="font-black text-white text-base">eSewa ePay</h2>
+                                <p class="text-[11px] text-zinc-400 font-medium">Nepal #1 Digital Wallet</p>
                             </div>
                         </div>
-                        <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 font-extrabold text-[10px]">ACTIVE</span>
+                        <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 font-extrabold text-[11px]">ACTIVE</span>
                     </div>
 
                     <form method="POST" action="payment-settings.php" class="space-y-3">
@@ -220,11 +220,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
                         <div class="flex items-center gap-2.5">
                             <span class="w-9 h-9 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-400 font-black text-xs flex items-center justify-center">KH</span>
                             <div>
-                                <h3 class="font-black text-white text-base">Khalti e-Payment</h3>
-                                <p class="text-[10px] text-zinc-400 font-medium">Digital Merchant Checkout</p>
+                                <h2 class="font-black text-white text-base">Khalti e-Payment</h2>
+                                <p class="text-[11px] text-zinc-400 font-medium">Digital Merchant Checkout</p>
                             </div>
                         </div>
-                        <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 font-extrabold text-[10px]">ACTIVE</span>
+                        <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 font-extrabold text-[11px]">ACTIVE</span>
                     </div>
 
                     <form method="POST" action="payment-settings.php" class="space-y-3">
@@ -269,11 +269,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
                         <div class="flex items-center gap-2.5">
                             <span class="w-9 h-9 rounded-xl bg-rose-500/15 border border-rose-500/30 text-rose-400 font-black text-xs flex items-center justify-center">FP</span>
                             <div>
-                                <h3 class="font-black text-white text-base">Fonepay QR Network</h3>
-                                <p class="text-[10px] text-zinc-400 font-medium">Interoperable QR Network</p>
+                                <h2 class="font-black text-white text-base">Fonepay QR Network</h2>
+                                <p class="text-[11px] text-zinc-400 font-medium">Interoperable QR Network</p>
                             </div>
                         </div>
-                        <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 font-extrabold text-[10px]">ACTIVE</span>
+                        <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 font-extrabold text-[11px]">ACTIVE</span>
                     </div>
 
                     <form method="POST" action="payment-settings.php" class="space-y-3">
@@ -318,11 +318,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
                         <div class="flex items-center gap-2.5">
                             <span class="w-9 h-9 rounded-xl bg-blue-500/15 border border-blue-500/30 text-blue-400 flex items-center justify-center"><?= Icon::svg('landmark', 'w-4 h-4') ?></span>
                             <div>
-                                <h3 class="font-black text-white text-base">ConnectIPS NCHL</h3>
-                                <p class="text-[10px] text-zinc-400 font-medium">Direct Bank Transfer Network</p>
+                                <h2 class="font-black text-white text-base">ConnectIPS NCHL</h2>
+                                <p class="text-[11px] text-zinc-400 font-medium">Direct Bank Transfer Network</p>
                             </div>
                         </div>
-                        <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 font-extrabold text-[10px]">ACTIVE</span>
+                        <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 font-extrabold text-[11px]">ACTIVE</span>
                     </div>
 
                     <form method="POST" action="payment-settings.php" class="space-y-3">
@@ -367,11 +367,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
                         <div class="flex items-center gap-2.5">
                             <span class="w-9 h-9 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-400 font-black text-xs flex items-center justify-center">IME</span>
                             <div>
-                                <h3 class="font-black text-white text-base">IME Pay Digital</h3>
-                                <p class="text-[10px] text-zinc-400 font-medium">Merchant Wallet API</p>
+                                <h2 class="font-black text-white text-base">IME Pay Digital</h2>
+                                <p class="text-[11px] text-zinc-400 font-medium">Merchant Wallet API</p>
                             </div>
                         </div>
-                        <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 font-extrabold text-[10px]">ACTIVE</span>
+                        <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 font-extrabold text-[11px]">ACTIVE</span>
                     </div>
 
                     <form method="POST" action="payment-settings.php" class="space-y-3">
@@ -415,10 +415,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
             <!-- 3. RECENT TRANSACTIONS HISTORY & SETTLEMENT LOGS -->
             <section class="bg-zinc-900/90 border border-zinc-800 rounded-3xl p-5 shadow-xl space-y-4">
                 <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
-                    <h3 class="text-xs font-black text-white uppercase tracking-wider flex items-center gap-2">
+                    <h2 class="text-xs font-black text-white uppercase tracking-wider flex items-center gap-2">
                         <?= Icon::svg('clipboard', 'w-4 h-4 text-amber-400') ?> Nepal FinTech Settlement Logs
-                    </h3>
-                    <span class="text-xs text-zinc-500 font-bold">Auto-verified via Webhooks</span>
+                    </h2>
+                    <span class="text-xs text-zinc-400 font-bold">Auto-verified via Webhooks</span>
                 </div>
 
                 <div class="overflow-x-auto">
@@ -436,7 +436,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
                         </thead>
                         <tbody id="txnLogsTableBody">
                             <tr>
-                                <td colspan="7" class="py-8 text-center text-zinc-500">Loading payment transactions...</td>
+                                <td colspan="7" class="py-8 text-center text-zinc-400">Loading payment transactions...</td>
                             </tr>
                         </tbody>
                     </table>
@@ -506,14 +506,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
         function renderTransactionsTable(txns) {
             const tbody = document.getElementById('txnLogsTableBody');
             if (txns.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="7" class="py-8 text-center text-zinc-500">No payment transactions recorded today</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="7" class="py-8 text-center text-zinc-400">No payment transactions recorded today</td></tr>`;
                 return;
             }
 
             tbody.innerHTML = txns.map(t => {
-                let badge = '<span class="px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 font-extrabold text-[10px]">PAID</span>';
-                if (t.status === 'pending') badge = '<span class="px-2 py-0.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 font-extrabold text-[10px]">PENDING</span>';
-                if (t.status === 'failed') badge = '<span class="px-2 py-0.5 rounded-full bg-rose-500/10 border border-rose-500/30 text-rose-400 font-extrabold text-[10px]">FAILED</span>';
+                let badge = '<span class="px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 font-extrabold text-[11px]">PAID</span>';
+                if (t.status === 'pending') badge = '<span class="px-2 py-0.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 font-extrabold text-[11px]">PENDING</span>';
+                if (t.status === 'failed') badge = '<span class="px-2 py-0.5 rounded-full bg-rose-500/10 border border-rose-500/30 text-rose-400 font-extrabold text-[11px]">FAILED</span>';
 
                 return `
                     <tr class="border-b border-zinc-800/60 hover:bg-zinc-950/60">
